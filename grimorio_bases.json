@@ -1,6 +1,6 @@
 {
  "app": "fisga-grimorio-bases",
- "versao": "2026-11-27_v2",
+ "versao": "2026-12-01_v3",
  "fichas": [
   {
    "id": "G01",
@@ -62,7 +62,7 @@
    "origem": "grim",
    "rend": "≈ 600 ml de óleo + bagaço",
    "val": "7 dias refrigerado (DUE) · confirmar com o RT",
-   "uso": "Leite de tigre · vinagrete de pimenta de cheiro · mole verde · crudo",
+   "uso": "Tiradito (leite de tigre) · vinagrete de pimenta de cheiro · mole verde · crudo",
    "alerg": "Nenhum pela receita",
    "fonte": "Grimório do DUE, B25 (método 62 °C). Gramas: proposta para teste; o DUE trabalha em q.b. A 002 do GRIMORIO_COMPLETO é a versão em azeite de oliva, branqueada.",
    "grupos": [
@@ -133,7 +133,7 @@
    "origem": "mix",
    "rend": "≈ 900 ml",
    "val": "Ver atenção · definir com o RT (o DUE usava 60 dias, sem alho)",
-   "uso": "Creme de abacate · aioli de vinho branco e pimenta de cheiro (vieira) · espetos · lula grelhada",
+   "uso": "Lula grelhada inteira · creme de abacate · espeto misto · aioli de vinho branco (vieira, depois)",
    "alerg": "Nenhum pela receita",
    "fonte": "Grimório do DUE, B31. Alho e maceração no vácuo (3 ciclos sem selar): seus, 27/11.",
    "grupos": [
@@ -302,7 +302,7 @@
    "origem": "fran",
    "rend": "≈ 750 g",
    "val": "A definir com o RT (gema pasteurizada)",
-   "uso": "Sanduíche de polvo · espetos (decidido em 21/11)",
+   "uso": "Espeto misto · sanduíche de polvo · croqueta (carta e executivo) · base dos aiolis G45, G48 e G49",
    "alerg": "Ovo (gema pasteurizada) · mostarda",
    "fonte": "Sua versão de 27/11: gema pasteurizada, curry roxo e glutamato na emulsão; sumac na finalização. Antes: base lactonese do DUE (B18).",
    "grupos": [
@@ -449,7 +449,7 @@
    "origem": "prop",
    "rend": "≈ 470 g",
    "val": "5 dias refrigerado (proposta) · RT",
-   "uso": "A definir (crudo, tiradito ou doces)",
+   "uso": "A definir: sem prato na carta de 01/12",
    "alerg": "Nenhum pela receita",
    "fonte": "Técnica de gel fluido com ágar (1% do líquido): referência geral. Cascas branqueadas: suas, 27/11.",
    "grupos": [
@@ -515,7 +515,7 @@
    "origem": "grim",
    "rend": "≈ 600 g",
    "val": "2 dias · filme em contato (DUE)",
-   "uso": "A definir",
+   "uso": "A definir: sem prato na carta de 01/12",
    "alerg": "Mostarda",
    "fonte": "Grimório do DUE, B44. Sem alteração.",
    "grupos": [
@@ -579,7 +579,7 @@
    "origem": "mix",
    "rend": "≈ 600 g",
    "val": "3 dias refrigerado (proposta) · RT",
-   "uso": "Tartar de atum no patacone",
+   "uso": "Sem uso na carta de 01/12 (tartar saiu)",
    "alerg": "Mostarda · peixe e glúten (molho inglês, ver rótulo) · leite (alioli)",
    "fonte": "Composição da sua versão de 10/11 (salsa, cebolinha, Dijon, molho inglês, pimenta, azeite). Proporções da ficha 064 / 029 do GRIMORIO_COMPLETO (molho verde tartar), reduzidas à metade.",
    "grupos": [
@@ -656,7 +656,7 @@
    "origem": "prop",
    "rend": "≈ 800 g de molho + picles",
    "val": "Molho 3 dias · picles 15 dias refrigerado (proposta) · RT",
-   "uso": "Lula à dorê",
+   "uso": "Sem uso na carta de 01/12 (lula à dorê saiu)",
    "alerg": "Leite (base lactonese) ou ovo (se maionese) · mostarda",
    "fonte": "Composição clássica do tártaro: referência geral. Picles no método do B17 do DUE (pré-cura 3% e calda quente). Picles de cenoura e sem alcaparra: seus, 27/11.",
    "grupos": [
@@ -1077,7 +1077,7 @@
    "origem": "mix",
    "rend": "≈ 1,7 kg",
    "val": "Do dia (proposta)",
-   "uso": "Espetos · arroz laranja",
+   "uso": "Espeto misto · polvo grelhado · brócolis grelhado · arroz laranja · meio chorizo (executivo)",
    "alerg": "Nenhum pela receita",
    "fonte": "Composição do arquivo 03 (16/11). Proporções da ficha 048 do GRIMORIO_COMPLETO (vinagrete Camaratuba), com óleo verde no lugar do azeite. Pimenta de cheiro em gramas: proposta.",
    "grupos": [
@@ -1224,7 +1224,7 @@
    "origem": "mix",
    "rend": "≈ 1 kg",
    "val": "2 dias refrigerado (proposta) · RT",
-   "uso": "Polvo grelhado · peixe na brasa · executivo (purê do dia)",
+   "uso": "Purê de banana-da-terra (guarnição e polvo) · purê do dia (executivo)",
    "alerg": "Peixe (fumet)",
    "fonte": "Sua receita de 16/11 (banana assada, caldo de peixe, azeite vermelho) e método do DUE (B41). Gramas: proposta.",
    "grupos": [
@@ -1536,7 +1536,7 @@
    "origem": "prop",
    "rend": "≈ 400 g",
    "val": "2 dias em pote seco (proposta)",
-   "uso": "A definir (petisco, finalização)",
+   "uso": "A definir: sem prato na carta de 01/12",
    "alerg": "Nenhum pela receita",
    "fonte": "Sem ficha no grimório. Referência geral. Números: proposta.",
    "grupos": [
@@ -1648,7 +1648,7 @@
    "origem": "prop",
    "rend": "≈ 20 un",
    "val": "1ª fritura: do dia · 2ª: na hora",
-   "uso": "Tartar de atum no patacone (carta pede 'caprichado')",
+   "uso": "Sem uso na carta de 01/12 (tartar saiu)",
    "alerg": "Nenhum pela receita",
    "fonte": "Sem ficha no grimório. Método clássico de dupla fritura com banho de alho: referência geral. Números: proposta.",
    "grupos": [
@@ -1695,7 +1695,7 @@
    "origem": "fran",
    "rend": "A medir",
    "val": "A definir com o RT · pote seco e fechado",
-   "uso": "Pele crocante · tartar",
+   "uso": "Pele crocante (alternativa à pele estufada) · finalização",
    "alerg": "Peixe",
    "fonte": "Sua receita de 27/11, em teste. Saiu um biscoito fino, tipo telha; a ideia era suflar.",
    "grupos": [
@@ -1850,7 +1850,7 @@
    "origem": "grim",
    "rend": "FC a medir (perda de 30 a 40% é referência)",
    "val": "3 dias refrigerado (012) · RT",
-   "uso": "Polvo grelhado · espetos de polvo e misto · sanduíche de polvo",
+   "uso": "Polvo grelhado para dividir · espeto misto · sanduíche de polvo · polvo com arroz verde (executivo)",
    "alerg": "Molusco · leite",
    "fonte": "Grimório do DUE, B34 (leite e choque térmico) com os aromáticos da ficha 012 do GRIMORIO_COMPLETO.",
    "grupos": [
@@ -1917,7 +1917,7 @@
    "origem": "fran",
    "rend": "≈ 450 g",
    "val": "5 dias refrigerado · 30 dias congelada (proposta) · RT",
-   "uso": "Camarão na frigideira · salada de batata com camarão",
+   "uso": "Camarão na frigideira · maionese de camarão (G49, depois) · arroz de camarão (executivo, depois)",
    "alerg": "Crustáceo · leite",
    "fonte": "Ideia de aproveitamento das cascas (Ocyá). Método seu, de 27/11: assar, bater, manteiga, coar quente e separar.",
    "grupos": [
@@ -2016,7 +2016,7 @@
    "origem": "fran",
    "rend": "A medir · bolas de 30 g",
    "val": "Massa 2 dias · empanada congelada 30 dias (proposta) · RT",
-   "uso": "Croqueta de peixe (executivo, entrada)",
+   "uso": "Croqueta de peixe: carta (4 × 30 g) e executivo (3 × 30 g)",
    "alerg": "Peixe · glúten · leite (manteiga) · ovo",
    "fonte": "Sua versão de 27/11: inhame no lugar do leite, temperos e peixe curado no fim. Roux e empanado (ficha 054): proposta de 26/11.",
    "grupos": [
@@ -2559,7 +2559,7 @@
    "origem": "mix",
    "rend": "≈ 8 discos",
    "val": "5 dias em pote seco (proposta)",
-   "uso": "Merengue de verão",
+   "uso": "Merengue de verão (carta 01/12, R$ 48)",
    "alerg": "Ovo (albumina)",
    "fonte": "Sua receita de 22/11. Proporção de 27/11: 26 g de albumina e 150 g de açúcar para 100 g de suco. Forno: proposta.",
    "grupos": [
@@ -2618,7 +2618,7 @@
    "origem": "mix",
    "rend": "≈ 800 g",
    "val": "2 dias refrigerado (proposta) · RT",
-   "uso": "Merengue de verão",
+   "uso": "Merengue de verão (carta 01/12, R$ 48)",
    "alerg": "Leite · ovo · soja (ver rótulo do chocolate)",
    "fonte": "Sua descrição de 22/11: creme de confeiteiro rico em gema, com chocolate branco e manjericão. Números e infusão: proposta (de 22/11). Confirmar se o chocolate é branco.",
    "grupos": [
@@ -2707,7 +2707,7 @@
    "origem": "mix",
    "rend": "≈ 600 g",
    "val": "5 dias refrigerado (proposta)",
-   "uso": "Merengue de verão",
+   "uso": "Merengue de verão (carta 01/12, R$ 48)",
    "alerg": "Contém álcool",
    "fonte": "Sua descrição de 22/11 (polpa de cajá, açúcar e cachaça cozidos; manga fresca por cima). Números: proposta.",
    "grupos": [
@@ -2765,7 +2765,7 @@
    "origem": "fran",
    "rend": "≈ 650 g · 6 porções",
    "val": "2 dias refrigerado (proposta) · RT",
-   "uso": "Ilha flutuante: base líquida do pudim de clara (G41)",
+   "uso": "Ilha flutuante (carta 01/12, R$ 38)",
    "alerg": "Leite · ovo",
    "fonte": "Sua decisão de 27/11: creme inglês aromatizado como o creme catalão (limão e canela), para a ilha flutuante.",
    "grupos": [
@@ -2830,7 +2830,7 @@
    "origem": "prop",
    "rend": "1 forma de 20 cm · 8 porções",
    "val": "2 dias refrigerado (proposta) · RT",
-   "uso": "Ilha flutuante, sobre o creme inglês à catalã (G40)",
+   "uso": "Ilha flutuante (carta 01/12, R$ 38)",
    "alerg": "Ovo",
    "fonte": "Sem ficha no grimório. Pudim de claras clássico: referência geral. Números: proposta. Gemas que sobram: creme catalão ou creme de chocolate e manjericão.",
    "grupos": [
@@ -2901,7 +2901,7 @@
    "origem": "prop",
    "rend": "≈ 8 porções de 110 g",
    "val": "3 dias refrigerado (proposta) · RT",
-   "uso": "A definir · par natural da calda de mirtilos",
+   "uso": "Sem uso na carta de 01/12 (pudim de iogurte saiu) · doce do dia do executivo",
    "alerg": "Leite",
    "fonte": "Sem ficha no grimório. Pudim gelado de iogurte com gelatina: referência geral. Números: proposta.",
    "grupos": [
@@ -2961,7 +2961,7 @@
    "origem": "grim",
    "rend": "≈ 350 g",
    "val": "5 dias refrigerado (DUE)",
-   "uso": "Pudim de iogurte · torta basca",
+   "uso": "Doce do dia do executivo (pudim de iogurte e torta basca saíram em 01/12)",
    "alerg": "Nenhum",
    "fonte": "Proporção da calda de frutas vermelhas da torta basca do DUE (B08), só com mirtilo, ×1,5. Raspas de limão galego: da torta basca de 10/11.",
    "grupos": [
@@ -3002,6 +3002,380 @@
    ],
    "ponto": "Brilhante, frutas inteiras na calda, ácido aparecendo.",
    "atencao": "Reduzir demais vira geleia.",
+   "notas": "",
+   "rev": "base"
+  },
+  {
+   "id": "G44",
+   "nome": "Ponzu leve com dashi",
+   "cat": "Caldos e molhos",
+   "praca": "Garde-manger",
+   "origem": "mix",
+   "rend": "≈ 480 ml",
+   "val": "3 dias refrigerado (proposta) · RT",
+   "uso": "Crudo do dia: 30 ml à parte, em ramequim",
+   "alerg": "Soja, glúten (shoyu), peixe (katsuobushi). Sem glúten: tamari",
+   "fonte": "Escolhido pelo Fran em 01/12 entre 3 opções. Proporção de referência das receitas japonesas (shoyu, cítrico e mirin 1 : 1 : ½), aliviada com dashi.",
+   "grupos": [
+    {
+     "t": "Dashi",
+     "itens": [
+      {
+       "q": "200",
+       "u": "ml",
+       "i": "Água filtrada fria",
+       "o": ""
+      },
+      {
+       "q": "10",
+       "u": "g",
+       "i": "Kombu",
+       "o": ""
+      },
+      {
+       "q": "5",
+       "u": "g",
+       "i": "Katsuobushi",
+       "o": ""
+      }
+     ]
+    },
+    {
+     "t": "Ponzu",
+     "itens": [
+      {
+       "q": "150",
+       "u": "ml",
+       "i": "Dashi frio",
+       "o": ""
+      },
+      {
+       "q": "120",
+       "u": "ml",
+       "i": "Shoyu japonês",
+       "o": ""
+      },
+      {
+       "q": "100",
+       "u": "ml",
+       "i": "Suco de limão tahiti",
+       "o": ""
+      },
+      {
+       "q": "50",
+       "u": "ml",
+       "i": "Suco de laranja-bahia",
+       "o": ""
+      },
+      {
+       "q": "40",
+       "u": "ml",
+       "i": "Mirin",
+       "o": "fervido 30 s"
+      },
+      {
+       "q": "20",
+       "u": "ml",
+       "i": "Vinagre de arroz sem tempero",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Dashi: kombu na água fria, geladeira de 12 h a 24 h.",
+    "Tirar o kombu, aquecer a 80 °C, juntar o katsuobushi, desligar, 10 min. Coar sem espremer e esfriar.",
+    "Mirin: ferver 30 s para tirar o álcool. Esfriar.",
+    "Misturar dashi, shoyu, cítricos, mirin e vinagre.",
+    "Geladeira por no mínimo 2 h antes do serviço. Etiqueta com data.",
+    "Kombu e katsuobushi usados: secar e guardar para furikake da casa."
+   ],
+   "ponto": "Salgado, ácido e umami leves: acompanha o lombo sem cobrir o peixe.",
+   "atencao": "Leva dashi: dura menos que o ponzu clássico. Cítrico espremido no dia do lote.",
+   "notas": "",
+   "rev": "ajustada"
+  },
+  {
+   "id": "G45",
+   "nome": "Alioli de tahine negro",
+   "cat": "Emulsões e cremes",
+   "praca": "Garde-manger",
+   "origem": "prop",
+   "rend": "≈ 250 g",
+   "val": "Igual ao G06 · RT",
+   "uso": "Trio de fish sliders (10 g por slider)",
+   "alerg": "Ovo, gergelim, mostarda",
+   "fonte": "Proposta do assistente (30/11): o G06 como base com tahine negro. A testar.",
+   "grupos": [
+    {
+     "t": "",
+     "itens": [
+      {
+       "q": "200",
+       "u": "g",
+       "i": "Alioli de sumac (G06)",
+       "o": "sem o sumac por cima"
+      },
+      {
+       "q": "50",
+       "u": "g",
+       "i": "Tahine negro",
+       "o": ""
+      },
+      {
+       "q": "10",
+       "u": "ml",
+       "i": "Suco de limão",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "q.b.",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Bater o tahine com o limão até liso.",
+    "Incorporar ao alioli com fouet, sem aquecer.",
+    "Acertar o sal. Bisnaga."
+   ],
+   "ponto": "Cinza-escuro, liso, gosto de gergelim tostado.",
+   "atencao": "Tahine em excesso amarga e engrossa demais.",
+   "notas": "",
+   "rev": "base"
+  },
+  {
+   "id": "G46",
+   "nome": "Vinagrete de tangerina",
+   "cat": "Azeites e temperos",
+   "praca": "Garde-manger",
+   "origem": "prop",
+   "rend": "≈ 250 ml",
+   "val": "3 dias refrigerado (proposta)",
+   "uso": "Salada verde · salada niçoise",
+   "alerg": "Mostarda",
+   "fonte": "Proposta do assistente (30/11). A testar.",
+   "grupos": [
+    {
+     "t": "",
+     "itens": [
+      {
+       "q": "200",
+       "u": "ml",
+       "i": "Suco de tangerina",
+       "o": "reduzido à metade"
+      },
+      {
+       "q": "20",
+       "u": "ml",
+       "i": "Suco de limão",
+       "o": ""
+      },
+      {
+       "q": "10",
+       "u": "g",
+       "i": "Mostarda de Dijon",
+       "o": ""
+      },
+      {
+       "q": "120",
+       "u": "ml",
+       "i": "Azeite extra virgem",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "q.b.",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Reduzir o suco de tangerina pela metade em fogo baixo. Esfriar.",
+    "Bater com limão, Dijon e sal.",
+    "Azeite em fio até emulsionar.",
+    "Emulsionar de novo antes do serviço."
+   ],
+   "ponto": "Ácido doce da tangerina, emulsionado.",
+   "atencao": "Separa parado: bater na hora.",
+   "notas": "",
+   "rev": "base"
+  },
+  {
+   "id": "G47",
+   "nome": "Manteiga de ervas",
+   "cat": "Azeites e temperos",
+   "praca": "Grelha",
+   "origem": "prop",
+   "rend": "≈ 300 g",
+   "val": "5 dias refrigerado · 30 dias congelada (proposta)",
+   "uso": "Ancho na brasa (20 g) · versão com mais limão no palmito pupunha",
+   "alerg": "Leite",
+   "fonte": "Proposta do assistente (30/11). A testar.",
+   "grupos": [
+    {
+     "t": "",
+     "itens": [
+      {
+       "q": "250",
+       "u": "g",
+       "i": "Manteiga sem sal em pomada",
+       "o": ""
+      },
+      {
+       "q": "20",
+       "u": "g",
+       "i": "Salsa picada",
+       "o": ""
+      },
+      {
+       "q": "10",
+       "u": "g",
+       "i": "Cebolinha picada",
+       "o": ""
+      },
+      {
+       "q": "5",
+       "u": "g",
+       "i": "Alho assado",
+       "o": ""
+      },
+      {
+       "q": "1",
+       "u": "un",
+       "i": "Limão (raspas)",
+       "o": "pupunha: raspas e 10 ml de suco"
+      },
+      {
+       "q": "3",
+       "u": "g",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Misturar tudo com espátula.",
+    "Rolo em filme, firmar na geladeira.",
+    "Rodelas de 20 g no serviço."
+   ],
+   "ponto": "Verde, perfumada, derrete sobre a carne.",
+   "atencao": "Alho cru em manteiga: só assado.",
+   "notas": "",
+   "rev": "base"
+  },
+  {
+   "id": "G48",
+   "nome": "Alioli de vinho branco e pimenta de cheiro",
+   "cat": "Emulsões e cremes",
+   "praca": "Garde-manger",
+   "origem": "prop",
+   "rend": "≈ 250 g",
+   "val": "Igual ao G06 · RT",
+   "uso": "Sanduíche de vieira (depois, 60 dias)",
+   "alerg": "Ovo, mostarda, sulfito",
+   "fonte": "Proposta do assistente (30/11). A testar.",
+   "grupos": [
+    {
+     "t": "",
+     "itens": [
+      {
+       "q": "200",
+       "u": "g",
+       "i": "Alioli de sumac (G06)",
+       "o": "sem o sumac"
+      },
+      {
+       "q": "100",
+       "u": "ml",
+       "i": "Vinho branco seco",
+       "o": "reduzido a 20 ml"
+      },
+      {
+       "q": "20",
+       "u": "ml",
+       "i": "Óleo de pimenta de cheiro e alho (G03)",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Reduzir o vinho a 20 ml. Esfriar.",
+    "Incorporar a redução e o óleo G03 ao alioli."
+   ],
+   "ponto": "Perfume de pimenta de cheiro, acidez do vinho.",
+   "atencao": "Redução quente talha.",
+   "notas": "",
+   "rev": "base"
+  },
+  {
+   "id": "G49",
+   "nome": "Maionese de camarão",
+   "cat": "Emulsões e cremes",
+   "praca": "Garde-manger",
+   "origem": "prop",
+   "rend": "≈ 250 g",
+   "val": "Igual ao G06 · RT",
+   "uso": "Salada de batata com camarão (depois, 30 dias)",
+   "alerg": "Ovo, mostarda, crustáceo, leite",
+   "fonte": "Proposta do assistente (30/11): 20% do óleo do alioli trocado por manteiga de camarão. A testar.",
+   "grupos": [
+    {
+     "t": "",
+     "itens": [
+      {
+       "q": "20",
+       "u": "ml",
+       "i": "Gema pasteurizada",
+       "o": ""
+      },
+      {
+       "q": "5",
+       "u": "g",
+       "i": "Mostarda de Dijon",
+       "o": ""
+      },
+      {
+       "q": "120",
+       "u": "ml",
+       "i": "Óleo gelado",
+       "o": ""
+      },
+      {
+       "q": "30",
+       "u": "g",
+       "i": "Manteiga de camarão (G28)",
+       "o": "derretida e fria"
+      },
+      {
+       "q": "10",
+       "u": "ml",
+       "i": "Suco de limão",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "q.b.",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Gema e Dijon no mixer.",
+    "Óleo em fio, depois a manteiga de camarão em fio.",
+    "Limão e sal."
+   ],
+   "ponto": "Laranja-claro, gosto de camarão.",
+   "atencao": "Manteiga quente talha.",
    "notas": "",
    "rev": "base"
   }
