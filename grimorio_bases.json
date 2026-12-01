@@ -657,7 +657,7 @@
    "rend": "≈ 800 g de molho + picles",
    "val": "Molho 3 dias · picles 15 dias refrigerado (proposta) · RT",
    "uso": "Trio de fish sliders: 10 g por slider, por cima (decidido em 01/12)",
-   "alerg": "Leite (base lactonese) ou ovo (se maionese) · mostarda",
+   "alerg": "Ovo (gema pasteurizada) · mostarda",
    "fonte": "Composição clássica do tártaro: referência geral. Picles no método do B17 do DUE (pré-cura 3% e calda quente). Picles de cenoura e sem alcaparra: seus, 27/11.",
    "grupos": [
     {
@@ -719,8 +719,8 @@
       {
        "q": "500",
        "u": "g",
-       "i": "Alioli da casa (base lactonese) ou maionese de gema pasteurizada",
-       "o": ""
+       "i": "Maionese de gema pasteurizada",
+       "o": "decidido em 01/12"
       },
       {
        "q": "100",
@@ -774,9 +774,9 @@
     "Misturar tudo no alioli. Acertar com limão e sal. Descansar 1 h antes do serviço."
    ],
    "ponto": "Crocante dos picles em todo garfo, ácido aparente, não aguado.",
-   "atencao": "Escorrer bem os picles, senão o molho solta água. Ovo cru só com a regra do RT.",
+   "atencao": "Escorrer bem os picles, senão o molho solta água. Só gema pasteurizada; validade do molho com o RT.",
    "notas": "",
-   "rev": "ajustada"
+   "rev": "fechada"
   },
   {
    "id": "G12",
