@@ -54,7 +54,7 @@ summary small{font-family:var(--sans);font-size:12.5px;color:var(--tinta-3);marg
 textarea{font:15px var(--sans);width:100%;min-height:160px;border:1px solid var(--regua);background:transparent;color:var(--tinta);padding:8px;margin-top:10px;display:none}
 </style></head>
 <body>
-<header><svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg><div><div class="logo">FISGA</div><div class="sub">Produção · v4 · 26/11</div></div><a class="volta" href="index.html">← INÍCIO</a></header>
+<header><svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg><div><div class="logo">FISGA</div><div class="sub">Produção · v5 · 02/12</div></div><a class="volta" href="index.html">← INÍCIO</a></header>
 <nav><div class="row" id="tabs"></div></nav>
 <main id="m"></main>
 <script>
@@ -75,7 +75,8 @@ I('seco','ml',['Azeite','Vinho branco','Dendê','Óleo de cozinha','Cerveja lage
 I('pao','un',['Pão preto','Brioche','Pão dos sliders','Pão do mexilhão']);
 I('casa','g',['Patacone','Molho de ervas e Dijon','Aioli de sumac','Vinagrete de pimenta de cheiro','Manteiga de camarão','Molho tártaro','Aioli de tahine negro','Creme de abacate','Aioli de vinho branco e pimenta de cheiro','Manteiga de ervas','Vinagrete de tangerina','Arroz base cozido','Mole verde','Base de moqueca','Maionese da casa','Tomate assado','Polvo cozido']);
 I('casa','ml',['Leite de tigre de tucupi','Caldo de peixe','Azeite vermelho']);
-var BPRACA={'Patacone':'E','Molho de ervas e Dijon':'GM','Aioli de sumac':'GM','Vinagrete de pimenta de cheiro':'GM','Manteiga de camarão':'E','Molho tártaro':'GM','Aioli de tahine negro':'GM','Creme de abacate':'GM','Aioli de vinho branco e pimenta de cheiro':'GM','Manteiga de ervas':'G','Vinagrete de tangerina':'GM','Arroz base cozido':'E','Mole verde':'E','Base de moqueca':'E','Maionese da casa':'GM','Tomate assado':'E','Polvo cozido':'E','Leite de tigre de tucupi':'GM','Caldo de peixe':'E','Azeite vermelho':'GM'};
+I('casa','g',['Massa de croqueta','Cotton onion']);I('casa','ml',['Azeite de missô, gengibre e alho','Óleo de pimenta de cheiro e alho']);
+var BPRACA={'Massa de croqueta':'E','Cotton onion':'E','Azeite de missô, gengibre e alho':'GM','Óleo de pimenta de cheiro e alho':'GM','Patacone':'E','Molho de ervas e Dijon':'GM','Aioli de sumac':'GM','Vinagrete de pimenta de cheiro':'GM','Manteiga de camarão':'E','Molho tártaro':'GM','Aioli de tahine negro':'GM','Creme de abacate':'GM','Aioli de vinho branco e pimenta de cheiro':'GM','Manteiga de ervas':'G','Vinagrete de tangerina':'GM','Arroz base cozido':'E','Mole verde':'E','Base de moqueca':'E','Maionese da casa':'GM','Tomate assado':'E','Polvo cozido':'E','Leite de tigre de tucupi':'GM','Caldo de peixe':'E','Azeite vermelho':'GM'};
 // lotes conhecidos (receita de 16/11); rendimento a pesar
 var LOTE={'Mole verde':[['Talos e folhas de brócolis',500],['Cebola',100],['Alho',40],['Semente de abóbora',80],['Gengibre',5],['Cebolinha',100],['Coentro',100],['Pimenta de cheiro',null]],
 'Polvo cozido':[['Polvo cru',1000]],
@@ -83,57 +84,53 @@ var LOTE={'Mole verde':[['Talos e folhas de brócolis',500],['Cebola',100],['Alh
 var N=null;
 // prato: [id,nome,praça,mix por 100 pax,serviço,ficha,nota]
 var PR=[
-['crudo','Crudo do dia','GM',8,'AJ',[['Peixe do dia (lombo, cru)',N],['Azeite',N],['Limão',N],['Flor de sal',N]]],
-['tiradito','Tiradito de tucupi','GM',8,'AJ',[['Peixe do dia (lombo, cru)',N],['Leite de tigre de tucupi',N]]],
-['tartar','Tartar de atum no patacone','GM',10,'AJ',[['Atum',N],['Patacone',N],['Molho de ervas e Dijon',N],['Cebola roxa',N],['Ciboulette',N],['Furikake',N]]],
+['crudo','Crudo do dia','GM',8,'AJ',[['Peixe do dia (lombo, cru)',90],['Azeite',10],['Limão',15],['Flor de sal',1]]],
+['tiradito','Tiradito de tucupi','GM',8,'AJ',[['Peixe do dia (lombo, cru)',100],['Leite de tigre de tucupi',60],['Coentro',N],['Pimenta de cheiro',N]]],
 ['caviar','Caviar de esturjão','GM',1,'AJ',[['Caviar de esturjão, lata 15 g',1]]],
-['e_cam','Espeto de camarão','G',8,'AJ',[['Camarão grande',N],['Aioli de sumac',N],['Vinagrete de pimenta de cheiro',N]]],
-['e_lula','Espeto de lula','G',5,'AJ',[['Lula',N],['Aioli de sumac',N],['Vinagrete de pimenta de cheiro',N]]],
-['e_polvo','Espeto de polvo','G',6,'AJ',[['Polvo cozido',N],['Aioli de sumac',N],['Vinagrete de pimenta de cheiro',N]]],
-['e_misto','Espeto misto','G',6,'AJ',[['Camarão grande',N],['Lula',40],['Polvo cozido',20],['Aioli de sumac',N],['Vinagrete de pimenta de cheiro',N]]],
-['e_ventr','Espetinho de ventrecha','G',6,'AJ',[['Ventrecha',N],['Vinagrete de pimenta de cheiro',N]]],
-['e_eryn','Espeto de cogumelo eryngii','G',3,'AJ',[['Cogumelo eryngii',N],['Missô',N],['Azeite',N],['Limão',N]]],
+['e_misto','Espeto misto','G',8,'AJ',[['Camarão grande',80],['Lula',40],['Polvo cozido',20],['Aioli de sumac',25],['Vinagrete de pimenta de cheiro',40],['Limão',30]],'2 camarões + 40 g de lula + 20 g de polvo'],
+['e_eryn','Espeto de cogumelo eryngii','G',4,'AJ',[['Cogumelo eryngii',150],['Azeite de missô, gengibre e alho',20],['Limão',20]]],
+['lula_grel','Lula grelhada inteira','G',5,'AJ',[['Lula',150],['Óleo de pimenta de cheiro e alho',10],['Limão',30]]],
 ['pao_cam','Pão de camarão','E',15,'AJ',[],'Ficha a receber no teste com o autor da receita'],
-['cam_frig','Camarão na frigideira','E',6,'AJ',[['Camarão',N],['Manteiga de camarão',N]]],
-['lula_dore','Lula à dorê','E',10,'AJ',[['Lula',N],['Farinha de trigo',N],['Ovo',N],['Molho tártaro',N],['Limão',N]]],
-['sliders','Trio de fish sliders','E',8,'AJ',[['Peixe dos sliders',120],['Panko',N],['Pão dos sliders',3],['Aioli de tahine negro',N],['Creme de abacate',N],['Cebola roxa',N],['Hortelã',N],['Limão',N]]],
-['mexilhao','Mexilhão na panelinha','E',5,'AJ',[['Mexilhão',N],['Vinho branco',N],['Manteiga',N],['Alho',N],['Salsa',N],['Pão do mexilhão',N]]],
-['s_polvo','Sanduíche de polvo','E',6,'AJ',[['Pão preto',1],['Polvo cozido',N],['Aioli de sumac',N],['Cebola',N],['Tomate assado',N],['Rúcula',N]],'Polvo com a grelha'],
-['s_vieira','Sanduíche de vieira','E',4,'AJ',[['Vieira',80],['Brioche',1],['Aioli de vinho branco e pimenta de cheiro',N],['Funcho',N],['Pepino',N]]],
+['cam_frig','Camarão na frigideira','E',6,'AJ',[['Camarão',200],['Manteiga de camarão',40],['Alho',5],['Vinho branco',30]]],
+['sliders','Trio de fish sliders','E',8,'AJ',[['Peixe dos sliders',120],['Panko',N],['Pão dos sliders',3],['Aioli de tahine negro',30],['Creme de abacate',30],['Cebola roxa',15],['Hortelã',3],['Limão',N]]],
+['mexilhao','Mexilhão na panelinha','E',5,'AJ',[['Mexilhão',500],['Vinho branco',60],['Manteiga',30],['Alho',6],['Salsa',4],['Pão do mexilhão',1]]],
+['s_polvo','Sanduíche de polvo','E',6,'AJ',[['Pão preto',1],['Polvo cozido',120],['Aioli de sumac',25],['Cotton onion',10],['Tomate assado',50],['Rúcula',10]],'Polvo com a grelha'],
 ['pele','Pele crocante','E',6,'AJ',[],'A pele vem do peixe do dia'],
-['peixe_p','Peixe na brasa P','G',8,'AJ',[['Peixe do dia (porção na brasa)',N],['Limão',N],['Azeite',N]],'Guarnições à parte'],
-['peixe_m','Peixe na brasa M','G',10,'AJ',[['Peixe do dia (porção na brasa)',N],['Limão',N],['Azeite',N]],'Guarnições à parte'],
-['peixe_g','Peixe na brasa G','G',4,'AJ',[['Peixe do dia (porção na brasa)',N],['Limão',N],['Azeite',N]],'Guarnições à parte'],
-['polvo','Polvo grelhado','G',6,'AJ',[['Polvo cozido',N],['Azeite vermelho',N]],'Sai sozinho; purê à parte'],
-['ancho','Ancho na brasa','G',5,'AJ',[['Ancho',260],['Manteiga de ervas',N]]],
-['vongole','Espaguete alle vongole','E',5,'AJ',[['Vôngole',N],['Espaguete',N],['Alho',N],['Vinho branco',N],['Azeite',N]]],
-['caldeirada','Caldeirada na panela de barro','E',3,'AJ',[['Peixe da caldeirada',N],['Tomate',N],['Açafrão',N],['Vinho branco',N],['Caldo de peixe',N]],'Filé marcado na brasa termina no caldo rico da cabeça'],
-['nicoise','Salada niçoise','GM',5,'AJ',[['Carapau ou anchova',N],['Ovo',N],['Azeitona preta',N],['Folhas',N],['Vinagrete de tangerina',N]]],
-['brocolis','Brócolis grelhado com batatas','G',4,'AJ',[['Brócolis',N],['Batata',N]]],
-['palmito','Palmito pupunha','G',4,'AJ',[['Palmito pupunha',N],['Manteiga',N],['Limão',N]]],
-['verde','Salada verde','GM',6,'AJ',[['Alface',N],['Rúcula',N],['Agrião',N],['Vinagrete de tangerina',N]]],
-['g_sbat','Salada de batata com camarão','GM',6,'AJ',[['Batata',N],['Maionese da casa',N],['Camarão',N]],'Guarnição'],
-['g_pure_b','Purê de banana-da-terra','E',12,'AJ',[['Banana-da-terra',N],['Caldo de peixe',N],['Azeite vermelho',N]],'Guarnição'],
+['croqueta','Croqueta de peixe','E',8,'AJ',[['Massa de croqueta',120],['Aioli de sumac',20]],'4 × 30 g'],
+['peixe_p','Peixe na brasa P','G',8,'AJ',[['Peixe do dia (porção na brasa)',350],['Limão',40],['Azeite',10]],'Guarnições à parte'],
+['peixe_m','Peixe na brasa M','G',10,'AJ',[['Peixe do dia (porção na brasa)',550],['Limão',60],['Azeite',15]],'Guarnições à parte'],
+['peixe_g','Peixe na brasa G','G',4,'AJ',[['Peixe do dia (porção na brasa)',800],['Limão',80],['Azeite',20]],'Guarnições à parte'],
+['polvo','Polvo grelhado','G',6,'AJ',[['Polvo cozido',400],['Azeite vermelho',15],['Vinagrete de pimenta de cheiro',40],['Limão',50]],'Sai sozinho; purê à parte'],
+['ancho','Ancho na brasa','G',5,'AJ',[['Ancho',260],['Manteiga de ervas',20]]],
+['vongole','Espaguete alle vongole','E',5,'AJ',[['Vôngole',250],['Espaguete',120],['Alho',8],['Vinho branco',50],['Azeite',30]]],
+['caldeirada','Caldeirada na panela de barro','E',3,'AJ',[['Peixe da caldeirada',400],['Tomate',400],['Cebola',100],['Alho',15],['Açafrão',0.1],['Vinho branco',100],['Caldo de peixe',600]],'Filé marcado na brasa termina no caldo rico da cabeça'],
+['nicoise','Salada niçoise','GM',5,'AJ',[['Carapau ou anchova',80],['Ovo',1],['Azeitona preta',20],['Folhas',60],['Batata',60],['Vinagrete de tangerina',N]]],
+['brocolis','Brócolis grelhado com batatas','G',4,'AJ',[['Brócolis',200],['Batata',150],['Vinagrete de pimenta de cheiro',30]]],
+['palmito','Palmito pupunha','G',4,'AJ',[['Palmito pupunha',250],['Manteiga',20],['Limão',20]]],
+['verde','Salada verde','GM',6,'AJ',[['Alface',N],['Rúcula',N],['Agrião',N],['Vinagrete de tangerina',N]],'80 g de folhas no total'],
+['g_pure_b','Purê de banana-da-terra','E',12,'AJ',[['Banana-da-terra',N],['Caldo de peixe',N],['Azeite vermelho',5]],'Guarnição · 200 g'],
 ['g_averde','Arroz verde','E',10,'AJ',[['Arroz base cozido',180],['Mole verde',100],['Caldo de peixe',100],['Manteiga',20],['Leite de tigre de tucupi',20],['Cebolinha',5]],'Guarnição · porção da ficha, 16/11'],
 ['g_alar','Arroz laranja','E',10,'AJ',[['Arroz base cozido',180],['Base de moqueca',100],['Caldo de peixe',100],['Vinagrete de pimenta de cheiro',80]],'Guarnição · porção da ficha, 16/11'],
-['g_farofa','Farofa de cebola e dendê','E',10,'AJ',[['Cebola',N],['Dendê',N],['Manteiga',N],['Farinha de mandioca',N]],'Guarnição'],
-['g_batata','Batata frita','E',15,'AJ',[['Batata',N]],'Guarnição'],
-['g_abranco','Arroz branco','E',6,'AJ',[['Arroz branco',N]],'Guarnição'],
-['g_pure_bat','Purê de batata','E',5,'AJ',[['Batata',N],['Manteiga',N],['Leite',N]],'Guarnição'],
-['g_legumes','Legumes grelhados','G',6,'AJ',[['Legumes da estação',N]],'Guarnição'],
+['g_farofa','Farofa de cebola e dendê','E',10,'AJ',[['Cebola',N],['Dendê',N],['Manteiga',N],['Farinha de mandioca',N]],'Guarnição · 80 g'],
+['g_batata','Batata frita','E',15,'AJ',[['Batata',250]],'Guarnição'],
+['g_abranco','Arroz branco','E',6,'AJ',[['Arroz branco',N]],'Guarnição · 180 g cozido'],
+['g_pure_bat','Purê de batata','E',5,'AJ',[['Batata',N],['Manteiga',N],['Leite',N]],'Guarnição · 200 g'],
+['g_legumes','Legumes grelhados','G',6,'AJ',[['Legumes da estação',220],['Azeite',10]],'Guarnição'],
 ['pudim','Pudim de leite queimado','C',8,'AJ',[],'Ficha da confeitaria'],
 ['sorbet','Sorbet de limão siciliano','C',4,'AJ',[],'Comprado'],
-['basca','Torta basca de avelã','C',6,'AJ',[],'Ficha da confeitaria'],
-['namelaka','Namelaka','C',5,'AJ',[],'Ficha da confeitaria'],
-['banana','Banana-da-terra na brasa','C',4,'AJ',[['Banana-da-terra',N],['Queijo coalho',N],['Melaço',N]],'Brasa com a grelha'],
+['namelaka','Namelaka de chocolate','C',5,'AJ',[],'Ficha da confeitaria'],
+['banana','Banana-da-terra na brasa','C',4,'AJ',[['Banana-da-terra',220],['Queijo coalho',50],['Melaço',15]],'Brasa com a grelha'],
+['merengue','Merengue de verão','C',4,'AJ',[],'Bases G37, G38 e G39'],
+['ilha','Ilha flutuante','C',4,'AJ',[],'Bases G40 e G41'],
 ['exec','Almoço executivo','E',40,'X',[],'Terça a sexta, no almoço. Ficha a fechar']];
-var GUAR=['g_pure_b','g_averde','g_alar','g_farofa','g_batata','g_sbat','g_abranco','g_pure_bat','g_legumes'];
-var SHARE0={g_pure_b:20,g_averde:15,g_alar:15,g_farofa:15,g_batata:15,g_sbat:5,g_abranco:5,g_pure_bat:5,g_legumes:5};
+var GUAR=['g_pure_b','g_averde','g_alar','g_farofa','g_batata','g_abranco','g_pure_bat','g_legumes'];
+var SHARE0={g_pure_b:20,g_averde:15,g_alar:15,g_farofa:15,g_batata:20,g_abranco:5,g_pure_bat:5,g_legumes:5};
 var DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 var PAX0={0:[60,0],1:[0,0],2:[30,50],3:[30,50],4:[30,50],5:[30,50],6:[30,50]};
 
 var S0={pax:PAX0,margem:10,mix:{},share:SHARE0,per:{},fic:{},rend:{},est:{},pronto:{},feito:{},vend:{},paxv:'',dataP:'',dataD:''};
 var S=ler();if(!S.v2){GUAR.forEach(function(g){delete S.mix[g]});S.v2=1;gravar()}
+if(!S.v3){var lt={};for(var k in S.fic){if(LOTE[k.split('|')[0]])lt[k]=S.fic[k]}S.fic=lt;S.v3=1;gravar()}
 function ler(){var s;try{s=JSON.parse(localStorage.getItem('fisga_prod')||'null')}catch(x){}s=s||{};for(var k in S0)if(s[k]==null)s[k]=JSON.parse(JSON.stringify(S0[k]));return s}
 function gravar(){try{localStorage.setItem('fisga_prod',JSON.stringify(S))}catch(x){}}
 var TAB='prod';try{TAB=localStorage.getItem('fisga_prod_tab')||'prod'}catch(x){}
@@ -191,7 +188,9 @@ function txtProd(d,r,acc){var w=dt(d).getDay(),s='*FISGA · Produção · '+DIAS
   PR.forEach(function(p){if(p[2]===pc&&r[p[0]]>0){var f=Math.max(0,r[p[0]]-(+(S.pronto[k]||{})[p[0]]||0));if(f>0)L.push('• '+p[1]+': '+f+' porç.')}});if(L.length)s+='\n\n*'+PRACA[pc]+'*\n'+L.join('\n')});return s}
 
 // PEDIDOS
-function vPed(m){var d=S.dataP||hoje();titulo(m,'Lista de pedidos','Soma a previsão dos próximos dias pelo prazo de cada categoria e desconta o estoque.');
+function aud(){try{return JSON.parse(localStorage.getItem('fisga_estoque')||'null')}catch(x){return null}}
+function estq(n){if(S.est[n]!=null&&S.est[n]!=='')return +S.est[n];var a=aud();if(a&&a.cont&&a.cont[n]!=null&&a.cont[n]!=='')return +a.cont[n];return 0}
+function vPed(m){var d=S.dataP||hoje();titulo(m,'Lista de pedidos','Soma a previsão dos próximos dias pelo prazo de cada categoria e desconta o estoque. O estoque vem da última auditoria feita neste celular; digite por cima para corrigir.');var au=aud();if(au&&au.data)m.appendChild(E('p',{class:'aviso'},'Estoque da auditoria de '+br(au.data)+(au.quem?' · '+au.quem:'')+'.'));else{var lk=E('p',{class:'aviso'},'Sem auditoria de estoque neste celular. ');var aa=E('a',{href:'estoque.html'},'Fazer a contagem →');lk.appendChild(aa);m.appendChild(lk)}
  var c=E('div',{class:'campo'},'Pedido a partir de');var di=E('input',{type:'date'});di.value=d;di.onchange=function(){S.dataP=di.value;gravar();desenha()};c.appendChild(di);m.appendChild(c);
  var miss={},faltaF={};Object.keys(CAT).forEach(function(cat){if(cat==='casa')return;var P=per(cat);if(!P)return;var acc={};
   for(var i=0;i<P;i++){var dd=dt(d);dd.setDate(dd.getDate()+i);var r=porcoes(iso(dd));necess(r,acc,miss)}explode(acc,miss);
@@ -199,9 +198,9 @@ function vPed(m){var d=S.dataP||hoje();titulo(m,'Lista de pedidos','Soma a previ
   var fim=dt(d);fim.setDate(fim.getDate()+P-1);
   m.appendChild(E('h2',{class:cat==='horti'?'fr':''},CAT[cat][0]+' · '+P+(P>1?' dias':' dia')+' · até '+br(iso(fim))));
   if(!itens.length)m.appendChild(E('p',{class:'falta'},'Sem gramagem na ficha ainda para esta categoria.'));
-  itens.forEach(function(n){var u=INS[n][1],e=+(S.est[n]||0),f=Math.max(0,acc[n]-(u==='un'?e:e*(u==='g'||u==='ml'?1000:1)));
+  itens.forEach(function(n){var u=INS[n][1],e=estq(n),f=Math.max(0,acc[n]-(u==='un'?e:e*(u==='g'||u==='ml'?1000:1)));
    var l=E('div',{class:'ped'+(f<=0?' zero':'')}),t=E('div');t.appendChild(E('b',{},n));t.appendChild(E('small',{},'precisa '+fmt(acc[n],u)+' · estoque em '+(u==='un'?'un':u==='g'?'kg':'L')));
-   var q=E('div',{class:'q'},f>0?fmt(f,u):'ok');l.appendChild(t);l.appendChild(q);l.appendChild(num(S.est[n],function(v){S.est[n]=v;desenha()},'0'));m.appendChild(l)});
+   var q=E('div',{class:'q'},f>0?fmt(f,u):'ok');l.appendChild(t);l.appendChild(q);l.appendChild(num(S.est[n],function(v){S.est[n]=v;desenha()},(function(){var a=aud();return a&&a.cont&&a.cont[n]!=null&&a.cont[n]!==''?String(a.cont[n]):'0'})()));m.appendChild(l)});
   faltaF[cat]=semFicha});
  var mk=Object.keys(miss).filter(function(k){return k.indexOf(':')<0});
  if(mk.length||Object.keys(miss).length){var a=E('div',{class:'aviso'});a.appendChild(E('b',{},'Fora da conta por falta de ficha'));
@@ -209,7 +208,7 @@ function vPed(m){var d=S.dataP||hoje();titulo(m,'Lista de pedidos','Soma a previ
   Object.keys(miss).filter(function(k){return k.indexOf('rend:')===0}).forEach(function(k){a.appendChild(E('div',{class:'falta'},k.slice(5)+': falta o rendimento do lote'))});
   a.appendChild(E('div',{class:'falta'},'Preencha na aba Fichas e a lista completa sozinha.'));m.appendChild(a)}
  var ac=E('div',{class:'acoes'});ac.appendChild(zap(function(){return txtPed(m)}));var cp=copiar(function(){return txtPed(m)});ac.appendChild(cp[0]);m.appendChild(ac);m.appendChild(cp[1]);
- PR.filter(function(p){return p[5].length===0}).length&&m.appendChild(E('p',{class:'rodape'},'Sem insumos listados: pão de camarão (ficha a receber), doces da confeitaria, executivo e pele crocante. Pescado: o prazo de 1 dia é proposta; confirmar os dias de entrega com o fornecedor.'));nota(m)}
+ PR.filter(function(p){return p[5].length===0}).length&&m.appendChild(E('p',{class:'rodape'},'Sem insumos listados: pão de camarão (ficha a receber), doces da confeitaria (bases no grimório), executivo e pele crocante. Pescado: o prazo de 1 dia é proposta; confirmar os dias de entrega com o fornecedor.'));nota(m)}
 function txtPed(m){var s='*FISGA · Pedido · '+br(S.dataP||hoje())+'*',cur='';m.querySelectorAll('h2,.ped').forEach(function(e){if(e.tagName==='H2'){cur='\n\n*'+e.textContent+'*';return}var q=e.querySelector('.q').textContent;if(q!=='ok'){if(cur){s+=cur;cur=''}s+='\n• '+e.querySelector('b').textContent+': '+q}});return s}
 
 // PREVISÃO
@@ -235,7 +234,7 @@ function vMix(m){titulo(m,'Mix de vendas','Quantos pedem cada prato a cada 100 p
  m.appendChild(E('p',{class:'rodape'},'Guarnições são vendidas à parte e entram só pelo mix.'))}
 
 // FICHAS
-function vFic(m){titulo(m,'Fichas para o cálculo','Quantidade de cada insumo por porção. Em branco, o insumo fica fora do pedido. Valores preenchidos vieram das suas receitas de 16/11.');
+function vFic(m){titulo(m,'Fichas para o cálculo','Quantidade de cada insumo por porção. Em branco, o insumo fica fora do pedido. Gramaturas das fichas da carta (fichas.html); a maioria ainda é para pesar no serviço.');
  ['G','GM','E','C'].forEach(function(pc){m.appendChild(E('h2',{},PRACA[pc]));PR.filter(function(p){return p[2]===pc}).forEach(function(p){var dd=E('details'),su=E('summary',{},p[1]);var fal=p[5].filter(function(x,i){return qf(p,i)==null}).length;su.appendChild(E('small',{},p[5].length?(fal?fal+' em branco':'completa'):(p[6]||'sem insumos')));dd.appendChild(su);
   p[5].forEach(function(x,i){var r=E('div',{class:'fi'});r.appendChild(E('div',{},x[0]));r.appendChild(num(qf(p,i),function(v){S.fic[p[0]+'|'+i]=v},'—'));r.appendChild(E('i',{},INS[x[0]][1]));dd.appendChild(r)});m.appendChild(dd)})});
  m.appendChild(E('h2',{class:'fr'},'Lotes das bases'));Object.keys(LOTE).forEach(function(b){var dd=E('details'),su=E('summary',{},b);su.appendChild(E('small',{},rend(b)?'rende '+fmt(rend(b),'g'):'falta o rendimento'));dd.appendChild(su);

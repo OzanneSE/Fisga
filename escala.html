@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E9E3D8">
+<title>Fisga · Escala</title>
+<link rel="stylesheet" href="fisga.css">
+<style>
+body{padding:0 0 60px}
+header{padding:22px 18px 16px;display:flex;align-items:center;gap:14px;text-align:left}
+header .marca{width:26px;height:42px;margin:0}
+header .marca line,header .marca path{stroke-width:3}
+.logo{font-family:var(--cond);font-weight:300;font-size:30px;letter-spacing:.3em;line-height:1}
+.sub{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.24em;color:var(--tinta-3);margin-top:6px;text-transform:uppercase}
+.volta{white-space:nowrap;margin-left:auto;align-self:flex-start;font-family:var(--sans);font-size:12px;letter-spacing:.12em;color:var(--tinta-3);text-decoration:none;border:1px solid var(--regua);padding:6px 10px;border-radius:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:2px solid var(--fogo)}
+.row{display:flex;overflow-x:auto;gap:6px;padding:7px 12px;scrollbar-width:none}
+button,.btn{font:600 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--regua);background:transparent;color:var(--tinta-2);padding:10px 12px;border-radius:2px;white-space:nowrap;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+nav button[aria-selected=true]{background:var(--fogo);border-color:var(--fogo);color:#F2EDE4}
+main{max-width:640px;margin:0 auto;padding:22px 18px}
+.quem{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2}
+.pr{font-family:var(--sans);font-size:14.5px;line-height:1.45;color:var(--tinta-3);margin:6px 0 14px}
+h2{font:600 12.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--fogo);margin:30px 0 4px;padding-left:12px;border-left:2px solid var(--fogo)}
+h2.fr{color:var(--frio);border-color:var(--frio)}
+.l{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--regua);padding:10px 0}
+.l .t{flex:1;min-width:0}
+.l b{font-family:var(--serif);font-weight:500;font-size:17.5px;line-height:1.25;display:block}
+.l small{display:block;font-family:var(--sans);font-size:13px;color:var(--tinta-3);margin-top:1px}
+.q{font-family:var(--sans);font-weight:600;font-size:18px;white-space:nowrap;text-align:right}
+.q span{font-weight:400;font-size:13px;color:var(--tinta-3)}
+.l input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;accent-color:var(--fogo)}
+.l.ok b{text-decoration:line-through;color:var(--tinta-3)}
+input[type=number],input[type=date],input[type=text]{font:16px var(--sans);border:1px solid var(--regua);border-radius:2px;background:transparent;color:var(--tinta);padding:7px 8px;width:84px;text-align:right}
+input[type=date]{width:auto;text-align:left}
+.campo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--regua);font-family:var(--sans);font-size:15px;color:var(--tinta-2)}
+.dia{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--regua);font-family:var(--sans);font-size:15px}
+.dia.cab2{font-size:11.5px;letter-spacing:.16em;color:var(--tinta-3);text-transform:uppercase;border:0}
+.dia .x{text-align:center;color:var(--tinta-3)}
+.tot{font-family:var(--sans);font-size:14px;color:var(--tinta-2);margin-top:10px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acoes .btn,.acoes button{flex:1}
+.cheio2{background:var(--tinta)!important;color:var(--fundo)!important;border-color:var(--tinta)!important}
+.aviso{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--tinta-2);border-left:2px dashed var(--fogo);padding:6px 0 6px 12px;margin:14px 0}
+.falta{font-family:var(--sans);font-size:13.5px;color:var(--tinta-2);line-height:1.5}
+.rodape{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--tinta-3);margin-top:20px}
+.ped{display:grid;grid-template-columns:1fr auto 84px;gap:10px;align-items:center;border-bottom:1px solid var(--regua);padding:9px 0}
+.ped b{font-family:var(--serif);font-weight:500;font-size:17px}
+.ped small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--tinta-3)}
+.zero{opacity:.5}
+details{border-bottom:1px solid var(--regua);padding:10px 0}
+summary{font-family:var(--serif);font-weight:500;font-size:17.5px;cursor:pointer}
+summary small{font-family:var(--sans);font-size:12.5px;color:var(--tinta-3);margin-left:6px}
+.fi{display:grid;grid-template-columns:1fr 84px 34px;gap:8px;align-items:center;padding:5px 0 5px 10px;font-family:var(--sans);font-size:14.5px;color:var(--tinta-2)}
+.fi i{font-style:normal;color:var(--tinta-3);font-size:12.5px}
+textarea{font:15px var(--sans);width:100%;min-height:160px;border:1px solid var(--regua);background:transparent;color:var(--tinta);padding:8px;margin-top:10px;display:none}
+
+.sem{display:flex;gap:6px;margin:6px 0 10px;overflow-x:auto;scrollbar-width:none}
+.sem button{flex:1;padding:9px 4px}
+.sem button[aria-selected=true]{background:var(--tinta);border-color:var(--tinta);color:var(--fundo)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--sans);font-size:12.5px;margin-top:6px}
+th,td{border:1px solid var(--regua);padding:6px 1px;text-align:center}
+th{font-weight:600;font-size:11px;letter-spacing:.06em;color:var(--tinta-3)}
+th small{display:block;font-weight:400;letter-spacing:0}
+th:first-child,td.n{width:27%;text-align:left;padding-left:6px}
+td.n{font-family:var(--serif);font-size:14.5px}
+td.g{text-align:left;padding-left:6px;font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);background:rgba(127,127,127,.08)}
+.D{background:rgba(201,160,60,.28)}.N{background:rgba(63,110,124,.30)}.A{background:rgba(158,43,34,.20)}.f{color:var(--tinta-3)}
+th.hj,td.hj{outline:2px solid var(--fogo);outline-offset:-2px}
+th.ab{color:var(--fogo)}
+.leg2{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans);font-size:12.5px;color:var(--tinta-2);margin:10px 0}
+.leg2 span{display:inline-flex;align-items:center;gap:6px}.leg2 i{display:inline-block;width:14px;height:14px;border:1px solid var(--regua)}
+.hr{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--regua);padding:9px 0;font-family:var(--sans);font-size:15px}
+.hr span:last-child{font-weight:600;text-align:right}
+@media print{nav,.sem,.volta{display:none!important}}
+</style></head>
+<body>
+<header><svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg><div><div class="logo">FISGA</div><div class="sub">Escala · proposta · 26/11</div></div><a class="volta" href="index.html">← INÍCIO</a></header>
+<nav><div class="row" id="tabs"></div></nav>
+<main id="m"></main>
+<script>
+try{if(localStorage.getItem('fisga_tema')==='e')document.body.classList.add('escuro')}catch(x){}
+var ESC=[{"P. Henrique": ["F", "D", "D", "D", "D", "D"], "Maurício": ["N", "N", "N", "N", "N", "F"], "Caio": ["D", "D", "D", "D", "D", "F"], "Derek": ["N", "N", "F", "N", "N", "N"], "Alan": ["D", "F", "D", "D", "D", "D"], "Pedro": ["N", "N", "N", "F", "N", "N"], "Alex": ["A", "F", "A", "A", "A", "A"], "Curinga": ["Gre:D", "Ent:D", "GM:N", "Ent:N", "F", "GM:D"]}, {"P. Henrique": ["D", "F", "D", "D", "D", "D"], "Maurício": ["N", "N", "F", "N", "N", "N"], "Caio": ["F", "D", "D", "D", "D", "D"], "Derek": ["N", "N", "N", "N", "N", "F"], "Alan": ["D", "D", "D", "D", "D", "F"], "Pedro": ["N", "N", "N", "F", "N", "N"], "Alex": ["A", "F", "A", "A", "A", "A"], "Curinga": ["GM:D", "Gre:D", "Gre:N", "Ent:N", "F", "Ent:D"]}, {"P. Henrique": ["D", "D", "D", "D", "D", "F"], "Maurício": ["N", "N", "F", "N", "N", "N"], "Caio": ["F", "D", "D", "D", "D", "D"], "Derek": ["N", "N", "N", "F", "N", "N"], "Alan": ["D", "F", "D", "D", "D", "D"], "Pedro": ["N", "N", "N", "N", "N", "F"], "Alex": ["A", "A", "A", "A", "A", "F"], "Curinga": ["GM:D", "Ent:D", "Gre:N", "GM:N", "F", "Gre:D"]}];var GRUPOS=[["Grelha", ["P. Henrique", "Maurício"]], ["Garde-manger", ["Caio", "Derek"]], ["Entremetier", ["Alan", "Pedro"]], ["Confeitaria", ["Alex"]], ["Cobertura", ["Curinga"]]];var INICIO='2026-12-01';
+var DIAS=['Ter','Qua','Qui','Sex','Sáb','Dom'];
+function E(t,a,x){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+function dt(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function hoje(){var d=new Date(Date.now()-3*3600e3);return d.toISOString().slice(0,10)}
+function br(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+// semana corrente (a partir de 01/12, terça) e qual das 3 do rodízio
+function semAtual(){var h=dt(hoje()),i=dt(INICIO),n=Math.floor((h-i)/864e5/7);return Math.max(0,n)}
+var TAB='escala',OFF=null;
+function tabs(){var r=document.getElementById('tabs');r.textContent='';[['escala','Escala'],['horarios','Horários e regras']].forEach(function(t){var b=E('button',{'aria-selected':t[0]===TAB},t[1]);b.onclick=function(){TAB=t[0];desenha();scrollTo(0,0)};r.appendChild(b)})}
+function desenha(){tabs();var m=document.getElementById('m');m.textContent='';(TAB==='escala'?vEsc:vHor)(m)}
+function vEsc(m){var cur=semAtual();if(OFF===null)OFF=cur;
+ m.appendChild(E('div',{class:'quem'},'Escala da cozinha'));
+ m.appendChild(E('div',{class:'pr'},'Proposta de 26/11, rodízio de 3 semanas. Segunda: casa fechada e folga de todos. Abertura no sábado, 05/12.'));
+ var sb=E('div',{class:'sem'});for(var k=Math.max(0,cur-1);k<cur+4;k++)(function(k){var a=dt(INICIO);a.setDate(a.getDate()+k*7);var z=new Date(a);z.setDate(z.getDate()+5);
+  var b=E('button',{'aria-selected':k===OFF},br(a)+'–'+br(z));b.onclick=function(){OFF=k;desenha()};sb.appendChild(b)})(k);m.appendChild(sb);
+ var ini=dt(INICIO);ini.setDate(ini.getDate()+OFF*7);var w=ESC[OFF%3],hj=hoje();
+ m.appendChild(E('p',{class:'tot'},'Semana '+(OFF%3+1)+' do rodízio'+(OFF===0?' · terça a sexta de pré-abertura (treino e produção)':'')));
+ var t=E('table'),h=E('tr');h.appendChild(E('th',{},'Quem'));
+ DIAS.forEach(function(d,i){var x=new Date(ini);x.setDate(x.getDate()+i);var th=E('th',{class:(iso(x)===hj?'hj ':'')+(iso(x)==='2026-12-05'?'ab':'')},d);th.appendChild(E('small',{},iso(x)==='2026-12-05'?'abre':br(x)));h.appendChild(th)});t.appendChild(h);
+ GRUPOS.forEach(function(g){var r=E('tr');r.appendChild(E('td',{class:'g',colspan:'7'},g[0]));t.appendChild(r);
+  g[1].forEach(function(n){var r2=E('tr');r2.appendChild(E('td',{class:'n'},n));w[n].forEach(function(v,i){var x=new Date(ini);x.setDate(x.getDate()+i);var p=v.split(':'),tu=p.length>1?p[1]:p[0],tx=p.length>1?p[0]+' '+p[1]:v;
+   r2.appendChild(E('td',{class:(tu==='F'?'f':tu)+(iso(x)===hj?' hj':'')},tx))});t.appendChild(r2)})});
+ m.appendChild(t);
+ var lg=E('div',{class:'leg2'});[['D','dia'],['N','noite'],['A','confeitaria'],['f','F = folga']].forEach(function(x){var s=E('span'),i=E('i',{class:x[0]});s.appendChild(i);s.appendChild(document.createTextNode(x[1]));lg.appendChild(s)});m.appendChild(lg);
+ m.appendChild(E('p',{class:'rodape'},'Curinga: Gre, GM ou Ent mostra a praça que ele cobre. Curinga e pia ainda a definir. A sua folga e quem responde nela: a definir.'))}
+function vHor(m){m.appendChild(E('div',{class:'quem'},'Horários e regras'));m.appendChild(E('div',{class:'pr'},'Casa aberta de terça a sábado, das 12h às 16h e das 18h às 23h. Domingo, das 11h às 16h. Segunda, fechado.'));
+ m.appendChild(E('h2',{},'Turnos'));[['Dia · terça a sábado','08:00–17:24'],['Noite · terça a sábado','15:00–00:00'],['Domingo · dia e curinga','08:00–17:00'],['Domingo · noite','11:00–18:00'],['Confeitaria · terça a sábado','10:00–19:24'],['Confeitaria · domingo','09:00–17:00'],['Passagem de turno','16:00']].forEach(function(x){var r=E('div',{class:'hr'});r.appendChild(E('span',{},x[0]));r.appendChild(E('span',{},x[1]));m.appendChild(r)});
+ m.appendChild(E('h2',{},'Regras'));['1 h de intervalo em todos os turnos.','Depois das 19:24, o garde-manger solta os doces.','Até 42 h por semana e 11 h de descanso entre um turno e outro.','Um domingo de folga a cada 3 semanas por pessoa (mulheres: a cada 15 dias).'].forEach(function(x){m.appendChild(E('p',{class:'falta',style:'padding:6px 0;border-bottom:1px solid var(--regua)'},x))});
+ m.appendChild(E('p',{class:'rodape'},'Proposta a validar com o contador e a convenção coletiva.'))}
+desenha();
+</script>
+</body></html>
