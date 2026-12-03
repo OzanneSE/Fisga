@@ -11,6 +11,6 @@ Ferramentas da cozinha do Fisga (peixe, brasa e vinho · Pinheiros, São Paulo).
 - `escala.html`: escala da cozinha (interno)
 - `peixes.html`: guia de peixes
 - `rh.html`: setores, cargos e treinamento
-- `grimorio.html`: grimório de bases (49 fichas); `grimorio_bases.json` são os mesmos dados, para importar no editor
+- `livro.html`: livro de receitas, 49 bases em lote de produção (rendimento, porções, giro, quando produzir, como guardar; ×1 e ×2); `livro_receitas.json` são os mesmos dados, para importar no editor. `grimorio.html` só redireciona para o livro
 
 Páginas estáticas, abrem no celular. Site com login (Cloudflare Access). Abertura: 05/12/2026. Marcações ficam salvas no aparelho de cada um.

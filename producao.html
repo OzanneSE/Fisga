@@ -208,7 +208,7 @@ function vPed(m){var d=S.dataP||hoje();titulo(m,'Lista de pedidos','Soma a previ
   Object.keys(miss).filter(function(k){return k.indexOf('rend:')===0}).forEach(function(k){a.appendChild(E('div',{class:'falta'},k.slice(5)+': falta o rendimento do lote'))});
   a.appendChild(E('div',{class:'falta'},'Preencha na aba Fichas e a lista completa sozinha.'));m.appendChild(a)}
  var ac=E('div',{class:'acoes'});ac.appendChild(zap(function(){return txtPed(m)}));var cp=copiar(function(){return txtPed(m)});ac.appendChild(cp[0]);m.appendChild(ac);m.appendChild(cp[1]);
- PR.filter(function(p){return p[5].length===0}).length&&m.appendChild(E('p',{class:'rodape'},'Sem insumos listados: pão de camarão (ficha a receber), doces da confeitaria (bases no grimório), executivo e pele crocante. Pescado: o prazo de 1 dia é proposta; confirmar os dias de entrega com o fornecedor.'));nota(m)}
+ PR.filter(function(p){return p[5].length===0}).length&&m.appendChild(E('p',{class:'rodape'},'Sem insumos listados: pão de camarão (ficha a receber), doces da confeitaria (bases no livro de receitas), executivo e pele crocante. Pescado: o prazo de 1 dia é proposta; confirmar os dias de entrega com o fornecedor.'));nota(m)}
 function txtPed(m){var s='*FISGA · Pedido · '+br(S.dataP||hoje())+'*',cur='';m.querySelectorAll('h2,.ped').forEach(function(e){if(e.tagName==='H2'){cur='\n\n*'+e.textContent+'*';return}var q=e.querySelector('.q').textContent;if(q!=='ok'){if(cur){s+=cur;cur=''}s+='\n• '+e.querySelector('b').textContent+': '+q}});return s}
 
 // PREVISÃO
