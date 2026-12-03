@@ -3,14 +3,10 @@
 Ferramentas da cozinha do Fisga (peixe, brasa e vinho · Pinheiros, São Paulo).
 
 - `index.html`: entrada
-- `checklist.html`: checklist por praça e guia do cozinheiro
-- `cardapio.html`: cardápio de abertura (carta de 01/12)
 - `fichas.html`: fichas de cada prato da carta
-- `producao.html`: produção do dia e lista de pedidos pela previsão
-- `estoque.html`: auditoria de estoque, mínimos e pedido pelo mínimo
-- `escala.html`: escala da cozinha (interno)
 - `peixes.html`: guia de peixes
-- `rh.html`: setores, cargos e treinamento
 - `livro.html`: livro de receitas, 49 bases em lote de produção (rendimento, porções, giro, quando produzir, como guardar; ×1 e ×2); `livro_receitas.json` são os mesmos dados, para importar no editor. `grimorio.html` só redireciona para o livro
 
-Páginas estáticas, abrem no celular. Site com login (Cloudflare Access). Abertura: 05/12/2026. Marcações ficam salvas no aparelho de cada um.
+Páginas estáticas, abrem no celular. Login (Cloudflare Access) em ajuste: por enquanto o link está aberto. Abertura: 05/12/2026. Marcações ficam salvas no aparelho de cada um.
+
+No ar, por enquanto, só fichas de montagem, livro de receitas e guia de peixes. Checklist, produção, estoque, escala, equipe e cardápio estão guardados no branch `arquivo-completo` e voltam quando estiverem oficializados e o login estiver resolvido.
