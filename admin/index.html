@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9E3D8">
+<title>Fisga · Admin</title>
+<link rel="stylesheet" href="../fisga.css">
+<style>.aviso{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--tinta-2);border-left:2px solid var(--fogo);padding:8px 12px;margin:0 0 40px}</style>
+</head>
+<body>
+<button class="alternar" type="button" onclick="escuro()">ESCURO</button>
+<div class="folha">
+
+<header>
+<div class="logotipo">FISGA</div>
+<div class="descritor">ADMIN · FRAN E GUILHERME</div>
+</header>
+
+<p class="intro">Todas as ferramentas da casa, da cozinha ao salão.</p>
+<p class="aviso">Este endereço não aparece na home, mas não tem senha. Para fechar de verdade, coloque o caminho <b>/admin</b> no login do Cloudflare Access.</p>
+
+<section class="fogo">
+<div class="cab"><div><h3>SALÃO</h3><div class="subtitulo">Rascunho de 06/12 · aprovação do Guilherme</div></div></div>
+<a class="item destaque" href="salao.html">
+  <div class="linha"><div class="nome">Cardápio expandido e guia do garçom</div><div class="preco">abrir →</div></div>
+  <div class="desc">Cada prato com a frase de 15 s, alérgenos, influência e como vender. Glossário, regras de serviço, pautas dos briefings e as perguntas do treino com gabarito</div>
+</a>
+<a class="item destaque" href="treino/">
+  <div class="linha"><div class="nome">Treino do salão</div><div class="preco">abrir →</div></div>
+  <div class="desc">O app Na Ponta da Língua com o pacote do Fisga. A consulta já funciona; o treino abre quando o Guilherme aprovar</div>
+</a>
+</section>
+
+<section class="frio">
+<div class="cab"><div><h3>COZINHA</h3><div class="subtitulo">O que também está na home</div></div></div>
+<a class="item" href="../cardapio.html"><div class="linha"><div class="nome">Cardápio de abertura</div><div class="preco">abrir →</div></div></a>
+<a class="item" href="../fichas.html"><div class="linha"><div class="nome">Fichas de montagem</div><div class="preco">abrir →</div></div></a>
+<a class="item" href="../livro.html"><div class="linha"><div class="nome">Livro de receitas</div><div class="preco">abrir →</div></div></a>
+<a class="item" href="../peixes.html"><div class="linha"><div class="nome">Guia de peixes</div><div class="preco">abrir →</div></div></a>
+</section>
+
+<section class="fogo">
+<div class="cab"><div><h3>GESTÃO</h3><div class="subtitulo">Só no admin</div></div></div>
+<a class="item destaque" href="../compras.html">
+  <div class="linha"><div class="nome">Pedidos e produção</div><div class="preco">abrir →</div></div>
+  <div class="desc">Movimento da semana, produção por rodada, pedido de pães e lista de compras</div>
+</a>
+<!--DRIVE-->
+</section>
+
+<p class="manifesto">simplicidade com sabor,<br>delicadeza com verdade,<br>comida com alma</p>
+<footer><div class="assinatura">FISGA · ADMIN</div></footer>
+</div>
+<script>
+function escuro(){var b=document.body;b.classList.toggle('escuro');var e=b.classList.contains('escuro');document.querySelector('.alternar').textContent=e?'CLARO':'ESCURO';try{localStorage.setItem('fisga_tema',e?'e':'c')}catch(x){}}
+try{if(localStorage.getItem('fisga_tema')==='e')escuro()}catch(x){}
+</script>
+</body></html>
