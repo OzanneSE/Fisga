@@ -1,6 +1,6 @@
 {
  "app": "fisga-livro-receitas",
- "versao": "2026-12-06_v6",
+ "versao": "2026-12-06_v7",
  "fichas": [
   {
    "id": "G01",
@@ -227,72 +227,66 @@
   },
   {
    "id": "G04",
-   "nome": "Curry roxo",
+   "nome": "Pó roxo (curry roxo)",
    "cat": "Azeites e temperos",
    "praca": "Garde-manger",
-   "origem": "mix",
-   "rend": "≈ 250 g (pesar no lote)",
+   "origem": "fran",
+   "rend": "250 g",
    "val": "30 dias em pote fechado e seco (DUE)",
-   "uso": "Finalização de patacone, chips e crocantes",
+   "uso": "Alioli de sumac (G06): 10% do peso da maionese · finalização de patacone, chips, pele crocante e crocantes",
    "alerg": "Nenhum pela receita",
-   "fonte": "Bases do DUE, B07. Proporção e azeitona roxa no lugar da beterraba: sua, 27/11.",
+   "fonte": "Proporção do Fran, 06/12: 40% casca de cebola roxa, 30% hibisco, 20% sumac, 10% azeitona preta. Substitui a de 27/11 (base B07 do DUE).",
    "grupos": [
     {
-     "t": "Blend",
+     "t": "Blend · 40 : 30 : 20 : 10",
      "itens": [
       {
        "q": "100",
        "u": "g",
+       "i": "Casca de cebola roxa em pó",
+       "o": "40%"
+      },
+      {
+       "q": "75",
+       "u": "g",
        "i": "Hibisco em pó",
-       "o": ""
+       "o": "30%"
       },
       {
-       "q": "30",
-       "u": "g",
-       "i": "Azeitona roxa em pó",
-       "o": ""
-      },
-      {
-       "q": "100",
-       "u": "g",
-       "i": "Cebola roxa em pó",
-       "o": ""
-      },
-      {
-       "q": "35",
+       "q": "50",
        "u": "g",
        "i": "Sumac",
-       "o": ""
+       "o": "20%"
       },
       {
-       "q": "5",
+       "q": "25",
        "u": "g",
-       "i": "Glutamato monossódico",
-       "o": ""
+       "i": "Azeitona preta em pó",
+       "o": "10%"
       }
      ]
     }
    ],
    "passos": [
-    "Desidratar tudo, processar e peneirar.",
-    "Misturar até cor roxa uniforme.",
+    "Secar as cascas de cebola roxa e a azeitona preta até quebrar na mão. Processar e peneirar cada uma.",
+    "Pesar na proporção 40 : 30 : 20 : 10 e misturar até a cor ficar uniforme.",
     "Pote hermético, seco, longe da luz."
    ],
    "ponto": "Roxo intenso, ácido do hibisco e do sumac, salgado leve.",
    "atencao": "Umidade empedra. Pote com sílica de alimento, fechado.",
    "notas": "",
-   "rev": "ajustada",
+   "rev": "fechada",
    "lote": {
     "anc": [
      100,
      "g",
-     "de hibisco em pó"
+     "de casca de cebola roxa em pó"
     ],
-    "rt": "≈ 250 g (pesar no lote)",
-    "porc": "Finalização: pitada",
-    "giro": "Pouco giro",
+    "rt": "250 g",
+    "porc": "10% do peso do alioli · finalização: pitada",
+    "giro": "≈ 260 g por semana só no alioli de sumac",
     "cob": "1 mês (validade 30 dias)",
-    "freq": "1× por mês",
+    "freq": "1× por semana",
     "guarda": "Pote hermético com sílica de alimento, longe da luz.",
     "fator": 1
    }
@@ -386,104 +380,56 @@
    "cat": "Emulsões e cremes",
    "praca": "Garde-manger",
    "origem": "fran",
-   "rend": "≈ 3 kg",
-   "val": "A definir com o RT (gema pasteurizada)",
-   "uso": "Espeto misto · sanduíche de polvo · croqueta (carta e executivo) · base dos aiolis G45, G48 e G49",
-   "alerg": "Ovo (gema pasteurizada) · mostarda",
-   "fonte": "Sua versão de 27/11: gema pasteurizada, curry roxo e glutamato na emulsão; sumac na finalização. Antes: base lactonese do DUE (B18).",
+   "rend": "1,1 kg",
+   "val": "Tipo maionese: 2 dias (CVS, Art. 44) · RT",
+   "uso": "Maionese roxa dos fish sliders · espeto misto · sanduíche de polvo · croqueta (carta e executivo)",
+   "alerg": "Ovo (gema pasteurizada)",
+   "fonte": "Fran, 06/12: alioli básico (G55) com 10% do peso em pó roxo (G04). Substitui a versão de 27/11 (gema, alho, Dijon, curry roxo e limão).",
    "grupos": [
     {
-     "t": "Emulsão a frio",
+     "t": "Mistura · 10% de pó",
      "itens": [
       {
-       "q": "400",
-       "u": "ml",
-       "i": "Gema pasteurizada gelada",
-       "o": ""
-      },
-      {
-       "q": "32",
+       "q": "1000",
        "u": "g",
-       "i": "Alho (8 dentes)",
+       "i": "Alioli básico (G55)",
        "o": ""
       },
       {
-       "q": "80",
+       "q": "100",
        "u": "g",
-       "i": "Mostarda de Dijon",
-       "o": ""
-      },
-      {
-       "q": "60",
-       "u": "g",
-       "i": "Curry roxo",
-       "o": ""
-      },
-      {
-       "q": "80",
-       "u": "ml",
-       "i": "Suco de limão",
-       "o": ""
-      },
-      {
-       "q": "2,4",
-       "u": "l",
-       "i": "Óleo gelado",
-       "o": ""
-      },
-      {
-       "q": "12",
-       "u": "g",
-       "i": "Sal",
-       "o": ""
-      },
-      {
-       "q": "12",
-       "u": "g",
-       "i": "Glutamato monossódico",
-       "o": ""
-      }
-     ]
-    },
-    {
-     "t": "Finalização",
-     "itens": [
-      {
-       "q": "",
-       "u": "q.b.",
-       "i": "Sumac em pó por cima",
-       "o": ""
+       "i": "Pó roxo (G04)",
+       "o": "10% do peso do alioli"
       }
      ]
     }
    ],
    "passos": [
-    "Liquidificador: gema, alho, mostarda e curry roxo.",
-    "Com o motor ligado, óleo gelado em fio até emulsionar.",
-    "Limão, sal e glutamato. Bater só para misturar.",
-    "Bisnaga. Na montagem, sumac por cima."
+    "Pesar o alioli básico pronto.",
+    "Juntar 10% do peso em pó roxo e misturar até a cor ficar uniforme.",
+    "Bisnaga. Descansar 30 min antes do serviço para a cor e o ácido abrirem."
    ],
-   "ponto": "Firme, brilhante, ácido do sumac aparecendo sem amargar.",
-   "atencao": "Tudo gelado ou talha. Só gema pasteurizada.",
+   "ponto": "Roxo uniforme, ácido do hibisco e do sumac, sem grumo de pó.",
+   "atencao": "Pó seco e peneirado, senão empelota. Validade de maionese: 2 dias.",
    "notas": "",
-   "rev": "base",
+   "rev": "fechada",
    "lote": {
     "anc": [
-     2.4,
-     "L",
-     "de óleo gelado"
+     1000,
+     "g",
+     "de alioli básico"
     ],
-    "rq": 3000,
+    "rq": 1100,
     "ru": "g",
     "rp": "≈",
     "pq": 25,
     "porc": "25 g por espeto e sanduíche · 20 g por croqueta",
     "giro": "≈ 2,6 kg por semana",
-    "cob": "1 semana, se o RT der 7 dias",
-    "freq": "1× por semana · se o RT der 3 a 4 dias: ×2 duas vezes por semana",
+    "cob": "2 dias",
+    "freq": "A cada 2 dias, com o alioli básico",
     "guarda": "Pote-mãe fechado na câmara (até 4 °C) + bisnaga do turno. Nunca completar bisnaga velha com massa nova.",
-    "fator": 4,
-    "rt": "≈ 3 kg"
+    "fator": 1,
+    "rt": "1,1 kg"
    }
   },
   {
@@ -2394,9 +2340,9 @@
    "origem": "fran",
    "rend": "≈ 1,35 kg",
    "val": "5 dias refrigerado · 30 dias congelada (proposta) · RT",
-   "uso": "Camarão na frigideira · maionese de camarão (G49, depois) · arroz de camarão (executivo, depois)",
+   "uso": "Pão de camarão e alho: 15 g · camarão na frigideira · maionese de camarão (G49, depois) · arroz de camarão (executivo, depois)",
    "alerg": "Crustáceo · leite",
-   "fonte": "Ideia de aproveitamento das cascas (Ocyá). Método seu, de 27/11: assar, bater, manteiga, coar quente e separar.",
+   "fonte": "Ideia de aproveitamento das cascas (Ocyá). 06/12: mesmo processo do óleo de camarão defumado (G50), com manteiga no lugar do óleo (Fran). Antes: cascas assadas a 200 °C (27/11).",
    "grupos": [
     {
      "t": "Base",
@@ -2441,15 +2387,14 @@
     }
    ],
    "passos": [
-    "Assar cascas e cabeças a 200 °C até alaranjar e cheirar a camarão.",
-    "Bater as cascas assadas.",
-    "Juntar a manteiga e o alho. Aquecer sem ferver, 20 a 30 min (ou levar até noisette, conforme o uso).",
-    "Coar quente no étamine, apertando.",
-    "Gelar até solidificar. Separar a manteiga do líquido do fundo.",
-    "Bater a manteiga fria com sal e raspas até pomada. Rolo em filme, porcionar."
+    "Secar as cascas e cabeças de camarão.",
+    "Defumar.",
+    "Bater no Thermomix com a manteiga derretida e o alho.",
+    "Refrigerar até a manteiga firmar e separar do líquido e da borra do fundo.",
+    "Bater a manteiga limpa com sal e raspas de limão até ponto de pomada. Rolo em filme, porcionar."
    ],
    "ponto": "Laranja, cheiro forte de camarão, sem casca na boca.",
-   "atencao": "Fervura queima o leite da manteiga. Testar graduações: manteiga clara, noisette e escura.",
+   "atencao": "Defumar sem queimar a casca: amarga. Manteiga não pode ferver.",
    "notas": "",
    "rev": "ajustada",
    "lote": {
@@ -2481,7 +2426,7 @@
    "val": "Tipo maionese: 2 dias (CVS, Art. 44) · com camarão cozido: 1 dia · RT",
    "uso": "Pão de camarão e alho: recheio. Montagem no pão da padaria do grupo, com manteiga de camarão (G28), alioli e cebolete",
    "alerg": "Crustáceo · ovo · leite e glúten na montagem",
-   "fonte": "Receita do Fran, 06/12. Quantidades a fechar no teste. Usa o óleo de camarão defumado (G50).",
+   "fonte": "Pão de camarão do Gerônimo Athuel: leva o crédito dele (06/12). Maionese e montagem: Fran, 06/12. Usa o óleo de camarão defumado (G50).",
    "grupos": [
     {
      "t": "Maionese",
@@ -2519,34 +2464,29 @@
      ]
     },
     {
-     "t": "Camarão",
+     "t": "Montagem · por pão",
      "itens": [
       {
-       "q": "",
-       "u": "",
-       "i": "Camarão pequeno",
+       "q": "1",
+       "u": "un",
+       "i": "Pão de leite da padaria do grupo",
+       "o": ""
+      },
+      {
+       "q": "80",
+       "u": "g",
+       "i": "Maionese de camarão defumado",
        "o": ""
       },
       {
        "q": "",
        "u": "",
-       "i": "Óleo ou manteiga para refogar",
-       "o": ""
-      }
-     ]
-    },
-    {
-     "t": "Montagem",
-     "itens": [
-      {
-       "q": "",
-       "u": "",
-       "i": "Pão da padaria do grupo",
-       "o": ""
+       "i": "Camarão pequeno refogado",
+       "o": "por cima, quantidade a fechar"
       },
       {
-       "q": "",
-       "u": "",
+       "q": "15",
+       "u": "g",
        "i": "Manteiga de camarão (G28)",
        "o": ""
       },
@@ -2554,7 +2494,7 @@
        "q": "",
        "u": "",
        "i": "Alioli",
-       "o": "qual? confirmar"
+       "o": "básico ou de sumac: confirmar"
       },
       {
        "q": "",
@@ -2567,12 +2507,11 @@
    ],
    "passos": [
     "Emulsionar gema, vinagre de arroz e alho com o óleo de camarão defumado em fio, até firmar. Acertar sal.",
-    "Refogar o camarão pequeno rápido. Esfriar bem antes de entrar na maionese.",
-    "Juntar o camarão frio à maionese.",
-    "Montagem: pão da padaria do grupo, recheio de maionese, manteiga de camarão, alioli e cebolete."
+    "Refogar o camarão pequeno rápido, na hora ou em lote do turno.",
+    "Montagem: abrir e aquecer o pão, 80 g de maionese, camarão pequeno por cima, 15 g de manteiga de camarão, alioli e cebolete."
    ],
    "ponto": "",
-   "atencao": "Gema pasteurizada. Camarão totalmente frio antes de misturar. Validade de mistura com camarão cozido: 1 dia.",
+   "atencao": "Gema pasteurizada. Maionese com validade de 2 dias; camarão refogado do turno.",
    "notas": "",
    "rev": "base",
    "lote": {
@@ -2582,7 +2521,9 @@
     "cob": "",
     "freq": "A definir no teste",
     "guarda": "Pote fechado, câmara, até 4 °C",
-    "fator": 1
+    "fator": 1,
+    "porc": "80 g por pão",
+    "pq": 80
    }
   },
   {
@@ -4592,6 +4533,73 @@
     "cob": "",
     "freq": "Na entrega da padaria",
     "guarda": "Saco fechado; freezer o que sobrar",
+    "fator": 1
+   }
+  },
+  {
+   "id": "G55",
+   "nome": "Alioli básico (estilo Kewpie)",
+   "cat": "Emulsões e cremes",
+   "praca": "Garde-manger",
+   "origem": "fran",
+   "rend": "a pesar",
+   "val": "Tipo maionese: 2 dias (CVS, Art. 44) · RT",
+   "uso": "Base dos aiolis da casa · alioli de sumac (G06) · pão de camarão (confirmar qual alioli)",
+   "alerg": "Ovo (gema pasteurizada)",
+   "fonte": "Fran, 06/12: estilo Kewpie, com gema, vinagre de arroz, glutamato e óleo. Quantidades a fechar no teste.",
+   "grupos": [
+    {
+     "t": "Emulsão a frio",
+     "itens": [
+      {
+       "q": "",
+       "u": "",
+       "i": "Gema pasteurizada gelada",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "",
+       "i": "Vinagre de arroz",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "",
+       "i": "Glutamato monossódico",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "",
+       "i": "Óleo gelado",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Liquidificador ou mixer: gema, vinagre de arroz e glutamato.",
+    "Óleo gelado em fio até emulsionar e firmar.",
+    "Acertar sal. Pote-mãe na câmara e bisnaga do turno."
+   ],
+   "ponto": "Firme, brilhante, umami do glutamato, acidez macia do vinagre de arroz.",
+   "atencao": "Tudo gelado ou talha. Só gema pasteurizada.",
+   "notas": "",
+   "rev": "base",
+   "lote": {
+    "anc": null,
+    "rt": "a pesar",
+    "giro": "Base de todos os aiolis",
+    "cob": "2 dias",
+    "freq": "A cada 2 dias",
+    "guarda": "Pote-mãe fechado na câmara (até 4 °C) + bisnaga do turno. Nunca completar bisnaga velha com massa nova.",
     "fator": 1
    }
   }
