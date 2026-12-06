@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisga · Produção da semana</title>
+<style>
+:root{--fumo:#0E1013;--osso:#E9E3D8;--fundo:#E9E3D8;--tinta:#14171A;--tinta-2:#4A5257;--tinta-3:#6B7378;--regua:#B6AFA3;--frio:#3F6E7C;--fogo:#9E2B22;--serif:'Newsreader',Georgia,serif;--sans:'Barlow',system-ui,-apple-system,Roboto,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif}
+body.escuro{--fundo:#0E1013;--tinta:#F2EDE4;--tinta-2:#CDD3D7;--tinta-3:#AEB6BB;--regua:#3A4045;--frio:#B9C6CB;--fogo:#C4483C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--serif);-webkit-font-smoothing:antialiased;padding:0 0 60px}
+header{padding:22px 18px 16px;display:flex;align-items:center;gap:14px}
+.marca{width:26px;height:42px}.marca line,.marca path{stroke:var(--tinta);fill:none;stroke-linecap:square;stroke-width:3}
+.logo{font-family:var(--cond);font-weight:300;font-size:30px;letter-spacing:.3em;line-height:1}
+.sub{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.24em;color:var(--tinta-3);margin-top:6px;text-transform:uppercase}
+nav{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:2px solid var(--fogo)}
+.row{display:flex;overflow-x:auto;gap:6px;padding:7px 12px;scrollbar-width:none}
+button,.btn{font:600 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--regua);background:transparent;color:var(--tinta-2);padding:10px 12px;border-radius:2px;white-space:nowrap;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+nav button[aria-selected=true],button.on{background:var(--fogo);border-color:var(--fogo);color:#F2EDE4}
+button.meio{white-space:normal;letter-spacing:.06em;flex:1}
+main{max-width:640px;margin:0 auto;padding:22px 18px}
+.quem{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2}
+.pr{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--tinta-3);margin:6px 0 14px}
+h2{font:600 12.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--fogo);margin:28px 0 6px;padding-left:12px;border-left:2px solid var(--fogo)}
+details{border-bottom:1px solid var(--regua);padding:11px 0}
+summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{font-family:var(--serif);font-weight:500;font-size:17.5px;line-height:1.25}
+.cmv{font-family:var(--sans);font-weight:600;font-size:14px;white-space:nowrap}.cmv.ok{color:var(--frio)}.cmv.alto{color:var(--fogo)}.cmv.sem{color:var(--tinta-3);font-weight:400;font-size:13px}
+.lin{display:flex;justify-content:space-between;gap:10px;font-family:var(--sans);font-size:14.5px;color:var(--tinta-2);padding:4px 0}
+.lin span:last-child{font-weight:600;color:var(--tinta);white-space:nowrap}
+.alerta span:last-child{color:var(--fogo)!important}
+.miss{font-family:var(--sans);font-size:13px;color:var(--fogo);margin-top:6px;line-height:1.45}
+.campo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--regua);font-family:var(--sans);font-size:15px;color:var(--tinta-2)}
+.campo small{display:block;font-size:12px;color:var(--tinta-3)}
+input[type=number]{font:16px var(--sans);border:1px solid var(--regua);border-radius:2px;background:transparent;color:var(--tinta);padding:7px 6px;width:100%;text-align:right}
+input:disabled{opacity:.35}
+.campo input{width:86px}
+.grade{display:grid;grid-template-columns:62px repeat(4,1fr);gap:6px;align-items:center;margin-top:12px}
+.gc{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3);text-align:right}
+.gd{font:600 14px var(--sans);display:flex;align-items:center;gap:4px}
+.gd input{width:18px;height:18px;accent-color:var(--fogo)}
+.tv,.tp,.tc,.ins{display:grid;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--regua);font-family:var(--sans);font-size:14.5px}
+.tv{grid-template-columns:1fr 62px 52px 44px}.tp{grid-template-columns:1fr 66px 62px 62px}.tc{grid-template-columns:1fr 66px 54px 62px}.ins{grid-template-columns:1fr 86px}
+.tv span,.tp span,.tc .q{text-align:right;font-weight:600}
+.tv b,.tp b,.tc b,.ins b{font-family:var(--serif);font-weight:500;font-size:16px;display:block;line-height:1.25}
+small{display:block;font-family:var(--sans);font-size:12px;color:var(--tinta-3);line-height:1.35;font-weight:400}
+.cab3{font:600 10.5px var(--sans)!important;letter-spacing:.12em;color:var(--tinta-3);text-transform:uppercase;border:0;padding:4px 0}
+.cab3 div:not(:first-child){text-align:right}
+input.pq{padding:7px 4px;font-size:15px}
+.acoes{display:flex;gap:8px;margin-top:16px}.acoes .btn,.acoes button{flex:1}
+.cheio{background:var(--tinta)!important;color:var(--fundo)!important;border-color:var(--tinta)!important}
+.rodape{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--tinta-3);margin-top:22px}
+.resumo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 14px}
+.resumo div{border:1px solid var(--regua);padding:8px 6px;text-align:center;font-family:var(--sans);font-size:12px;color:var(--tinta-3)}
+.resumo b{display:block;font-size:20px;color:var(--tinta);font-weight:600}
+@media print{nav,.acoes{display:none}}
+</style></head>
+<body>
+<header><svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg><div><div class="logo">FISGA</div><div class="sub">Produção da semana · v2 · 05/12</div></div></header>
+<nav><div class="row" id="tabs"></div></nav>
+<main id="m"></main>
+<script>
+// Fisga · modelo de demanda, produção e compras da semana · v2 · 05/12/2026
+// Fonte: carta de abertura (26/11), fichas de 16/11, cotações de 26/11 (página Custos e preços).
+// Origem de cada número: F = ficha da casa · P = proposta de partida (pesar/validar) · U = Fran, 05/12
+var CAT={pescado:'Pescado',frutos:'Frutos do mar',carnes:'Carnes',horti:'Hortifrúti',lat:'Laticínios e ovos',seco:'Seco e mercearia',pao:'Padaria',conf:'Confeitaria',casa:'Feito na casa'};
+var INS={};function I(c,u,l){l.forEach(function(n){INS[n]=[c,u]})}
+I('pescado','g',['Peixe do dia (lombo, cru)','Peixe inteiro (brasa)','Peixe dos sliders','Peixe do executivo','Atum','Ventrecha','Carapau ou anchova','Peixe da caldeirada']);
+I('frutos','g',['Camarão grande','Camarão','Lula','Polvo cru','Mexilhão','Vôngole','Vieira']);
+I('frutos','un',['Caviar, lata 15 g']);
+I('carnes','g',['Ancho','Chorizo']);
+I('horti','g',['Limão','Cebola roxa','Cebola','Ciboulette','Cebolinha','Coentro','Hortelã','Salsa','Alho','Tomate','Rúcula','Alface','Agrião','Folhas','Funcho','Pepino','Brócolis','Talos e folhas de brócolis','Batata','Banana-da-terra','Cogumelo eryngii','Cogumelo paris','Palmito pupunha','Legumes da estação','Gengibre','Pimenta de cheiro']);
+I('lat','g',['Manteiga','Queijo coalho']);I('lat','ml',['Leite']);I('lat','un',['Ovo']);
+I('seco','g',['Panko','Farinha de trigo','Furikake','Missô','Azeitona preta','Espaguete','Massa curta','Açafrão','Farinha de mandioca','Semente de abóbora','Arroz carnaroli','Arroz branco','Melaço','Flor de sal']);
+I('seco','ml',['Azeite','Vinho branco','Dendê','Óleo de cozinha','Cerveja lager','Caldo de legumes']);
+I('pao','un',['Pão de cebolinha','Pão preto','Pão de leite','Pão achatado','Brioche']);
+I('conf','un',['Pudim (porção)','Torta basca (fatia)','Namelaka (porção)','Sorbet (porção, comprado)','Doce do dia (porção)']);
+I('casa','g',['Patacone','Molho de ervas e Dijon','Aioli de sumac','Vinagrete de pimenta de cheiro','Manteiga de camarão','Molho tártaro','Aioli de tahine negro','Creme de abacate','Aioli de vinho branco e pimenta de cheiro','Manteiga de ervas','Vinagrete de tangerina','Arroz base cozido','Mole verde','Base de moqueca','Maionese da casa','Tomate assado','Polvo cozido','Massa de croqueta']);
+I('casa','ml',['Leite de tigre de tucupi','Caldo de peixe','Azeite vermelho']);
+// praça de cada base
+var BPRACA={'Patacone':'E','Molho de ervas e Dijon':'GM','Aioli de sumac':'GM','Vinagrete de pimenta de cheiro':'GM','Manteiga de camarão':'E','Molho tártaro':'GM','Aioli de tahine negro':'GM','Creme de abacate':'GM','Aioli de vinho branco e pimenta de cheiro':'GM','Manteiga de ervas':'G','Vinagrete de tangerina':'GM','Arroz base cozido':'E','Mole verde':'E','Base de moqueca':'E','Maionese da casa':'GM','Tomate assado':'E','Polvo cozido':'E','Massa de croqueta':'E','Leite de tigre de tucupi':'GM','Caldo de peixe':'E','Azeite vermelho':'GM'};
+var PRACA={G:'Grelha',GM:'Garde-manger',E:'Entremetier',C:'Confeitaria'};
+// lotes com receita (ficha de 16/11). Rendimento: P, pesar no primeiro lote.
+var LOTE={'Mole verde':{r:850,i:[['Talos e folhas de brócolis',500],['Cebola',100],['Alho',40],['Semente de abóbora',80],['Gengibre',5],['Cebolinha',100],['Coentro',100]]},
+'Polvo cozido':{r:500,i:[['Polvo cru',1000]]},
+'Arroz base cozido':{r:2100,i:[['Arroz carnaroli',1000],['Óleo de cozinha',80],['Cerveja lager',300],['Caldo de legumes',700]]}};
+// aproveitamento: quanto do que se compra vira produto (referência geral; pesar)
+var APROV={'Peixe do dia (lombo, cru)':.4,'Peixe inteiro (brasa)':.9,'Peixe dos sliders':.45,'Peixe do executivo':.45,'Peixe da caldeirada':.45,'Ventrecha':.45,'Carapau ou anchova':.45,
+'Cebola':.9,'Cebola roxa':.9,'Alho':.85,'Tomate':.95,'Ciboulette':.7,'Cebolinha':.7,'Coentro':.7,'Hortelã':.6,'Salsa':.7,'Rúcula':.85,'Alface':.75,'Agrião':.7,'Folhas':.85,'Funcho':.7,'Pepino':.9,'Brócolis':.6,'Batata':.85,'Banana-da-terra':.7,'Cogumelo eryngii':.95,'Cogumelo paris':.95,'Legumes da estação':.85,'Gengibre':.85,'Pimenta de cheiro':.9};
+// preço alto de referência por kg/L/un (pesquisa de 26/11: Central Fishes PJ e CEAGESP)
+var PRECO={'Camarão grande':115,'Camarão':85,'Lula':100,'Polvo cru':75,'Mexilhão':40,'Vôngole':40,'Vieira':295,'Atum':69,'Carapau ou anchova':35,
+'Peixe do dia (lombo, cru)':58,'Peixe inteiro (brasa)':58,'Peixe dos sliders':58,'Peixe do executivo':58,'Peixe da caldeirada':58,'Ventrecha':58,
+'Cebola':6.75,'Batata':4.42,'Alho':18.2,'Pepino':1.29,'Tomate':13.69,'Limão':6.71};
+// pedido máximo da padaria (U)
+var PAO_MAX={'Pão de cebolinha':300,'Pão preto':120,'Pão de leite':80,'Pão achatado':50};
+// prato: [id, nome, seção, praça, mix por 100 pax à la carte, venda R$, ficha [[item, qtd, origem]], nota]
+var PR=[
+['crudo','Crudo do dia','gelo','GM',8,68,[['Peixe do dia (lombo, cru)',90,'P'],['Azeite',10,'P'],['Limão',10,'P'],['Flor de sal',1,'P']]],
+['tiradito','Tiradito de tucupi','gelo','GM',8,70,[['Peixe do dia (lombo, cru)',100,'P'],['Leite de tigre de tucupi',60,'P']]],
+['tartar','Tartar de atum no patacone','gelo','GM',10,62,[['Atum',80,'P'],['Patacone',60,'P'],['Molho de ervas e Dijon',20,'P'],['Cebola roxa',10,'P'],['Ciboulette',2,'P'],['Furikake',2,'P']]],
+['caviar','Caviar de esturjão','gelo','GM',1,380,[['Caviar, lata 15 g',1,'F']]],
+['e_cam','Espeto de camarão','espetos','G',8,64,[['Camarão grande',120,'P'],['Aioli de sumac',25,'P'],['Vinagrete de pimenta de cheiro',30,'P']]],
+['e_lula','Espeto de lula','espetos','G',5,null,[['Lula',130,'P'],['Aioli de sumac',25,'P'],['Vinagrete de pimenta de cheiro',30,'P']]],
+['e_polvo','Espeto de polvo','espetos','G',6,72,[['Polvo cozido',120,'P'],['Aioli de sumac',25,'P'],['Vinagrete de pimenta de cheiro',30,'P']]],
+['e_misto','Espeto misto','espetos','G',6,68,[['Camarão grande',60,'P'],['Lula',40,'F'],['Polvo cozido',20,'F'],['Aioli de sumac',25,'P'],['Vinagrete de pimenta de cheiro',30,'P']]],
+['e_ventr','Espetinho de ventrecha','espetos','G',6,48,[['Ventrecha',120,'P'],['Vinagrete de pimenta de cheiro',30,'P']]],
+['e_eryn','Espeto de cogumelo eryngii','espetos','G',3,44,[['Cogumelo eryngii',150,'P'],['Missô',10,'P'],['Azeite',10,'P'],['Limão',5,'P']]],
+['pao_cam','Pão de alho de camarão','quentes','E',15,null,[['Pão de leite',1,'P'],['Manteiga de camarão',40,'P']],'Ficha a receber com a receita do Gerônimo'],
+['cam_frig','Camarão na frigideira','quentes','E',6,null,[['Camarão',150,'P'],['Manteiga de camarão',30,'P']]],
+['lula_dore','Lula à dorê','quentes','E',10,72,[['Lula',150,'P'],['Farinha de trigo',20,'P'],['Ovo',0.5,'P'],['Molho tártaro',30,'P'],['Limão',10,'P']]],
+['sliders','Trio de fish sliders','quentes','E',8,58,[['Peixe dos sliders',120,'F'],['Panko',30,'P'],['Pão de cebolinha',3,'F'],['Aioli de tahine negro',30,'P'],['Creme de abacate',30,'P'],['Cebola roxa',10,'P'],['Hortelã',2,'P'],['Limão',5,'P']]],
+['mexilhao','Mexilhão na panelinha','quentes','E',5,68,[['Mexilhão',350,'P'],['Vinho branco',50,'P'],['Manteiga',20,'P'],['Alho',5,'P'],['Salsa',3,'P'],['Pão achatado',1,'P']]],
+['s_polvo','Sanduíche de polvo','quentes','E',6,64,[['Pão preto',1,'F'],['Polvo cozido',100,'P'],['Aioli de sumac',25,'P'],['Cebola',20,'P'],['Tomate assado',40,'P'],['Rúcula',10,'P']]],
+['s_vieira','Sanduíche de vieira','quentes','E',4,95,[['Vieira',80,'F'],['Brioche',1,'F'],['Aioli de vinho branco e pimenta de cheiro',25,'P'],['Funcho',20,'P'],['Pepino',20,'P']]],
+['pele','Pele crocante','quentes','E',6,28,[],'A pele vem do peixe do dia'],
+['peixe_p','Peixe na brasa P','principais','G',8,88,[['Peixe inteiro (brasa)',450,'P'],['Limão',15,'P'],['Azeite',10,'P']],'Peso do peixe inteiro'],
+['peixe_m','Peixe na brasa M','principais','G',10,156,[['Peixe inteiro (brasa)',800,'P'],['Limão',20,'P'],['Azeite',15,'P']],'Peso do peixe inteiro'],
+['peixe_g','Peixe na brasa G','principais','G',4,220,[['Peixe inteiro (brasa)',1300,'P'],['Limão',30,'P'],['Azeite',20,'P']],'Peso do peixe inteiro'],
+['polvo','Polvo grelhado','principais','G',6,168,[['Polvo cozido',300,'P'],['Azeite vermelho',15,'P']]],
+['ancho','Ancho na brasa','principais','G',5,145,[['Ancho',260,'F'],['Manteiga de ervas',20,'P']]],
+['vongole','Espaguete alle vongole','principais','E',5,138,[['Vôngole',250,'P'],['Espaguete',100,'P'],['Alho',8,'P'],['Vinho branco',40,'P'],['Azeite',20,'P']]],
+['caldeirada','Caldeirada na panela de barro','principais','E',3,245,[['Peixe da caldeirada',250,'P'],['Tomate',80,'P'],['Açafrão',0.1,'P'],['Vinho branco',40,'P'],['Caldo de peixe',300,'P'],['Pão achatado',1,'P']]],
+['nicoise','Salada niçoise','horta','GM',5,68,[['Carapau ou anchova',80,'P'],['Ovo',1,'P'],['Azeitona preta',15,'P'],['Folhas',60,'P'],['Vinagrete de tangerina',25,'P']]],
+['brocolis','Brócolis grelhado com batatas','horta','G',4,46,[['Brócolis',200,'P'],['Batata',150,'P']]],
+['palmito','Palmito pupunha','horta','G',4,54,[['Palmito pupunha',200,'P'],['Manteiga',15,'P'],['Limão',10,'P']]],
+['verde','Salada verde','horta','GM',6,42,[['Alface',50,'P'],['Rúcula',30,'P'],['Agrião',30,'P'],['Vinagrete de tangerina',25,'P']]],
+['g_sbat','Salada de batata com camarão','guarnicoes','GM',6,null,[['Batata',150,'P'],['Maionese da casa',40,'P'],['Camarão',40,'P']]],
+['g_pure_b','Purê de banana-da-terra','guarnicoes','E',12,34,[['Banana-da-terra',200,'P'],['Caldo de peixe',50,'P'],['Azeite vermelho',10,'P']]],
+['g_averde','Arroz verde','guarnicoes','E',10,36,[['Arroz base cozido',180,'F'],['Mole verde',100,'F'],['Caldo de peixe',100,'F'],['Manteiga',20,'F'],['Leite de tigre de tucupi',20,'F'],['Cebolinha',5,'F']]],
+['g_alar','Arroz laranja','guarnicoes','E',10,36,[['Arroz base cozido',180,'F'],['Base de moqueca',100,'F'],['Caldo de peixe',100,'F'],['Vinagrete de pimenta de cheiro',80,'F']]],
+['g_farofa','Farofa de cebola e dendê','guarnicoes','E',10,24,[['Cebola',50,'P'],['Dendê',10,'P'],['Manteiga',10,'P'],['Farinha de mandioca',50,'P']]],
+['g_batata','Batata frita','guarnicoes','E',15,34,[['Batata',250,'P']]],
+['g_abranco','Arroz branco','guarnicoes','E',6,26,[['Arroz branco',80,'P']]],
+['g_pure_bat','Purê de batata','guarnicoes','E',5,32,[['Batata',200,'P'],['Manteiga',25,'P'],['Leite',50,'P']]],
+['g_legumes','Legumes grelhados','guarnicoes','G',6,38,[['Legumes da estação',200,'P']]],
+['pudim','Pudim de leite queimado','doces','C',8,38,[['Pudim (porção)',1,'F']]],
+['sorbet','Sorbet de limão siciliano','doces','C',4,34,[['Sorbet (porção, comprado)',1,'F']]],
+['basca','Torta basca de avelã','doces','C',6,44,[['Torta basca (fatia)',1,'F']]],
+['namelaka','Namelaka','doces','C',5,42,[['Namelaka (porção)',1,'F']]],
+['banana','Banana-da-terra na brasa','doces','G',4,36,[['Banana-da-terra',150,'P'],['Queijo coalho',60,'P'],['Melaço',15,'P']]]
+];
+// executivo: [id, nome, % de quem pede o executivo, ficha]
+var EX=[
+['x_croq','Entrada · croqueta de peixe',35,[['Massa de croqueta',90,'P'],['Panko',15,'P'],['Ovo',0.3,'P']]],
+['x_sal','Entrada · salada',30,[['Folhas',60,'P'],['Vinagrete de tangerina',20,'P']]],
+['x_caldo','Entrada · caldo de peixe',35,[['Caldo de peixe',200,'P'],['Coentro',2,'P']]],
+['x_peixe','Principal · peixe empanado',50,[['Peixe do executivo',150,'P'],['Panko',30,'P'],['Farinha de trigo',15,'P'],['Ovo',0.5,'P']]],
+['x_chor','Principal · meio chorizo',25,[['Chorizo',150,'P']]],
+['x_massa','Principal · massa com cogumelos',25,[['Massa curta',100,'P'],['Cogumelo paris',120,'P'],['Manteiga',15,'P']]],
+['x_arroz','Acomp. · arroz',100,[['Arroz branco',70,'P']]],
+['x_leg','Acomp. · legumes',50,[['Legumes da estação',120,'P']]],
+['x_chips','Acomp. · batata chips',50,[['Batata',150,'P']]],
+['x_doce','Sobremesa · doce do dia',100,[['Doce do dia (porção)',1,'P']]]
+];
+var SEC={gelo:'No gelo',espetos:'Espetos',quentes:'Quentes e balcão',principais:'Brasa e panela',horta:'Da horta',guarnicoes:'Para acompanhar',doces:'Doces'};
+// cortesia: caldo de peixe para cada comensal, ml por pessoa [à la carte, executivo] (U: 120 ml)
+var CORT0=[120,120];
+// caldo por kg de aparas (cabeça e espinha, sem guelra): referência geral de fumet, cerca de 1 L por kg
+var CALDO_KG=1;
+// fração das aparas que serve para caldo (cabeça e espinha; pele, escama e vísceras fora): proposta
+var APARA_UTIL=0.6;
+// semana: Ter a Dom (Seg fechada). Turnos: executivo, almoço à la carte, estendido 10h30–12h30, jantar (U)
+var DIAS=['Ter','Qua','Qui','Sex','Sáb','Dom'];
+var PAX0=[[50,0,0,90],[50,0,0,90],[50,0,0,90],[50,0,0,90],[0,60,40,90],[0,60,40,90]];
+
+function calcula(S){
+ // S: {pax:[[ex,alm,est,jan]x6], aberto:[bool x6], mix:{id:n}, buf:%, fic:{'id|i':q}, rend:{base:g}, aprov:{n:x}, preco:{n:x}}
+ var dias=[],tc=0,tx=0;
+ for(var d=0;d<6;d++){var p=S.pax[d],on=S.aberto[d];var c=on?(+p[1]+ +p[2]+ +p[3]):0,x=on?+p[0]:0;dias.push({c:c,x:x});tc+=c;tx+=x}
+ var B=1+(+S.buf||0)/100;
+ var por={},need={};// porções por prato; necessidade líquida por item (sem buffer)
+ function soma(n,q){need[n]=(need[n]||0)+q}
+ var ct=S.cort||[120,120];var cortesia=tc*(+ct[0]||0)+tx*(+ct[1]||0);if(cortesia)soma('Caldo de peixe',cortesia);
+ function q(id,i,def){var k=id+'|'+i;return S.fic[k]!=null&&S.fic[k]!==''?+S.fic[k]:def}
+ PR.forEach(function(p){var m=S.mix[p[0]]!=null?+S.mix[p[0]]:p[4];var n=tc*m/100;por[p[0]]=n;p[6].forEach(function(c,i){soma(c[0],n*q(p[0],i,c[1]))})});
+ EX.forEach(function(p){var m=S.mix[p[0]]!=null?+S.mix[p[0]]:p[2];var n=tx*m/100;por[p[0]]=n;p[3].forEach(function(c,i){soma(c[0],n*q(p[0],i,c[1]))})});
+ // explode lotes conhecidos
+ var lotes={};
+ Object.keys(LOTE).forEach(function(b){if(!need[b])return;var r=S.rend[b]!=null&&S.rend[b]!==''?+S.rend[b]:LOTE[b].r;var nl=need[b]*B/r;lotes[b]={r:r,n:nl};LOTE[b].i.forEach(function(x){soma(x[0],nl*x[1]/B)})});
+ // compras = necessidade × buffer / aproveitamento
+ var compra={};Object.keys(need).forEach(function(n){var a=S.aprov[n]!=null&&S.aprov[n]!==''?+S.aprov[n]:(APROV[n]||1);compra[n]=need[n]*B/a});
+ // aparas de peixe limpo na casa (cabeça e espinha) que podem virar caldo
+ var aparas=0;Object.keys(compra).forEach(function(n){if(INS[n][0]==='pescado'&&n!=='Peixe inteiro (brasa)'&&n!=='Atum')aparas+=compra[n]-need[n]*B});
+ return {dias:dias,tc:tc,tx:tx,B:B,por:por,need:need,lotes:lotes,compra:compra,cortesia:cortesia,aparas:aparas};
+}
+var KEY='fisga_semana_v1';
+var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+function novo(){return{pax:JSON.parse(JSON.stringify(PAX0)),aberto:[false,true,true,true,true,true],mix:{},buf:15,fic:{},rend:{},aprov:{},preco:{},cort:CORT0.slice(),tab:'semana'}}
+S=S||novo();if(!S.cort)S.cort=CORT0.slice();['mix','fic','rend','aprov','preco'].forEach(function(k){S[k]=S[k]||{}});
+function grava(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function E(t,a,x){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+function num(v,f,ph,cls){var i=E('input',{type:'number',inputmode:'decimal',min:'0',step:'any'});if(cls)i.className=cls;if(v!=null&&v!=='')i.value=v;if(ph!=null)i.placeholder=ph;i.onchange=function(){f(i.value);grava();desenha(true)};return i}
+function f0(x){return Math.round(x).toLocaleString('pt-BR')}
+function f1(x){return (Math.round(x*10)/10).toLocaleString('pt-BR')}
+function R$(x){return 'R$ '+Math.round(x).toLocaleString('pt-BR')}
+function qtd(n,g){var u=INS[n]?INS[n][1]:'g';if(u==='un')return f0(Math.ceil(g))+' un';if(g>=1000)return f1(g/1000)+(u==='ml'?' L':' kg');return f0(g)+(u==='ml'?' ml':' g')}
+function sub(aberto){var T=JSON.parse(JSON.stringify(S));T.aberto=aberto;return calcula(T)}
+function rodadas(){var a=S.aberto.map(function(x,i){return x&&i<3}),b=S.aberto.map(function(x,i){return x&&i>=3});return[sub(a),sub(b)]}
+function preco(n){return S.preco[n]!=null&&S.preco[n]!==''?+S.preco[n]:(PRECO[n]!=null?PRECO[n]:null)}
+function aprov(n){return S.aprov[n]!=null&&S.aprov[n]!==''?+S.aprov[n]:(APROV[n]||1)}
+var TABS=[['semana','Semana'],['vendas','Vendas'],['prod','Produção'],['paes','Pães'],['compras','Compras'],['fichas','Fichas']];
+function desenha(manter){var y=scrollY;var r=calcula(S);var nav=document.getElementById('tabs');nav.textContent='';
+ TABS.forEach(function(t){var b=E('button',{'aria-selected':S.tab===t[0]},t[1]);b.onclick=function(){S.tab=t[0];grava();desenha();scrollTo(0,0)};nav.appendChild(b)});
+ var m=document.getElementById('m');m.textContent='';({semana:vSem,vendas:vVen,prod:vProd,paes:vPao,compras:vCom,fichas:vFic})[S.tab](m,r);if(manter)scrollTo(0,y)}
+function H(m,t,p){m.appendChild(E('div',{class:'quem'},t));if(p)m.appendChild(E('div',{class:'pr'},p))}
+function H2(m,t){m.appendChild(E('h2',{},t))}
+function L(m,a,b,cls){var x=E('div',{class:'lin'+(cls?' '+cls:'')});x.appendChild(E('span',{},a));x.appendChild(E('span',{},b));m.appendChild(x);return x}
+function zap(m,txt){var a=E('a',{class:'btn cheio',href:'#',target:'_blank',rel:'noopener'},'Enviar no WhatsApp');a.onclick=function(){a.href='https://wa.me/?text='+encodeURIComponent(txt())};var d=E('div',{class:'acoes'});d.appendChild(a);m.appendChild(d)}
+
+function vSem(m,r){H(m,'Movimento da semana','Segunda fechada. Ajuste os pax por turno; tudo o mais recalcula. Valores de partida: os do Fran em 05/12.');
+ var res=E('div',{class:'resumo'});[[f0(r.tc),'pax à la carte'],[f0(r.tx),'executivos'],[f0(r.tc+r.tx),'pax na semana']].forEach(function(x){var d=E('div');d.appendChild(E('b',{},x[0]));d.appendChild(document.createTextNode(x[1]));res.appendChild(d)});m.appendChild(res);
+ var bA=E('button',{class:'meio'+(S.aberto[0]?'':' on')},'Semana de abertura (qua a dom)'),bC=E('button',{class:'meio'+(S.aberto[0]?' on':'')},'Semana cheia (ter a dom)');
+ bA.onclick=function(){S.aberto[0]=false;grava();desenha()};bC.onclick=function(){S.aberto[0]=true;grava();desenha()};var dd=E('div',{class:'acoes'});dd.appendChild(bA);dd.appendChild(bC);m.appendChild(dd);
+ var g=E('div',{class:'grade'});['','Exec.','Almoço','10h30','Jantar'].forEach(function(x){g.appendChild(E('div',{class:'gc'},x))});
+ DIAS.forEach(function(d,i){var l=E('label',{class:'gd'});var c=E('input',{type:'checkbox'});c.checked=!!S.aberto[i];c.onchange=function(){S.aberto[i]=c.checked;grava();desenha(true)};l.appendChild(c);l.appendChild(document.createTextNode(' '+d));g.appendChild(l);
+  for(var k=0;k<4;k++)(function(k){var inp=num(S.pax[i][k],function(v){S.pax[i][k]=+v||0});if(!S.aberto[i])inp.disabled=true;g.appendChild(inp)})(k)});m.appendChild(g);
+ H2(m,'Cortesia da casa · caldo de peixe');[['ml por pessoa à la carte',0],['ml por executivo',1]].forEach(function(x){var c=E('div',{class:'campo'});c.appendChild(E('span',{},x[0]));c.appendChild(num(S.cort[x[1]],function(v){S.cort[x[1]]=+v||0}));m.appendChild(c)});
+ L(m,'Caldo de cortesia na semana',(r.cortesia/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' L · '+f0(r.tc+r.tx)+' xícaras');
+ H2(m,'Folga sobre a demanda');var c=E('div',{class:'campo'});c.appendChild(E('span',{},'Buffer de produção e compra (%)'));c.appendChild(num(S.buf,function(v){S.buf=+v||0}));m.appendChild(c);
+ H2(m,'Ritmo de produção');m.appendChild(E('p',{class:'pr'},'Rodada A na terça (cobre ter a qui) e rodada B na sexta (cobre sex a dom). Na semana de abertura, a rodada A cobre qua e qui. Caldo, arroz base e emulsões curtas: repor pelo par (nível mínimo) todo dia.'));
+ H2(m,'Como ler');m.appendChild(E('p',{class:'pr'},'Fluxo: pax → mix de venda (Vendas) → porções → fichas (gramagem) → bases e lotes (Produção) → compra com perda (Compras). Marca P = proposta de partida, pesar e validar. F = ficha da casa. Os números que você digita ficam neste celular.'));
+ var z=E('button',{class:'sec'},'Voltar tudo ao padrão');z.onclick=function(){if(z.dataset.ok){S=novo();grava();desenha()}else{z.dataset.ok=1;z.textContent='Toque de novo para apagar seus ajustes'}};var d2=E('div',{class:'acoes'});d2.appendChild(z);m.appendChild(d2)}
+
+function vVen(m,r){H(m,'Venda média','Quantos de cada prato saem a cada 100 pessoas à la carte, e quanto isso dá na semana e por dia aberto. Troque pelo número real do PDV a cada semana.');
+ var dias=S.aberto.filter(Boolean).length||1,it=0;PR.forEach(function(p){it+=r.por[p[0]]});
+ var res=E('div',{class:'resumo'});[[f1(r.tc?it/r.tc:0),'pratos por pessoa'],[f0(it),'pratos à la carte'],[f0(r.tx),'executivos']].forEach(function(x){var d=E('div');d.appendChild(E('b',{},x[0]));d.appendChild(document.createTextNode(x[1]));res.appendChild(d)});m.appendChild(res);
+ var h=E('div',{class:'tv cab3'});['Prato','/100 pax','Semana','Dia'].forEach(function(x){h.appendChild(E('div',{},x))});
+ Object.keys(SEC).forEach(function(s){var lst=PR.filter(function(p){return p[2]===s});var tot=0,mx=0;lst.forEach(function(p){tot+=r.por[p[0]];mx+=S.mix[p[0]]!=null?+S.mix[p[0]]:p[4]});H2(m,SEC[s]+' · '+f1(mx/100)+' por pessoa');m.appendChild(h.cloneNode(true));
+  lst.forEach(function(p){var l=E('div',{class:'tv'});l.appendChild(E('b',{},p[1]));l.appendChild(num(S.mix[p[0]]!=null?S.mix[p[0]]:'',function(v){S.mix[p[0]]=v===''?null:v},String(p[4])));l.appendChild(E('span',{},f0(r.por[p[0]])));l.appendChild(E('span',{},f1(r.por[p[0]]/dias)));m.appendChild(l)})});
+ H2(m,'Cortesia');var lc=E('div',{class:'tv'});lc.appendChild(E('b',{},'Caldo de peixe, '+S.cort[0]+' ml'));lc.appendChild(E('span',{},'100%'));lc.appendChild(E('span',{},f0(r.tc+r.tx)));lc.appendChild(E('span',{},f1((r.tc+r.tx)/dias)));m.appendChild(lc);
+ H2(m,'Executivo · % de quem pede');m.appendChild(h.cloneNode(true));EX.forEach(function(p){var l=E('div',{class:'tv'});l.appendChild(E('b',{},p[1]));l.appendChild(num(S.mix[p[0]]!=null?S.mix[p[0]]:'',function(v){S.mix[p[0]]=v===''?null:v},String(p[2])));l.appendChild(E('span',{},f0(r.por[p[0]])));var dx=S.aberto.filter(function(x,i){return x&&i<4}).length||1;l.appendChild(E('span',{},f1(r.por[p[0]]/dx)));m.appendChild(l)});
+ m.appendChild(E('p',{class:'rodape'},'Mix de partida: proposta de 26/11 sobre a carta de 21/11, sem venda real. O executivo vale ter a sex; as opções do executivo são proposta e somam 100% por etapa.'))}
+
+function listaProd(r){var R=rodadas(),out=[];Object.keys(r.need).forEach(function(n){var c=INS[n][0];if(c!=='casa'&&c!=='pescado'&&c!=='frutos'&&c!=='carnes'&&c!=='conf')return;out.push({n:n,c:c,t:r.need[n]*r.B,a:(R[0].need[n]||0)*r.B,b:(R[1].need[n]||0)*r.B})});return out}
+function vProd(m,r){H(m,'Lista de produção','Quanto precisa estar pronto na semana, já com o buffer de '+S.buf+'%. Rodada A (terça) e B (sexta).');
+ var L0=listaProd(r);
+ function bloco(tit,f,nota){var l=L0.filter(f);if(!l.length)return;H2(m,tit);if(nota)m.appendChild(E('p',{class:'pr'},nota));var h=E('div',{class:'tp cab3'});['Item','Semana','A · ter','B · sex'].forEach(function(x){h.appendChild(E('div',{},x))});m.appendChild(h);
+  l.sort(function(a,b){return a.n.localeCompare(b.n)}).forEach(function(x){var d=E('div',{class:'tp'});var t=E('div');t.appendChild(E('b',{},x.n));var info=BPRACA[x.n]?PRACA[BPRACA[x.n]]:'';var lo=r.lotes[x.n];if(lo)info+=(info?' · ':'')+f1(lo.n)+' lotes de '+qtd(x.n,lo.r);else if(x.c==='casa')info+=(info?' · ':'')+'receita do lote: livro de receitas';t.appendChild(E('small',{},info));d.appendChild(t);[x.t,x.a,x.b].forEach(function(v){d.appendChild(E('span',{},qtd(x.n,v)))});m.appendChild(d)})}
+ var cTot=(r.need['Caldo de peixe']||0)*r.B,cCort=r.cortesia*r.B,cPrato=cTot-cCort,apu=r.aparas*APARA_UTIL,cDisp=apu*CALDO_KG;
+ H2(m,'Caldo de peixe · balanço');var bx=E('div');L(bx,'Cortesia ('+S.cort[0]+' ml por pessoa)',f1(cCort/1000)+' L');L(bx,'Pratos (arrozes, caldeirada, purê, executivo)',f1(cPrato/1000)+' L');L(bx,'Total da semana, com buffer',f1(cTot/1000)+' L');L(bx,'Por dia aberto',f1(cTot/1000/(S.aberto.filter(Boolean).length||1))+' L');
+ L(bx,'Cabeça e espinha da limpeza da semana',f1(apu/1000)+' kg');L(bx,'Caldo que essas aparas rendem',f1(cDisp/1000)+' L');var fal=cTot-cDisp;L(bx,fal>0?'Faltam aparas para':'Sobra caldo',f1(Math.abs(fal)/1000)+' L',fal>0?'alerta':'');
+ if(fal>0)bx.appendChild(E('div',{class:'miss'},'Para fechar: cerca de '+f0(fal/1000/CALDO_KG)+' kg de carcaça e cabeça a mais por semana (pedir carcaça e cabeça ao fornecedor do peixe) ou mudar a receita ou o volume da cortesia.'));
+ bx.appendChild(E('small',{style:'margin-top:6px'},'Rendimento de cerca de 1 L de caldo por kg de cabeça e espinha e 60% das aparas aproveitáveis: referência geral, pesar no primeiro lote. Peixe inteiro da brasa e atum não geram aparas na casa.'));m.appendChild(bx);
+ bloco('Bases e molhos',function(x){return x.c==='casa'},'Peso pronto. Lote com receita mostra quantos lotes bater.');
+ bloco('Proteína limpa e porcionada',function(x){return x.c!=='casa'&&x.c!=='conf'},'Peso líquido, já limpo, para porcionar e etiquetar. Peixe inteiro da brasa: peso do peixe inteiro.');
+ bloco('Confeitaria',function(x){return x.c==='conf'},'Porções.');
+ H2(m,'Rendimento dos lotes (pesar)');Object.keys(LOTE).forEach(function(b){var c=E('div',{class:'campo'});var s=E('span',{},b);s.appendChild(E('small',{},'rende, em g: padrão '+f0(LOTE[b].r)+' (proposta)'));c.appendChild(s);c.appendChild(num(S.rend[b]!=null?S.rend[b]:'',function(v){S.rend[b]=v===''?null:v},String(LOTE[b].r)));m.appendChild(c)});
+ zap(m,function(){var s='*FISGA · Produção da semana* (buffer '+S.buf+'%)\nA = terça · B = sexta';[['Bases',function(x){return x.c==='casa'}],['Proteína porcionada',function(x){return x.c!=='casa'&&x.c!=='conf'}],['Confeitaria',function(x){return x.c==='conf'}]].forEach(function(g){var l=L0.filter(g[1]);if(!l.length)return;s+='\n\n*'+g[0]+'*';l.forEach(function(x){s+='\n• '+x.n+': '+qtd(x.n,x.t)+' (A '+qtd(x.n,x.a)+' · B '+qtd(x.n,x.b)+')'})});return s})}
+
+function vPao(m,r){H(m,'Pães da padaria','Demanda pelo mix contra o pedido máximo que a padaria consegue mandar.');
+ var dias=S.aberto.filter(Boolean).length||1,R=rodadas();
+ Object.keys(PAO_MAX).forEach(function(p){var n=r.need[p]||0,nb=n*r.B,dia=n/dias,cob=dia?PAO_MAX[p]/dia:0;var d=E('details',{open:''});var su=E('summary');su.appendChild(E('b',{},p));su.appendChild(E('span',{class:'cmv '+(PAO_MAX[p]>=nb?'ok':'alto')},PAO_MAX[p]>=nb?'cobre a semana':'falta '+f0(nb-PAO_MAX[p])));d.appendChild(su);
+  var uso=[];PR.forEach(function(x){x[6].forEach(function(c){if(c[0]===p)uso.push(x[1]+' ('+c[1]+' por porção)')})});d.appendChild(E('div',{class:'pr',style:'margin:4px 0'},'Vai em: '+uso.join(' · ')));
+  L(d,'Venda prevista na semana',f0(n)+' un');L(d,'Com buffer de '+S.buf+'%',f0(Math.ceil(nb))+' un');L(d,'Média por dia aberto',f1(dia)+' un');L(d,'Pedido máximo da padaria',f0(PAO_MAX[p])+' un');L(d,'O pedido máximo cobre',f1(cob)+' dias');
+  L(d,'Pedir para A · ter (ter a qui)',f0(Math.ceil((R[0].need[p]||0)*r.B))+' un');L(d,'Pedir para B · sex (sex a dom)',f0(Math.ceil((R[1].need[p]||0)*r.B))+' un');m.appendChild(d)});
+ m.appendChild(E('p',{class:'rodape'},'Uso por porção: sliders 3 pães (ficha); pão preto, pão de leite e pão achatado 1 por porção (proposta). Pão achatado: mexilhão e caldeirada (proposta, confirmar onde entra). O que passar do uso da rodada vai congelado no dia da entrega, etiquetado.'));
+ zap(m,function(){var s='*FISGA · Pedido de pães*';Object.keys(PAO_MAX).forEach(function(p){s+='\n• '+p+': A (ter) '+f0(Math.ceil((R[0].need[p]||0)*r.B))+' · B (sex) '+f0(Math.ceil((R[1].need[p]||0)*r.B))});return s})}
+
+function vCom(m,r){H(m,'Lista de compras','Compra bruta da semana: necessidade × buffer ÷ aproveitamento. Bases sem receita escrita ainda não entram aqui (só as que têm lote).');
+ var tot=0,semp=0;var cats=['pescado','frutos','carnes','horti','lat','seco'];var res=E('div',{class:'resumo'});m.appendChild(res);
+ cats.forEach(function(c){var l=Object.keys(r.compra).filter(function(n){return INS[n][0]===c}).sort();if(!l.length)return;H2(m,CAT[c]);var h=E('div',{class:'tc cab3'});['Insumo','Comprar','Aprov.','R$/kg·un'].forEach(function(x){h.appendChild(E('div',{},x))});m.appendChild(h);
+  l.forEach(function(n){var d=E('div',{class:'tc'});var t=E('div');t.appendChild(E('b',{},n));var pr=preco(n),u=INS[n][1],v=pr!=null?(u==='un'?r.compra[n]*pr:r.compra[n]/1000*pr):null;if(v!=null)tot+=v;else semp++;t.appendChild(E('small',{},'líquido '+qtd(n,r.need[n])+(v!=null?' · '+R$(v):' · sem preço')));d.appendChild(t);d.appendChild(E('span',{class:'q'},qtd(n,r.compra[n])));
+   d.appendChild(num(S.aprov[n]!=null?S.aprov[n]:'',function(x){S.aprov[n]=x===''?null:x},String(APROV[n]||1),'pq'));d.appendChild(num(S.preco[n]!=null?S.preco[n]:'',function(x){S.preco[n]=x===''?null:x},PRECO[n]!=null?String(PRECO[n]):'—','pq'));m.appendChild(d)})});
+ [[R$(tot),'compra com preço'],[String(semp),'itens sem preço'],[S.buf+'%','buffer']].forEach(function(x){var d=E('div');d.appendChild(E('b',{},x[0]));d.appendChild(document.createTextNode(x[1]));res.appendChild(d)});
+ m.appendChild(E('p',{class:'rodape'},'Preço alto de referência (Central Fishes PJ e CEAGESP, 04 a 26/11); troque pelo do Koji e dos fornecedores. Aproveitamento é referência geral: pesar no primeiro recebimento. Óleo de fritura, sal, pimenta, limpeza e descartáveis fora da conta.'));
+ zap(m,function(){var s='*FISGA · Compras da semana* (buffer '+S.buf+'%)';cats.forEach(function(c){var l=Object.keys(r.compra).filter(function(n){return INS[n][0]===c}).sort();if(!l.length)return;s+='\n\n*'+CAT[c]+'*';l.forEach(function(n){s+='\n• '+n+': '+qtd(n,r.compra[n])})});return s})}
+
+function custoUn(n,miss){var c=INS[n][0];if(c==='casa'){var lo=LOTE[n];if(!lo){miss.push(n);return null}var R=S.rend[n]!=null&&S.rend[n]!==''?+S.rend[n]:lo.r,t=0,ok=true;lo.i.forEach(function(x){var u=custoUn(x[0],miss);if(u==null){ok=false;return}t+=u*x[1]});return ok?t/R:null}
+ var pr=preco(n);if(pr==null){miss.push(n);return null}return INS[n][1]==='un'?pr/aprov(n):pr/1000/aprov(n)}
+function vFic(m,r){H(m,'Fichas por porção','Gramagem de cada componente por porção. F = ficha da casa, P = proposta de partida. Toque e corrija com a balança; tudo recalcula.');
+ function card(id,nome,ficha,venda){var d=E('details');var su=E('summary');su.appendChild(E('b',{},nome));var miss=[],t=0;ficha.forEach(function(c,i){var k=id+'|'+i,q=S.fic[k]!=null&&S.fic[k]!==''?+S.fic[k]:c[1];var u=custoUn(c[0],miss);if(u!=null)t+=u*q});
+  var lab=ficha.length?(miss.length?'parcial '+'R$ '+t.toFixed(2).replace('.',','):'R$ '+t.toFixed(2).replace('.',',')+(venda?' · CMV '+Math.round(t/venda*100)+'%':'')):'sem ficha';su.appendChild(E('span',{class:'cmv '+(miss.length||!ficha.length?'sem':'ok')},lab));d.appendChild(su);
+  ficha.forEach(function(c,i){var k=id+'|'+i;var l=E('div',{class:'ins'});var tt=E('div');tt.appendChild(E('b',{},c[0]));tt.appendChild(E('small',{},(c[2]==='F'?'F · ficha':'P · proposta')+' · '+(INS[c[0]][1]==='un'?'un':INS[c[0]][1])));l.appendChild(tt);l.appendChild(num(S.fic[k]!=null?S.fic[k]:'',function(v){S.fic[k]=v===''?null:v},String(c[1])));d.appendChild(l)});
+  if(miss.length)d.appendChild(E('div',{class:'miss'},'Custo falta: '+miss.join(' · ')));if(!ficha.length)d.appendChild(E('div',{class:'miss'},'Sem ficha ainda.'));m.appendChild(d)}
+ Object.keys(SEC).forEach(function(s){H2(m,SEC[s]);PR.filter(function(p){return p[2]===s}).forEach(function(p){card(p[0],p[1],p[6],p[5])})});
+ H2(m,'Executivo');EX.forEach(function(p){card(p[0],p[1],p[3],null)});
+ m.appendChild(E('p',{class:'rodape'},'Custo só com proteína, hortifrúti com cotação e bases com lote escrito; o resto aparece como "parcial". O CMV completo segue na página Custos e preços.'))}
+try{var th=document.documentElement.getAttribute('data-theme');if(th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('escuro')}catch(e){}
+desenha();
+</script></body></html>

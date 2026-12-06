@@ -1,6 +1,6 @@
 {
  "app": "fisga-livro-receitas",
- "versao": "2026-12-06_v8",
+ "versao": "2026-12-06_v9",
  "fichas": [
   {
    "id": "G01",
@@ -2058,15 +2058,15 @@
   },
   {
    "id": "G25",
-   "nome": "Telha de colar de salmão",
+   "nome": "Telha de peixe (colar de salmão)",
    "cat": "Crocantes e fritos",
    "praca": "Guarnições",
    "origem": "fran",
    "rend": "A medir",
    "val": "A definir com o RT · pote seco e fechado",
-   "uso": "Pele crocante (alternativa à pele estufada) · finalização",
+   "uso": "Telha de finalização (decidido pelo Fran, 06/12). Não é a pele crocante da carta.",
    "alerg": "Peixe",
-   "fonte": "Sua receita de 27/11, em teste. Saiu um biscoito fino, tipo telha; a ideia era suflar.",
+   "fonte": "Receita do Fran, 27/11 e teste de 06/12: colar no combinado a 120 °C, polvilho azedo, desidratar a cerca de 110 °C, pó roxo. Colar de salmão é descarte, custo zero hoje.",
    "grupos": [
     {
      "t": "Massa",
@@ -2127,24 +2127,24 @@
       {
        "q": "",
        "u": "q.b.",
-       "i": "Curry roxo",
+       "i": "Pó roxo (G04)",
        "o": ""
       }
      ]
     }
    ],
    "passos": [
-    "Cozinhar o colar no vapor. Separar à mão a carne, a gordura e a pele clara das espinhas.",
-    "Refogar cebola, alho e talo de cebolinha. Juntar o fumet e reduzir (sofrito).",
-    "Thermomix a 98 °C com o salmão até tudo bem processado e quente.",
-    "Juntar o polvilho e o óleo. Bater 2 min aquecido.",
-    "Espatular fino no silpat. Desidratar a 100 °C até bem crocante.",
-    "Quebrar no tamanho do prato. Guardar com curry roxo."
+    "Colar de salmão no combinado a 120 °C. Separar à mão a carne, a gordura e a pele clara das espinhas. Serve para outras aparas.",
+    "Refogar cebola, alho e talo de cebolinha. Juntar o fumet e reduzir.",
+    "Thermomix a 100 °C com o salmão até liso e quente.",
+    "Juntar o polvilho azedo e o óleo. Bater 2 min aquecido, para gelatinizar o amido.",
+    "Espatular fino no Silpat (ou estêncil de 1,5 mm). Desidratar a cerca de 110 °C até bem crocante.",
+    "Quebrar no tamanho do prato. Pó roxo na saída."
    ],
-   "ponto": "Dourada, fina e bem crocante, quebra seca.",
-   "atencao": "Umidade amolece: pote seco com sílica de alimento. A pele estufada da carta (Niland: raspar, branquear 20 s, secar, fritar a 185–190 °C) segue como outra receita.",
-   "notas": "Ainda preciso repetir o aparente sucesso inicial da receita que era algo para ser suflado mas ficou um biscoito fino, quase uma telha, que quebrado no tamanho certo pode ficar bem legal no prato",
-   "rev": "base",
+   "ponto": "Plana, fina, crocante, quebra seca.",
+   "atencao": "Seca por completo: não estufa. Para estufar, ver a pele crocante (G56). Umidade amolece: pote seco com sílica de alimento.",
+   "notas": "",
+   "rev": "ajustada",
    "lote": {
     "anc": [
      1,
@@ -2152,7 +2152,7 @@
      "de colar de salmão"
     ],
     "rt": "A medir",
-    "giro": "Receita em teste",
+    "giro": "Sob demanda, com o colar do descarte",
     "cob": "A definir",
     "freq": "Sob demanda",
     "guarda": "Pote seco com sílica, fechado.",
@@ -4602,6 +4602,347 @@
     "guarda": "Pote-mãe fechado na câmara (até 4 °C) + bisnaga do turno. Nunca completar bisnaga velha com massa nova.",
     "fator": 1
    }
+  },
+  {
+   "cat": "Crocantes e fritos",
+   "praca": "Guarnições",
+   "origem": "prop",
+   "rev": "base",
+   "val": "Folha seca: a definir com o RT · pote hermético com sílica",
+   "fonte": "Proporção 1 : 1,5 (proteína cozida : polvilho) é proposta do assistente pela técnica geral de krupuk, sem teste no Fisga. Entrada na carta decidida pelo Fran em 06/12.",
+   "id": "G56",
+   "nome": "Pele crocante · massa estufada",
+   "uso": "Pele crocante da carta (≈ 50 g de massa crua por porção, ≈ 10 folhas)",
+   "alerg": "Peixe (hondashi: conferir rótulo)",
+   "rend": "≈ 3,4 kg de massa crua",
+   "grupos": [
+    {
+     "t": "Massa",
+     "itens": [
+      {
+       "q": "1",
+       "u": "kg",
+       "i": "Peixe cozido e desfiado (aparas do dia)",
+       "o": "colar de salmão e aparas; misturar aparas magras se não estufar"
+      },
+      {
+       "q": "200",
+       "u": "g",
+       "i": "Cebola",
+       "o": "refogado"
+      },
+      {
+       "q": "100",
+       "u": "g",
+       "i": "Talo de cebolinha",
+       "o": "refogado"
+      },
+      {
+       "q": "30",
+       "u": "g",
+       "i": "Alho",
+       "o": "refogado"
+      },
+      {
+       "q": "0,6",
+       "u": "l",
+       "i": "Fumet quente",
+       "o": "reduzido a 1/3 antes de medir"
+      },
+      {
+       "q": "1500",
+       "u": "g",
+       "i": "Polvilho doce",
+       "o": "testar o azedo ao lado"
+      },
+      {
+       "q": "35",
+       "u": "g",
+       "i": "Sal",
+       "o": ""
+      },
+      {
+       "q": "30",
+       "u": "g",
+       "i": "Hondashi",
+       "o": "1% da massa, no lugar de parte do sal (estoque parado)"
+      }
+     ]
+    },
+    {
+     "t": "Finalização",
+     "itens": [
+      {
+       "q": "",
+       "u": "q.b.",
+       "i": "Pó roxo (G04)",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "q.b.",
+       "i": "Flor de sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Bater a proteína cozida com o líquido (fumet reduzido com o refogado) até liso.",
+    "Juntar o polvilho doce e o sal (e o hondashi, se a receita levar). Cozinhar a 100 °C batendo, até a massa ficar translúcida e elástica.",
+    "Estêncil de 1,5 mm sobre o Silpat. Espalhar em uma passada, tirar a placa reta. Formas: folha 10 × 4 cm, elipse 7 × 4 cm, hexágono 5 cm (estêncil de 06/12).",
+    "Secar entre 60 e 70 °C até ficar dura e vítrea, ainda dobrável. Não deixar ficar crocante: é a umidade que estufa.",
+    "Estufar na hora: grelha fina sobre o rescaldo da brasa, segundos de cada lado (ou forno bem quente). Nunca na fritadeira.",
+    "Finalizar na saída."
+   ],
+   "ponto": "Estufada por igual, clara, quebra seca e leve.",
+   "atencao": "Secou até crocante: não estufa. Gordura do salmão segura a expansão. Hondashi tem açúcar: vai na massa ou depois do fogo, nunca na brasa direta.",
+   "lote": {
+    "anc": [
+     1,
+     "kg",
+     "de peixe cozido limpo"
+    ],
+    "rq": 3400,
+    "ru": "g",
+    "rp": "≈",
+    "rt": "≈ 3,4 kg de massa crua",
+    "porc": "≈ 50 g de massa crua · ≈ 10 folhas",
+    "giro": "≈ 2 lotes por semana (estimativa)",
+    "cob": "Folha seca: validade com o RT",
+    "freq": "1× por semana (rodada A)",
+    "guarda": "Folha seca crua em pote hermético com sílica, etiqueta com data. Estufar só na hora.",
+    "fator": 1
+   },
+   "notas": ""
+  },
+  {
+   "cat": "Crocantes e fritos",
+   "praca": "Guarnições",
+   "origem": "prop",
+   "rev": "base",
+   "val": "Folha seca: a definir com o RT · pote hermético com sílica",
+   "fonte": "Proporção 1 : 1,5 (proteína cozida : polvilho) é proposta do assistente pela técnica geral de krupuk, sem teste no Fisga. Entrada na carta decidida pelo Fran em 06/12.",
+   "id": "G57",
+   "nome": "Crocante de polvo · tentáculo",
+   "uso": "Cestinha de crocantes do mar (≈ 15 g de massa crua por cesta)",
+   "alerg": "Molusco",
+   "rend": "≈ 1,6 kg de massa crua",
+   "grupos": [
+    {
+     "t": "Massa",
+     "itens": [
+      {
+       "q": "500",
+       "u": "g",
+       "i": "Polvo cozido (G27)",
+       "o": "aparas e pontas, assadas para dar sabor"
+      },
+      {
+       "q": "0,3",
+       "u": "l",
+       "i": "Fumet quente",
+       "o": "ou caldo do cozimento do polvo reduzido; gelatinoso: diluir se a massa ficar elástica"
+      },
+      {
+       "q": "750",
+       "u": "g",
+       "i": "Polvilho doce",
+       "o": ""
+      },
+      {
+       "q": "16",
+       "u": "g",
+       "i": "Tinta de lula",
+       "o": "1% da massa; subir até 2%"
+      },
+      {
+       "q": "15",
+       "u": "g",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Bater a proteína cozida com o líquido (caldo do polvo) até liso.",
+    "Juntar o polvilho doce e o sal (e o hondashi, se a receita levar). Cozinhar a 100 °C batendo, até a massa ficar translúcida e elástica.",
+    "Estêncil de 1,5 mm sobre o Silpat. Espalhar em uma passada, tirar a placa reta. Forma: tentáculo 9 × 3 cm, ponta enrolada com no mínimo 4 mm.",
+    "Secar entre 60 e 70 °C até ficar dura e vítrea, ainda dobrável. Não deixar ficar crocante: é a umidade que estufa.",
+    "Estufar na hora: grelha fina sobre o rescaldo da brasa, segundos de cada lado (ou forno bem quente). Nunca na fritadeira.",
+    "Finalizar na saída."
+   ],
+   "ponto": "Preto, estufado, ponta inteira.",
+   "atencao": "A massa escura esconde a queima: tirar pelo tempo, não pela cor.",
+   "lote": {
+    "anc": [
+     500,
+     "g",
+     "de polvo cozido"
+    ],
+    "rq": 1600,
+    "ru": "g",
+    "rp": "≈",
+    "rt": "≈ 1,6 kg de massa crua",
+    "porc": "≈ 15 g de massa crua por cesta",
+    "giro": "≈ 1 lote por semana (estimativa)",
+    "cob": "Folha seca: validade com o RT",
+    "freq": "1× por semana (rodada A)",
+    "guarda": "Folha seca crua em pote hermético com sílica, etiqueta com data. Estufar só na hora.",
+    "fator": 1
+   },
+   "notas": ""
+  },
+  {
+   "cat": "Crocantes e fritos",
+   "praca": "Guarnições",
+   "origem": "prop",
+   "rev": "base",
+   "val": "Folha seca: a definir com o RT · pote hermético com sílica",
+   "fonte": "Proporção 1 : 1,5 (proteína cozida : polvilho) é proposta do assistente pela técnica geral de krupuk, sem teste no Fisga. Entrada na carta decidida pelo Fran em 06/12.",
+   "id": "G58",
+   "nome": "Crocante de lula · anel branco",
+   "uso": "Cestinha de crocantes do mar (≈ 15 g de massa crua por cesta)",
+   "alerg": "Molusco",
+   "rend": "≈ 1,6 kg de massa crua",
+   "grupos": [
+    {
+     "t": "Massa",
+     "itens": [
+      {
+       "q": "500",
+       "u": "g",
+       "i": "Lula",
+       "o": "aparas branqueadas, sem assar"
+      },
+      {
+       "q": "0,3",
+       "u": "l",
+       "i": "Água",
+       "o": "ou caldo claro, sem tostar"
+      },
+      {
+       "q": "750",
+       "u": "g",
+       "i": "Polvilho doce",
+       "o": "só o doce: mais neutro"
+      },
+      {
+       "q": "15",
+       "u": "g",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Bater a proteína cozida com o líquido (água ou caldo claro) até liso.",
+    "Juntar o polvilho doce e o sal (e o hondashi, se a receita levar). Cozinhar a 100 °C batendo, até a massa ficar translúcida e elástica.",
+    "Estêncil de 1,5 mm sobre o Silpat. Espalhar em uma passada, tirar a placa reta. Forma: disco de 5 cm no estêncil; furar a massa mole com cortador de 1,8 a 2 cm.",
+    "Secar entre 60 e 70 °C até ficar dura e vítrea, ainda dobrável. Não deixar ficar crocante: é a umidade que estufa.",
+    "Estufar na hora: grelha fina sobre o rescaldo da brasa, segundos de cada lado (ou forno bem quente). Nunca na fritadeira.",
+    "Finalizar na saída."
+   ],
+   "ponto": "Branco, estufado, furo aberto.",
+   "atencao": "Assar a lula escurece. O furo fecha ao estufar: testar 2 cm.",
+   "lote": {
+    "anc": [
+     500,
+     "g",
+     "de aparas de lula"
+    ],
+    "rq": 1600,
+    "ru": "g",
+    "rp": "≈",
+    "rt": "≈ 1,6 kg de massa crua",
+    "porc": "≈ 15 g de massa crua por cesta",
+    "giro": "≈ 1 lote por semana (estimativa)",
+    "cob": "Folha seca: validade com o RT",
+    "freq": "1× por semana (rodada A)",
+    "guarda": "Folha seca crua em pote hermético com sílica, etiqueta com data. Estufar só na hora.",
+    "fator": 1
+   },
+   "notas": ""
+  },
+  {
+   "cat": "Crocantes e fritos",
+   "praca": "Guarnições",
+   "origem": "prop",
+   "rev": "base",
+   "val": "Folha seca: a definir com o RT · pote hermético com sílica",
+   "fonte": "Proporção 1 : 1,5 (proteína cozida : polvilho) é proposta do assistente pela técnica geral de krupuk, sem teste no Fisga. Entrada na carta decidida pelo Fran em 06/12.",
+   "id": "G59",
+   "nome": "Crocante de camarão · C dourado",
+   "uso": "Cestinha de crocantes do mar (≈ 15 g de massa crua por cesta)",
+   "alerg": "Crustáceo",
+   "rend": "≈ 1,6 kg de massa crua",
+   "grupos": [
+    {
+     "t": "Massa",
+     "itens": [
+      {
+       "q": "500",
+       "u": "g",
+       "i": "Camarão",
+       "o": "aparas, quebrado ou pequeno, cozido"
+      },
+      {
+       "q": "300",
+       "u": "g",
+       "i": "Cascas e cabeças de camarão",
+       "o": "assadas, para o caldo; a casca não entra na massa"
+      },
+      {
+       "q": "0,6",
+       "u": "l",
+       "i": "Água",
+       "o": "caldo das cascas reduzido a 0,3 l"
+      },
+      {
+       "q": "750",
+       "u": "g",
+       "i": "Polvilho doce",
+       "o": ""
+      },
+      {
+       "q": "15",
+       "u": "g",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Bater a proteína cozida com o líquido (caldo das cascas assadas) até liso.",
+    "Juntar o polvilho doce e o sal (e o hondashi, se a receita levar). Cozinhar a 100 °C batendo, até a massa ficar translúcida e elástica.",
+    "Estêncil de 1,5 mm sobre o Silpat. Espalhar em uma passada, tirar a placa reta. Forma: C de 5 × 4 cm com leque na cauda.",
+    "Secar entre 60 e 70 °C até ficar dura e vítrea, ainda dobrável. Não deixar ficar crocante: é a umidade que estufa.",
+    "Estufar na hora: grelha fina sobre o rescaldo da brasa, segundos de cada lado (ou forno bem quente). Nunca na fritadeira.",
+    "Finalizar na saída."
+   ],
+   "ponto": "Laranja, estufado, cauda inteira.",
+   "atencao": "Crustáceo por último no Silpat. Alérgeno na carta.",
+   "lote": {
+    "anc": [
+     500,
+     "g",
+     "de camarão cozido"
+    ],
+    "rq": 1600,
+    "ru": "g",
+    "rp": "≈",
+    "rt": "≈ 1,6 kg de massa crua",
+    "porc": "≈ 15 g de massa crua por cesta",
+    "giro": "≈ 1 lote por semana (estimativa)",
+    "cob": "Folha seca: validade com o RT",
+    "freq": "1× por semana (rodada A)",
+    "guarda": "Folha seca crua em pote hermético com sílica, etiqueta com data. Estufar só na hora.",
+    "fator": 1
+   },
+   "notas": ""
   }
  ]
 }
