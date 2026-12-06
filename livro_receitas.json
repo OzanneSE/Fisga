@@ -1,6 +1,6 @@
 {
  "app": "fisga-livro-receitas",
- "versao": "2026-12-06_v7",
+ "versao": "2026-12-06_v8",
  "fichas": [
   {
    "id": "G01",
@@ -2476,13 +2476,13 @@
        "q": "80",
        "u": "g",
        "i": "Maionese de camarão defumado",
-       "o": ""
+       "o": "dentro"
       },
       {
-       "q": "",
-       "u": "",
+       "q": "30",
+       "u": "g",
        "i": "Camarão pequeno refogado",
-       "o": "por cima, quantidade a fechar"
+       "o": "por cima"
       },
       {
        "q": "15",
@@ -2493,14 +2493,14 @@
       {
        "q": "",
        "u": "",
-       "i": "Alioli",
-       "o": "básico ou de sumac: confirmar"
+       "i": "Alioli básico (G55)",
+       "o": "por cima"
       },
       {
        "q": "",
        "u": "",
        "i": "Cebolete",
-       "o": ""
+       "o": "por cima"
       }
      ]
     }
@@ -2508,7 +2508,7 @@
    "passos": [
     "Emulsionar gema, vinagre de arroz e alho com o óleo de camarão defumado em fio, até firmar. Acertar sal.",
     "Refogar o camarão pequeno rápido, na hora ou em lote do turno.",
-    "Montagem: abrir e aquecer o pão, 80 g de maionese, camarão pequeno por cima, 15 g de manteiga de camarão, alioli e cebolete."
+    "Montagem: abrir e aquecer o pão. Dentro, 80 g de maionese de camarão. Por cima, 30 g de camarão pequeno, 15 g de manteiga de camarão, alioli básico e cebolete."
    ],
    "ponto": "",
    "atencao": "Gema pasteurizada. Maionese com validade de 2 dias; camarão refogado do turno.",
@@ -2517,7 +2517,7 @@
    "lote": {
     "anc": null,
     "rt": "—",
-    "giro": "Pão de camarão",
+    "giro": "Pão de camarão: 80 g de maionese e 30 g de camarão por pão",
     "cob": "",
     "freq": "A definir no teste",
     "guarda": "Pote fechado, câmara, até 4 °C",
@@ -4544,7 +4544,7 @@
    "origem": "fran",
    "rend": "a pesar",
    "val": "Tipo maionese: 2 dias (CVS, Art. 44) · RT",
-   "uso": "Base dos aiolis da casa · alioli de sumac (G06) · pão de camarão (confirmar qual alioli)",
+   "uso": "Base dos aiolis da casa · alioli de sumac (G06) · pão de camarão, por cima",
    "alerg": "Ovo (gema pasteurizada)",
    "fonte": "Fran, 06/12: estilo Kewpie, com gema, vinagre de arroz, glutamato e óleo. Quantidades a fechar no teste.",
    "grupos": [
