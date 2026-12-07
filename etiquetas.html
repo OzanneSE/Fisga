@@ -857,32 +857,39 @@ function tsplImagem(d, copias){
 }
 function linhaQR(d){ return semAcento(textoQR(d).replace(/\n/g,' | ')).replace(/"/g,"'"); }
 function tsplTexto(d, copias){
-  // fontes como no Due (PT-260): "2" ~10x20 pontos, "3" ~10x20 com multiplicador
-  const s=t=>semAcento(t).replace(/"/g,"'"); const R='\r\n'; const W=400;
-  const dir=(t,cw)=>Math.max(12, W-12-t.length*cw);
+  // medido na PT-260 (07/12): fontes "2" e "3" com ~12 pontos por caractere; área útil até x≈372 (o que passa disso quebra sozinho)
+  const s=t=>semAcento(t).replace(/"/g,"'"); const R='\r\n'; const X0=12, XR=372, CW=12;
+  const dir=(t,mul)=>Math.max(X0, XR-t.length*CW*(mul||1));
+  const cab=(t,max)=>s(t).slice(0,max);
   let c=cabTSPL();
-  c+='TEXT 12,10,"3",0,2,2,"'+s(d.casa)+'"'+R;
-  c+='TEXT '+dir(s(d.topo),10)+',20,"2",0,1,1,"'+s(d.topo)+'"'+R;
-  c+='BAR 12,56,376,3'+R;
-  c+='TEXT 12,66,"2",0,1,1,"'+s(d.store+' '+d.faixa).slice(0,36)+'"'+R;
-  const ls=quebrarTxt(s(d.nome),18).slice(0,3); let y=96+Math.floor((186-ls.length*62)/2);
-  for(const l of ls){ c+='TEXT 12,'+y+',"3",0,2,3,"'+l+'"'+R; y+=62; }
-  c+='BAR 12,286,376,3'+R;
-  c+='TEXT 12,298,"3",0,2,2,"'+s(d.peso||'-')+'"'+R;
-  c+='TEXT '+dir(s(d.lote),10)+',310,"2",0,1,1,"'+s(d.lote)+'"'+R;
-  c+='BAR 12,346,376,2'+R;
-  c+='TEXT 12,356,"2",0,1,1,"'+s(d.rotData)+'"'+R;
-  c+='TEXT 12,382,"3",0,2,2,"'+dm(d.agora)+'"'+R;
-  c+='TEXT 12,432,"2",0,1,1,"'+hm(d.agora)+' '+s(DIAS[d.agora.getDay()])+'"'+R;
-  c+='BOX 196,350,392,470,4'+R;
-  c+='TEXT 210,358,"2",0,1,1,"VALIDADE '+s(DIAS[d.val.data.getDay()])+'"'+R;
-  c+='TEXT 218,384,"3",0,3,3,"'+dm(d.val.data)+'"'+R;
-  c+='TEXT 210,446,"2",0,1,1,"ate 23:59 '+dmy(d.val.data)+'"'+R;
-  c+='TEXT 12,486,"2",0,1,1,"RESPONSAVEL"'+R;
-  c+='TEXT 12,510,"3",0,2,2,"'+s(d.resp).slice(0,14)+'"'+R;
-  c+='TEXT '+dir(s(d.praca).slice(0,18),10)+',522,"2",0,1,1,"'+s(d.praca).slice(0,18)+'"'+R;
-  if(d.al.length){ y=566; for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),36).slice(0,2)){ c+='TEXT 12,'+y+',"2",0,1,1,"'+l+'"'+R; y+=24; } }
-  if(d.extras.length){ c+='TEXT 12,'+(d.al.length?y:566)+',"2",0,1,1,"'+s(d.extras[0]).slice(0,36)+'"'+R; }
+  // topo
+  c+='TEXT '+X0+',10,"3",0,2,2,"'+cab(d.casa,8)+'"'+R;
+  const topo=cab(d.topo,12); c+='TEXT '+dir(topo)+',22,"2",0,1,1,"'+topo+'"'+R;
+  c+='BAR '+X0+',56,'+(XR-X0)+',3'+R;
+  c+='TEXT '+X0+',66,"2",0,1,1,"'+cab(d.store+' '+d.faixa,30)+'"'+R;
+  // nome: 15 caracteres por linha (x2), até 3 linhas de 60 pontos
+  const ls=quebrarTxt(s(d.nome),15).slice(0,3); let y=96+Math.floor((182-ls.length*62)/2);
+  for(const l of ls){ c+='TEXT '+X0+','+y+',"3",0,2,3,"'+l+'"'+R; y+=62; }
+  c+='BAR '+X0+',284,'+(XR-X0)+',3'+R;
+  // peso e lote
+  if(d.peso) c+='TEXT '+X0+',296,"3",0,2,2,"'+cab(d.peso,8)+'"'+R;
+  const lote=cab(d.lote,15); c+='TEXT '+dir(lote)+',306,"2",0,1,1,"'+lote+'"'+R;
+  c+='BAR '+X0+',344,'+(XR-X0)+',2'+R;
+  // preparo (esquerda) e validade (caixa à direita)
+  c+='TEXT '+X0+',356,"2",0,1,1,"'+cab(d.rotData,12)+'"'+R;
+  c+='TEXT '+X0+',382,"3",0,2,2,"'+dm(d.agora)+'"'+R;
+  c+='TEXT '+X0+',432,"2",0,1,1,"'+hm(d.agora)+' '+s(DIAS[d.agora.getDay()])+'"'+R;
+  c+='BOX 172,350,'+XR+',470,4'+R;
+  c+='TEXT 186,358,"2",0,1,1,"VALIDADE '+s(DIAS[d.val.data.getDay()])+'"'+R;
+  c+='TEXT 186,384,"3",0,3,3,"'+dm(d.val.data)+'"'+R;
+  c+='TEXT 186,446,"2",0,1,1,"ate 23:59"'+R;
+  // rodapé
+  c+='TEXT '+X0+',484,"2",0,1,1,"RESPONSAVEL"'+R;
+  c+='TEXT '+X0+',508,"3",0,2,2,"'+cab(d.resp,10)+'"'+R;
+  const pr=cab(d.praca,12); if(pr) c+='TEXT '+dir(pr)+',520,"2",0,1,1,"'+pr+'"'+R;
+  y=560;
+  if(d.al.length){ for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),30).slice(0,2)){ c+='TEXT '+X0+','+y+',"2",0,1,1,"'+l+'"'+R; y+=24; } }
+  if(d.extras.length && y<=584){ c+='TEXT '+X0+','+y+',"2",0,1,1,"'+cab(d.extras[0],30)+'"'+R; }
   c+='PRINT 1,'+(copias||1)+R;
   return TXT(c);
 }
