@@ -226,7 +226,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
   <div class="card">
     <label class="f">Linguagem da impressora</label>
     <div class="chips" id="ajProto"></div>
-    <p class="mini" style="margin-top:6px">ESC/POS: térmica de cupom 58 mm (a do DUE, PT-260). TSPL: impressora de etiqueta com gap (TSC, Xprinter, Elgin L42 e afins).</p>
+    <p class="mini" style="margin-top:6px">TSPL: impressora de etiqueta com gap, como a PT-260 do Fisga (e a do Due nas etiquetas 50×80). ESC/POS: térmica de cupom 58 mm.</p>
     <label class="f">Modo de impressão</label>
     <div class="chips" id="ajModo"></div>
     <p class="mini" style="margin-top:6px">Imagem: sai igual à prévia, com acento e QR. Texto: mais rápido, usa a fonte da impressora, sem acento.</p>
@@ -492,12 +492,12 @@ const CAT_PADRAO = [
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v4', cfg:'fisga_etq_cfg_v2', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v4', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 let CAT = ler(LS.cat, null) || CAT_PADRAO.map((x,i)=>({...x, id:'p'+(i+1)}));
-const CFG_PADRAO = {proto:'escpos', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
+const CFG_PADRAO = {proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
 let CFG = Object.assign({}, CFG_PADRAO, ler(LS.cfg, {}));
 let LOG = ler(LS.log, []);
 let FILA = ler(LS.fila, []);
@@ -849,7 +849,7 @@ function escposImagem(d){
   return juntar(partes);
 }
 function avancoESC(){ const dots=Math.round((parseFloat(CFG.avanco)||0)*8); const o=[]; let r=dots; while(r>0){ const k=Math.min(255,r); o.push(0x1B,0x4A,k); r-=k; } return new Uint8Array(o); }
-function cabTSPL(){ return 'SIZE 50 mm,80 mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nDENSITY '+(parseInt(CFG.dens)||8)+'\r\nSET TEAR ON\r\nCLS\r\n'; }
+function cabTSPL(){ const R='\r\n'; return 'SIZE 50 mm, 80 mm'+R+'GAP 3 mm, 0'+R+'DIRECTION 1'+R+'REFERENCE 0,0'+R+'OFFSET 0 mm'+R+'SET PEEL OFF'+R+'SET CUTTER OFF'+R+'CLS'+R; }
 function tsplImagem(d, copias){
   const {bits,bw,h}=raster(d,400);
   const dados = CFG.inv ? bits : bits.map(b=>(~b)&255);
@@ -857,21 +857,32 @@ function tsplImagem(d, copias){
 }
 function linhaQR(d){ return semAcento(textoQR(d).replace(/\n/g,' | ')).replace(/"/g,"'"); }
 function tsplTexto(d, copias){
-  const s=t=>semAcento(t).replace(/"/g,"'");
-  const R='\r\n'; let c=cabTSPL();
-  c+='BAR 0,0,400,40'+R+'REVERSE 0,0,400,40'+R;
-  c+='TEXT 12,8,"4",0,1,1,"'+s(d.casa)+'"'+R+'TEXT 230,12,"3",0,1,1,"'+s(d.topo).slice(0,10)+'"'+R;
-  c+='TEXT 12,52,"3",0,1,1,"'+s(d.store+' '+d.faixa).slice(0,24)+'"'+R;
-  const ls=quebrarTxt(s(d.nome),16).slice(0,3); let y=90;
-  for(const l of ls){ c+='TEXT 12,'+y+',"4",0,1,2,"'+l+'"'+R; y+=64; }
-  c+='BAR 12,282,376,3'+R;
-  c+='TEXT 12,296,"4",0,1,1,"'+s(d.peso||'-')+'"'+R+'TEXT 230,300,"2",0,1,1,"'+s(d.lote)+'"'+R;
-  c+='BAR 12,340,376,2'+R;
-  c+='TEXT 12,356,"2",0,1,1,"'+s(d.rotData)+'"'+R+'TEXT 12,382,"4",0,1,1,"'+dm(d.agora)+'"'+R+'TEXT 12,420,"3",0,1,1,"'+hm(d.agora)+' '+s(DIAS[d.agora.getDay()])+'"'+R;
-  c+='TEXT 170,356,"2",0,1,1,"VALIDADE"'+R+'TEXT 170,384,"5",0,1,1,"'+dm(d.val.data)+'"'+R+'TEXT 170,436,"2",0,1,1,"'+s(DIAS[d.val.data.getDay()])+' '+dmy(d.val.data)+'"'+R;
-  c+='QRCODE 12,474,M,4,A,0,"'+linhaQR(d)+'"'+R;
-  c+='TEXT 190,478,"2",0,1,1,"RESP"'+R+'TEXT 190,502,"3",0,1,1,"'+s(d.resp).slice(0,12)+'"'+R+'TEXT 190,530,"2",0,1,1,"'+s(d.praca).slice(0,16)+'"'+R;
-  if(d.al.length){ y=560; for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),17).slice(0,3)){ c+='TEXT 190,'+y+',"2",0,1,1,"'+l+'"'+R; y+=22; } }
+  // fontes como no Due (PT-260): "2" ~10x20 pontos, "3" ~10x20 com multiplicador
+  const s=t=>semAcento(t).replace(/"/g,"'"); const R='\r\n'; const W=400;
+  const dir=(t,cw)=>Math.max(12, W-12-t.length*cw);
+  let c=cabTSPL();
+  c+='TEXT 12,10,"3",0,2,2,"'+s(d.casa)+'"'+R;
+  c+='TEXT '+dir(s(d.topo),10)+',20,"2",0,1,1,"'+s(d.topo)+'"'+R;
+  c+='BAR 12,56,376,3'+R;
+  c+='TEXT 12,66,"2",0,1,1,"'+s(d.store+' '+d.faixa).slice(0,36)+'"'+R;
+  const ls=quebrarTxt(s(d.nome),18).slice(0,3); let y=96+Math.floor((186-ls.length*62)/2);
+  for(const l of ls){ c+='TEXT 12,'+y+',"3",0,2,3,"'+l+'"'+R; y+=62; }
+  c+='BAR 12,286,376,3'+R;
+  c+='TEXT 12,298,"3",0,2,2,"'+s(d.peso||'-')+'"'+R;
+  c+='TEXT '+dir(s(d.lote),10)+',310,"2",0,1,1,"'+s(d.lote)+'"'+R;
+  c+='BAR 12,346,376,2'+R;
+  c+='TEXT 12,356,"2",0,1,1,"'+s(d.rotData)+'"'+R;
+  c+='TEXT 12,382,"3",0,2,2,"'+dm(d.agora)+'"'+R;
+  c+='TEXT 12,432,"2",0,1,1,"'+hm(d.agora)+' '+s(DIAS[d.agora.getDay()])+'"'+R;
+  c+='BOX 196,350,392,470,4'+R;
+  c+='TEXT 210,358,"2",0,1,1,"VALIDADE '+s(DIAS[d.val.data.getDay()])+'"'+R;
+  c+='TEXT 218,384,"3",0,3,3,"'+dm(d.val.data)+'"'+R;
+  c+='TEXT 210,446,"2",0,1,1,"ate 23:59 '+dmy(d.val.data)+'"'+R;
+  c+='QRCODE 12,482,M,4,A,0,"'+linhaQR(d)+'"'+R;
+  c+='TEXT 180,486,"2",0,1,1,"RESPONSAVEL"'+R;
+  c+='TEXT 180,510,"3",0,2,2,"'+s(d.resp).slice(0,10)+'"'+R;
+  c+='TEXT 180,556,"2",0,1,1,"'+s(d.praca).slice(0,20)+'"'+R;
+  if(d.al.length){ y=582; for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),20).slice(0,2)){ c+='TEXT 180,'+y+',"2",0,1,1,"'+l+'"'+R; y+=24; } }
   c+='PRINT 1,'+(copias||1)+R;
   return TXT(c);
 }
@@ -924,7 +935,7 @@ async function testeCru(tipo){
   if(!(await garantirBT())) return;
   const t=hm(new Date());
   const b = tipo==='tspl'
-    ? TXT('SIZE 50 mm,80 mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 1\r\nCLS\r\nTEXT 20,40,"4",0,1,1,"FISGA TSPL OK"\r\nTEXT 20,100,"3",0,1,1,"'+t+'"\r\nPRINT 1,1\r\n')
+    ? TXT('SIZE 50 mm, 80 mm\r\nGAP 3 mm, 0\r\nDIRECTION 1\r\nCLS\r\nTEXT 10,30,"3",0,1,1,"FISGA TESTE"\r\nTEXT 10,80,"1",0,1,1,"TSPL OK - '+t+'"\r\nPRINT 1,1\r\n')
     : juntar([new Uint8Array([0x1B,0x40]), TXT('FISGA ESC/POS OK\n'+t+'\n\n\n\n')]);
   const guarda={chunk:CFG.chunk,delay:CFG.delay}; CFG.chunk=20; CFG.delay=30;
   try{ await enviar(b); toast('Teste '+tipo.toUpperCase()+' enviado. Saiu papel?'); }
@@ -1083,7 +1094,7 @@ function limparReg(){ if(confirm('Apagar todo o registro deste aparelho? Exporte
 // ====================== AJUSTES ======================
 function chipsAj(id, ops, chave){ $(id).innerHTML=ops.map(([v,n])=>`<button class="chip${CFG[chave]===v?' on':''}" onclick="CFG.${chave}='${v}';montarAj()">${n}</button>`).join(''); }
 function montarAj(){
-  chipsAj('ajProto',[['escpos','ESC/POS · 58 mm'],['tspl','TSPL · etiqueta']],'proto');
+  chipsAj('ajProto',[['tspl','TSPL · etiqueta'],['escpos','ESC/POS · cupom']],'proto');
   chipsAj('ajModo',[['img','Imagem'],['txt','Texto']],'modo');
   chipsAj('ajQr',[['texto','Texto (offline)'],['link','Link']],'qr');
   $('wLink').classList.toggle('hide', CFG.qr!=='link');
