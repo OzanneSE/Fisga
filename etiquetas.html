@@ -708,9 +708,9 @@ function desenhar(cv, d, escala){
   ctx.fillStyle='#000';
 
   // 6. QR + responsável + alérgenos
-  const qTam=164, qy=470;
-  desenharQR(ctx, textoQR(d), M-4, qy, qTam);
-  const rx=M+qTam+6, rw=W-M-rx;
+  const qTam=164, qy=470, comQR = CFG.modo!=='txt';
+  if(comQR) desenharQR(ctx, textoQR(d), M-4, qy, qTam);
+  const rx=comQR?M+qTam+6:M, rw=W-M-rx;
   ctx.textAlign='left';
   f(ctx,600,14); ctx.fillText('RESPONSÁVEL', rx, qy+16);
   f(ctx,800,26); ctx.fillText(ajustar(ctx, d.resp, rw), rx, qy+42);
@@ -878,11 +878,11 @@ function tsplTexto(d, copias){
   c+='TEXT 210,358,"2",0,1,1,"VALIDADE '+s(DIAS[d.val.data.getDay()])+'"'+R;
   c+='TEXT 218,384,"3",0,3,3,"'+dm(d.val.data)+'"'+R;
   c+='TEXT 210,446,"2",0,1,1,"ate 23:59 '+dmy(d.val.data)+'"'+R;
-  c+='QRCODE 12,482,M,4,A,0,"'+linhaQR(d)+'"'+R;
-  c+='TEXT 180,486,"2",0,1,1,"RESPONSAVEL"'+R;
-  c+='TEXT 180,510,"3",0,2,2,"'+s(d.resp).slice(0,10)+'"'+R;
-  c+='TEXT 180,556,"2",0,1,1,"'+s(d.praca).slice(0,20)+'"'+R;
-  if(d.al.length){ y=582; for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),20).slice(0,2)){ c+='TEXT 180,'+y+',"2",0,1,1,"'+l+'"'+R; y+=24; } }
+  c+='TEXT 12,486,"2",0,1,1,"RESPONSAVEL"'+R;
+  c+='TEXT 12,510,"3",0,2,2,"'+s(d.resp).slice(0,14)+'"'+R;
+  c+='TEXT '+dir(s(d.praca).slice(0,18),10)+',522,"2",0,1,1,"'+s(d.praca).slice(0,18)+'"'+R;
+  if(d.al.length){ y=566; for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),36).slice(0,2)){ c+='TEXT 12,'+y+',"2",0,1,1,"'+l+'"'+R; y+=24; } }
+  if(d.extras.length){ c+='TEXT 12,'+(d.al.length?y:566)+',"2",0,1,1,"'+s(d.extras[0]).slice(0,36)+'"'+R; }
   c+='PRINT 1,'+(copias||1)+R;
   return TXT(c);
 }
@@ -900,9 +900,6 @@ function escposTexto(d){
   p.push(B([0x1D,0x21,0x11]), L(DIAS[d.val.data.getDay()]+' '+dm(d.val.data)), B([0x1D,0x21,0x00]));
   p.push(L('RESP '+d.resp+(d.praca?' - '+d.praca:'')));
   if(d.al.length) p.push(L('ALERG: '+d.al.join(', ')));
-  const q=TXT(linhaQR(d)); const k=q.length+3;
-  p.push(B([0x1D,0x28,0x6B,4,0,0x31,0x41,0x32,0]), B([0x1D,0x28,0x6B,3,0,0x31,0x43,5]), B([0x1D,0x28,0x6B,3,0,0x31,0x45,0x31]),
-         B([0x1D,0x28,0x6B,k&255,k>>8,0x31,0x50,0x30]), q, B([0x1D,0x28,0x6B,3,0,0x31,0x51,0x30]));
   p.push(avancoESC());
   return juntar(p);
 }
@@ -1114,7 +1111,7 @@ $('nav').addEventListener('click', e=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on', x.id==='a-'+b.dataset.a));
   document.querySelector('.acoes').classList.toggle('hide', b.dataset.a!=='imp');
-  if(b.dataset.a==='cat') listarCat(); if(b.dataset.a==='reg') listarReg(); if(b.dataset.a==='fila'){ listarFila(); lpMontar(); } if(b.dataset.a==='aj') montarAj();
+  if(b.dataset.a==='cat') listarCat(); if(b.dataset.a==='reg') listarReg(); if(b.dataset.a==='fila'){ listarFila(); lpMontar(); } if(b.dataset.a==='aj') montarAj(); if(b.dataset.a==='imp') att();
   scrollTo(0,0);
 });
 $('mEd').addEventListener('click', e=>{ if(e.target.id==='mEd') fecharEd(); });
