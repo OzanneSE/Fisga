@@ -231,15 +231,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
     <div class="chips" id="ajModo"></div>
     <p class="mini" style="margin-top:6px">Imagem: sai igual à prévia, com acento e QR. Texto: mais rápido, usa a fonte da impressora, sem acento.</p>
     <div class="linha2">
-      <div><label class="f">Pacote Bluetooth (bytes)</label><select id="ajChunk"><option>20</option><option>50</option><option>100</option><option>180</option><option>240</option></select></div>
-      <div><label class="f">Pausa entre pacotes (ms)</label><select id="ajDelay"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select></div>
+      <div><label class="f">Pacote Bluetooth (bytes)</label><select id="ajChunk"><option>20</option><option>50</option><option>100</option><option>180</option></select></div>
+      <div><label class="f">Pausa entre pacotes (ms)</label><select id="ajDelay"><option>10</option><option>20</option><option>30</option><option>50</option></select></div>
     </div>
     <div class="linha2">
       <div><label class="f">Avanço depois da etiqueta (mm)</label><input type="number" id="ajAvanco" min="0" max="30"></div>
       <div><label class="f">Densidade TSPL (0–15)</label><input type="number" id="ajDens" min="0" max="15"></div>
     </div>
     <label class="f"><input type="checkbox" id="ajInv"> Inverter cores no modo imagem TSPL (se sair negativo)</label>
-    <div class="chips" style="margin-top:12px"><button class="chip on" onclick="testeImp()">Imprimir teste</button></div>
+    <div class="chips" style="margin-top:12px"><button class="chip on" onclick="testeImp()">Imprimir teste (ajuste atual)</button></div>
+    <div class="rot">Descobrir a linguagem da impressora</div>
+    <div class="chips"><button class="chip" onclick="testeCru('escpos')">Teste ESC/POS</button><button class="chip" onclick="testeCru('tspl')">Teste TSPL</button></div>
+    <p class="mini" style="margin-top:6px">Teste mínimo em texto, pacotes pequenos. O que sair impresso diz a linguagem certa; escolha ela acima e salve.</p>
+    <p class="mini" id="btInfo" style="margin-top:8px;font-family:monospace">Sem conexão.</p>
   </div>
 
   <h2>QR code</h2>
@@ -488,12 +492,12 @@ const CAT_PADRAO = [
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v4', cfg:'fisga_etq_cfg_v1', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v4', cfg:'fisga_etq_cfg_v2', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 let CAT = ler(LS.cat, null) || CAT_PADRAO.map((x,i)=>({...x, id:'p'+(i+1)}));
-const CFG_PADRAO = {proto:'escpos', modo:'img', chunk:100, delay:10, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
+const CFG_PADRAO = {proto:'escpos', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
 let CFG = Object.assign({}, CFG_PADRAO, ler(LS.cfg, {}));
 let LOG = ler(LS.log, []);
 let FILA = ler(LS.fila, []);
@@ -787,15 +791,20 @@ async function btConectar(){
   try{
     const dev = await navigator.bluetooth.requestDevice({acceptAllDevices:true, optionalServices:[
       '000018f0-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb',
-      'e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000fee7-0000-1000-8000-00805f9b34fb']});
+      'e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000fee7-0000-1000-8000-00805f9b34fb',
+      '0000ae30-0000-1000-8000-00805f9b34fb','0000fff0-0000-1000-8000-00805f9b34fb','0000ae00-0000-1000-8000-00805f9b34fb',
+      '00001101-0000-1000-8000-00805f9b34fb']});
     BT.dev=dev; dev.addEventListener('gattserverdisconnected', ()=>{ BT.ch=null; btSet('off'); toast('Impressora desconectada', 1); });
     const srv = await dev.gatt.connect();
-    let ch=null;
-    for(const s of await srv.getPrimaryServices()){
-      try{ for(const c of await s.getCharacteristics()){ if(c.properties.writeWithoutResponse||c.properties.write){ ch=c; break; } } }catch(e){}
-      if(ch) break;
+    let ch=null, achados=[];
+    const svcs = await srv.getPrimaryServices();
+    for(const s of svcs){
+      try{ for(const c of await s.getCharacteristics()){ const pr=c.properties;
+        if(pr.writeWithoutResponse||pr.write){ achados.push(s.uuid.slice(4,8)+'/'+c.uuid.slice(4,8)+(pr.writeWithoutResponse?' (sem resposta)':' (com resposta)')); if(!ch) ch=c; } } }catch(e){}
     }
-    if(!ch) throw new Error('não achei canal de escrita');
+    BT.info = (dev.name||'sem nome')+' · '+svcs.length+' serviço(s) · escrita: '+(achados.join(', ')||'nenhuma');
+    if($('btInfo')) $('btInfo').textContent=BT.info;
+    if(!ch) throw new Error('a impressora conectou, mas não aceitou escrita ('+svcs.length+' serviços). Pode ser Bluetooth clássico, que o navegador não alcança.');
     BT.ch=ch; btSet('on', dev.name||'Impressora'); toast('Conectada: '+(dev.name||'impressora'));
     return true;
   }catch(e){ btSet('off'); if(e.name!=='NotFoundError') toast('Erro: '+e.message, 1); return false; }
@@ -813,6 +822,7 @@ async function enviar(bytes){
       throw e;
     }
     await dormir(P);
+    if(enviar.prog && (i/N)%25===0) enviar.prog(Math.round(i*100/bytes.length));
   }
 }
 
@@ -905,9 +915,21 @@ async function imprimirAtual(){
   const d=validarAtual(); if(!d) return;
   if(!(await garantirBT())) return;
   const btn=$('btnImp'); btn.disabled=true; btn.textContent='Imprimindo…';
+  enviar.prog = pc => { btn.textContent='Imprimindo… '+pc+'%'; };
   try{ d.agora=new Date(); d.val=calcValidade(d.agora); await imprimirDados(d); registrar(d); toast(d.qtd+' etiqueta'+(d.qtd>1?'s':'')+' · '+d.lote); S.lote=novoLote(new Date()); S.qtd=1; $('qtdO').textContent=1; }
   catch(e){ toast('Falhou: '+e.message, 1); }
   att();
+}
+async function testeCru(tipo){
+  if(!(await garantirBT())) return;
+  const t=hm(new Date());
+  const b = tipo==='tspl'
+    ? TXT('SIZE 50 mm,80 mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 1\r\nCLS\r\nTEXT 20,40,"4",0,1,1,"FISGA TSPL OK"\r\nTEXT 20,100,"3",0,1,1,"'+t+'"\r\nPRINT 1,1\r\n')
+    : juntar([new Uint8Array([0x1B,0x40]), TXT('FISGA ESC/POS OK\n'+t+'\n\n\n\n')]);
+  const guarda={chunk:CFG.chunk,delay:CFG.delay}; CFG.chunk=20; CFG.delay=30;
+  try{ await enviar(b); toast('Teste '+tipo.toUpperCase()+' enviado. Saiu papel?'); }
+  catch(e){ toast('Falhou: '+e.message,1); }
+  Object.assign(CFG,guarda);
 }
 async function testeImp(){
   if(!(await garantirBT())) return;
