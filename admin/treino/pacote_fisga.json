@@ -5,7 +5,7 @@
   "id": "fisga",
   "name": "Fisga · Peixe, brasa e vinho"
  },
- "version": "2026-12-06-v1-rascunho",
+ "version": "2026-12-07-v1-rascunho",
  "review": {
   "status": "draft"
  },
@@ -402,7 +402,7 @@
    "name": "Glossário da casa",
    "service": "Consulta",
    "category": "Glossário",
-   "description": "Aioli / alioli: Emulsão de alho e azeite, cremosa como uma maionese. Na casa: aioli de sumac e alioli branco.\nBanda: Metade do peixe, cortada no sentido do comprimento, com pele.\nBisque: Caldo encorpado feito com as cascas e cabeças de camarão.\nCanchita: Milho peruano tostado e crocante.\nCarnaroli: Arroz italiano de grão médio, que fica cremoso e firme.\nCeviche: Prato peruano de peixe cru em cubos no leite de tigre.\nCitronete: Molho de azeite com limão. Na casa: azeite verde e limão.\nConfit: Cozido devagar, imerso em gordura, em temperatura baixa.\nCoalho: Queijo do Nordeste que derrete sem escorrer, bom para a brasa.\nCrudo: Peixe cru fatiado, temperado de leve na hora.\nDendê: Azeite de palma, vermelho, da cozinha baiana.\nEspalmado: Peixe aberto pelas costas ou pela barriga e servido aberto, como um livro.\nEryngii: Cogumelo de talo grosso e carnudo, firme na brasa.\nFonduta: Molho de queijo derretido, cremoso.\nLeite de tigre: Caldo ácido do ceviche: limão, sal, pimenta e o suco do próprio peixe.\nMissô: Pasta japonesa de soja fermentada. Contém soja.\nMole verde: Molho verde de ervas, de origem mexicana. Na casa: de brócolis e ervas.\nMoqueca (creme de): Base de leite de coco, dendê, tomate e pimentões, da cozinha baiana. CONFIRMAR a composição com a cozinha.\nNamelaka: Técnica de creme de chocolate bem macio. A palavra é japonesa e quer dizer cremoso.\nPanko: Farinha de pão japonesa, que deixa o empanado mais leve e crocante.\nPatacone: Banana-da-terra verde, frita, amassada e frita de novo, até ficar crocante.\nPimenta de cheiro: Pimenta aromática do Norte e do Nordeste, de pouca ardência.\nPolvilho: Fécula da mandioca. Dá a textura crocante e estufada.\nPonzu: Molho japonês cítrico com shoyu. Contém soja e glúten.\nSumac: Fruto seco e moído, vermelho e azedinho, do Oriente Médio.\nTataki: Peixe selado rapidamente por fora e cru por dentro, fatiado.\nTiradito: Prato peruano de peixe cru em fatias finas, banhado na hora.\nTucupi: Caldo amarelo da mandioca brava, do Norte. Só se usa depois de bem fervido.",
+   "description": "Folha de bananeira: Vai embaixo do espeto, do polvo e do peixe. Passa pela brasa antes e perfuma o prato. Não é para comer.\nLimão cravo: Limão de casca laranja e perfume forte. Na casa, em gel, sobre a lula grelhada.\nVermute: Vinho aromatizado com ervas. Na casa, cozido no molho da lula.\nAioli / alioli: Emulsão de alho e azeite, cremosa como uma maionese. Na casa: aioli de sumac e alioli branco.\nBanda: Metade do peixe, cortada no sentido do comprimento, com pele.\nBisque: Caldo encorpado feito com as cascas e cabeças de camarão.\nCanchita: Milho peruano tostado e crocante.\nCarnaroli: Arroz italiano de grão médio, que fica cremoso e firme.\nCeviche: Prato peruano de peixe cru em cubos no leite de tigre.\nCitronete: Molho de azeite com limão. Na casa: azeite verde e limão.\nConfit: Cozido devagar, imerso em gordura, em temperatura baixa.\nCoalho: Queijo do Nordeste que derrete sem escorrer, bom para a brasa.\nCrudo: Peixe cru fatiado, temperado de leve na hora.\nDendê: Azeite de palma, vermelho, da cozinha baiana.\nEspalmado: Peixe aberto pelas costas ou pela barriga e servido aberto, como um livro.\nEryngii: Cogumelo de talo grosso e carnudo, firme na brasa.\nFonduta: Molho de queijo derretido, cremoso.\nLeite de tigre: Caldo ácido do ceviche: limão, sal, pimenta e o suco do próprio peixe.\nMissô: Pasta japonesa de soja fermentada. Contém soja.\nMole verde: Molho verde de ervas, de origem mexicana. Na casa: de brócolis e ervas.\nMoqueca (creme de): Base de leite de coco, dendê, tomate e pimentões, da cozinha baiana. CONFIRMAR a composição com a cozinha.\nNamelaka: Técnica de creme de chocolate bem macio. A palavra é japonesa e quer dizer cremoso.\nPanko: Farinha de pão japonesa, que deixa o empanado mais leve e crocante.\nPatacone: Banana-da-terra verde, frita, amassada e frita de novo, até ficar crocante.\nPimenta de cheiro: Pimenta aromática do Norte e do Nordeste, de pouca ardência.\nPolvilho: Fécula da mandioca. Dá a textura crocante e estufada.\nPonzu: Molho japonês cítrico com shoyu. Contém soja e glúten.\nSumac: Fruto seco e moído, vermelho e azedinho, do Oriente Médio.\nTataki: Peixe selado rapidamente por fora e cru por dentro, fatiado.\nTiradito: Prato peruano de peixe cru em fatias finas, banhado na hora.\nTucupi: Caldo amarelo da mandioca brava, do Norte. Só se usa depois de bem fervido.",
    "reference": "Glossário do salão (rascunho de 06/12)"
   }
  ],
@@ -1169,6 +1169,100 @@
    "correct_index": 0,
    "explanation": "O polvo sai sozinho. O purê de banana-da-terra é a sugestão da cozinha, e qualquer acompanhamento é cobrado à parte.",
    "source_item_ids": [
+    "polvo"
+   ],
+   "status": "draft",
+   "active": false
+  },
+  {
+   "id": "q37",
+   "competence": "conhecer",
+   "prompt": "Como o espeto misto chega à mesa?",
+   "options": [
+    "No prato, sobre folha de bananeira, com alioli em cada pedaço e vinagrete num potinho",
+    "Na frigideira de ferro, com arroz",
+    "Sem molho, só com limão",
+    "Desmontado, fora do espeto"
+   ],
+   "correct_index": 0,
+   "explanation": "O espeto vem sobre folha de bananeira, com um toque de aioli de sumac em cada pedaço e o vinagrete de pimenta de cheiro ao lado.",
+   "source_item_ids": [
+    "espeto-misto"
+   ],
+   "status": "draft",
+   "active": false
+  },
+  {
+   "id": "q38",
+   "competence": "conhecer",
+   "prompt": "O que leva o molho da lula grelhada?",
+   "options": [
+    "Vinho branco, vermute, cebola, tomilho, creme de leite e caldo de peixe",
+    "Shoyu e gengibre",
+    "Tomate e manjericão",
+    "Só azeite e limão"
+   ],
+   "correct_index": 0,
+   "explanation": "É um molho cremoso de vinho branco e vermute, com caldo de peixe. Por cima, gotas de gel de limão cravo.",
+   "source_item_ids": [
+    "lula-grelhada"
+   ],
+   "status": "draft",
+   "active": false
+  },
+  {
+   "id": "q39",
+   "competence": "aplicar",
+   "prompt": "Um cliente com alergia a leite quer a lula grelhada. O que você faz?",
+   "options": [
+    "Avisa que o molho leva creme de leite e confirma com a cozinha antes de anotar",
+    "Garante que lula não tem leite",
+    "Tira o limão",
+    "Serve sem avisar"
+   ],
+   "correct_index": 0,
+   "explanation": "O molho da lula leva creme de leite e caldo de peixe. Nunca garantir de cabeça: confirmar com a cozinha.",
+   "source_item_ids": [
+    "lula-grelhada"
+   ],
+   "status": "draft",
+   "active": false,
+   "source_protocol_ids": [
+    "p-alergenos"
+   ]
+  },
+  {
+   "id": "q40",
+   "competence": "explicar",
+   "prompt": "Por que o polvo para dividir é tão macio?",
+   "options": [
+    "Porque vai só a parte grossa dos tentáculos, cozida devagar e finalizada na brasa",
+    "Porque é polvo pequeno",
+    "Porque é frito",
+    "Porque vem cru"
+   ],
+   "correct_index": 0,
+   "explanation": "Entra só a parte grossa dos tentáculos. As outras partes do polvo têm outros destinos na casa, como o sanduíche e o espeto.",
+   "source_item_ids": [
+    "polvo"
+   ],
+   "status": "draft",
+   "active": false
+  },
+  {
+   "id": "q41",
+   "competence": "conhecer",
+   "prompt": "Para que serve a folha de bananeira embaixo do espeto e do polvo?",
+   "options": [
+    "Perfuma o prato: ela passa pela brasa antes de ir para baixo",
+    "É para o cliente comer",
+    "É só enfeite",
+    "Para esconder o molho"
+   ],
+   "correct_index": 0,
+   "explanation": "A folha é passada na brasa e perfuma o prato. Não é para comer.",
+   "source_item_ids": [
+    "espeto-misto",
     "polvo"
    ],
    "status": "draft",

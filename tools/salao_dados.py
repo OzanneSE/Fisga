@@ -3,7 +3,7 @@
 # Base: cardápio publicado em cardapio.html (carta de 01/12 com ajustes de 03/12 e 05/12).
 # Tudo em RASCUNHO até a aprovação do Guilherme. "pitch", "infl" e "vender" são sugestões do assistente para revisão.
 
-VERSAO = "2026-12-06-v1"
+VERSAO = "2026-12-07-v1"
 
 # (id, seção, nome, preço, descrição da carta, porção, alérgenos, pitch 15 s, influência, atenção, vender)
 PRATOS = [
@@ -215,6 +215,9 @@ EXECUTIVO = [
 
 # (termo, explicação) — sugestões do assistente para revisão
 GLOSSARIO = [
+("Folha de bananeira","Vai embaixo do espeto, do polvo e do peixe. Passa pela brasa antes e perfuma o prato. Não é para comer."),
+("Limão cravo","Limão de casca laranja e perfume forte. Na casa, em gel, sobre a lula grelhada."),
+("Vermute","Vinho aromatizado com ervas. Na casa, cozido no molho da lula."),
 ("Aioli / alioli","Emulsão de alho e azeite, cremosa como uma maionese. Na casa: aioli de sumac e alioli branco."),
 ("Banda","Metade do peixe, cortada no sentido do comprimento, com pele."),
 ("Bisque","Caldo encorpado feito com as cascas e cabeças de camarão."),
@@ -313,4 +316,9 @@ PERGUNTAS = [
 ("q34","conhecer","Como o peixe chega na casa?",["Inteiro, com cabeça e olhos, pelo barco do sócio de pescados","Em filé congelado","Pelo supermercado","Já limpo e embalado"],0,"Chegar inteiro, com cabeça e olhos, é o que atesta o frescor. O peixe vem sem intermediário.",[],["p-origem"]),
 ("q35","conhecer","O que é a banana-da-terra na brasa?",["Assada na casca, com queijo coalho derretido e melaço de cana","Banana frita com açúcar e canela","Sorvete de banana","Banana crua com mel"],0,"É o doce da brasa, com sotaque do Nordeste.",["banana-brasa"],[]),
 ("q36","aplicar","Uma mesa de 2 pede polvo para dividir e quer arroz. O que você oferece?",["Explica que o polvo sai sozinho e sugere purê de banana-da-terra ou arroz, cobrados à parte","Diz que o arroz já vem junto","Diz que o polvo não combina com arroz","Cancela o polvo"],0,"O polvo sai sozinho. O purê de banana-da-terra é a sugestão da cozinha, e qualquer acompanhamento é cobrado à parte.",["polvo"],[]),
+("q37","conhecer","Como o espeto misto chega à mesa?",["No prato, sobre folha de bananeira, com alioli em cada pedaço e vinagrete num potinho","Na frigideira de ferro, com arroz","Sem molho, só com limão","Desmontado, fora do espeto"],0,"O espeto vem sobre folha de bananeira, com um toque de aioli de sumac em cada pedaço e o vinagrete de pimenta de cheiro ao lado.",["espeto-misto"],[]),
+("q38","conhecer","O que leva o molho da lula grelhada?",["Vinho branco, vermute, cebola, tomilho, creme de leite e caldo de peixe","Shoyu e gengibre","Tomate e manjericão","Só azeite e limão"],0,"É um molho cremoso de vinho branco e vermute, com caldo de peixe. Por cima, gotas de gel de limão cravo.",["lula-grelhada"],[]),
+("q39","aplicar","Um cliente com alergia a leite quer a lula grelhada. O que você faz?",["Avisa que o molho leva creme de leite e confirma com a cozinha antes de anotar","Garante que lula não tem leite","Tira o limão","Serve sem avisar"],0,"O molho da lula leva creme de leite e caldo de peixe. Nunca garantir de cabeça: confirmar com a cozinha.",["lula-grelhada"],["p-alergenos"]),
+("q40","explicar","Por que o polvo para dividir é tão macio?",["Porque vai só a parte grossa dos tentáculos, cozida devagar e finalizada na brasa","Porque é polvo pequeno","Porque é frito","Porque vem cru"],0,"Entra só a parte grossa dos tentáculos. As outras partes do polvo têm outros destinos na casa, como o sanduíche e o espeto.",["polvo"],[]),
+("q41","conhecer","Para que serve a folha de bananeira embaixo do espeto e do polvo?",["Perfuma o prato: ela passa pela brasa antes de ir para baixo","É para o cliente comer","É só enfeite","Para esconder o molho"],0,"A folha é passada na brasa e perfuma o prato. Não é para comer.",["espeto-misto","polvo"],[]),
 ]
