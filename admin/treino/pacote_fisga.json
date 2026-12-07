@@ -11,7 +11,7 @@
  },
  "source": {
   "file_name": "cardapio.html",
-  "sha256": "7a8780395b431d1c3a756b3f15422dc25e7b181cf50b78ca831b107d037948e3"
+  "sha256": "0f59ba9ff7344ffb8879935bf9a0d93ff94a4eb8a537e65d633c3e254bbc4095"
  },
  "notes": [
   "Carta de abertura de 01/12 com os ajustes de 03 e 05/12, conforme o cardápio publicado no site.",
@@ -71,19 +71,19 @@
   },
   {
    "id": "espeto-misto",
-   "name": "Misto do mar na forma",
+   "name": "Espeto misto",
    "service": "Carta",
    "category": "Primeiro na brasa",
-   "description": "Em 15 s: Camarão, lula e polvo, cada um no ponto certo, chegam juntos na forma de ferro quente, sobre folha de bananeira. Vem com aioli de sumac e vinagrete de pimenta de cheiro.\nNa carta: Camarão, lula e polvo marcados na brasa alta, cada um no seu tempo, e servidos juntos na forma de ferro sobre folha de bananeira. Vinagrete de pimenta de cheiro e aioli de sumac.\nPreço: R$ 58 · meta 68\nPorção: 2 camarões · 40 g de lula · 20 g de polvo\nAlérgenos: crustáceo, molusco, ovo\nInfluência: Brasa de praia, com pimenta de cheiro do Nordeste e sumac\nAtenção: O ovo vem do aioli. Forma quente: avisar a mesa.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Misto do mar na forma"
+   "description": "Em 15 s: Camarão, lula e polvo no mesmo espeto, sobre folha de bananeira, com um toque de aioli de sumac em cada pedaço e o vinagrete de pimenta de cheiro num potinho.\nNa carta: Camarão, lula e polvo no mesmo espeto, cortados para chegar juntos ao ponto, sobre folha de bananeira. Aioli de sumac em cada pedaço e vinagrete de pimenta de cheiro ao lado.\nPreço: R$ 58 · meta 68\nPorção: 2 camarões · 40 g de lula · 20 g de polvo\nAlérgenos: crustáceo, molusco, ovo\nInfluência: Brasa de praia, com pimenta de cheiro do Nordeste e sumac\nAtenção: O ovo vem do aioli.\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Espeto misto"
   },
   {
    "id": "eryngii",
-   "name": "Cogumelo eryngii na forma",
+   "name": "Espeto de cogumelo eryngii",
    "service": "Carta",
    "category": "Primeiro na brasa",
-   "description": "Em 15 s: Cogumelo eryngii, carnudo, laqueado na brasa com missô, gengibre e alho. É a opção vegetariana da brasa.\nNa carta: Eryngii em rodelas grossas, laqueado na brasa com azeite de missô, gengibre e alho, servido na forma sobre folha de bananeira. Raspas de limão. Vegetariano.\nPreço: R$ 38 · meta 44\nPorção: 150 g\nAlérgenos: soja\nInfluência: Japão (missô)\nAtenção: Vegetariano. O missô tem soja.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Cogumelo eryngii na forma"
+   "description": "Em 15 s: Cogumelo eryngii, carnudo, laqueado na brasa com missô, gengibre e alho. É a opção vegetariana da brasa.\nNa carta: Eryngii em rodelas grossas, laqueado na brasa com azeite de missô, gengibre e alho, sobre folha de bananeira. Raspas de limão. Vegetariano.\nPreço: R$ 38 · meta 44\nPorção: 150 g\nAlérgenos: soja\nInfluência: Japão (missô)\nAtenção: Vegetariano. O missô tem soja.\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Espeto de cogumelo eryngii"
   },
   {
    "id": "lula-grelhada",
@@ -612,9 +612,9 @@
    "competence": "conhecer",
    "prompt": "Qual é a opção vegetariana da brasa?",
    "options": [
-    "Cogumelo eryngii na forma",
+    "Espeto de cogumelo eryngii",
     "Lula grelhada inteira",
-    "Misto do mar na forma",
+    "Espeto misto",
     "Pele crocante"
    ],
    "correct_index": 0,
@@ -723,7 +723,7 @@
   {
    "id": "q13",
    "competence": "conhecer",
-   "prompt": "Qual destes ingredientes do misto do mar na forma pede atenção para alergia a ovo?",
+   "prompt": "Qual destes ingredientes do espeto misto pede atenção para alergia a ovo?",
    "options": [
     "O aioli de sumac",
     "O vinagrete de pimenta de cheiro",
@@ -749,7 +749,7 @@
     "Sanduíche de polvo",
     "Lula grelhada inteira",
     "Polvo grelhado para dividir",
-    "Misto do mar na forma"
+    "Espeto misto"
    ],
    "correct_index": 0,
    "explanation": "O sanduíche de polvo tem gergelim, além de molusco, glúten, leite e ovo.",
@@ -1037,7 +1037,7 @@
     "Um tipo de alho"
    ],
    "correct_index": 0,
-   "explanation": "O sumac vai no aioli do misto do mar, do sanduíche de polvo e da croqueta.",
+   "explanation": "O sumac vai no aioli do espeto misto, do sanduíche de polvo e da croqueta.",
    "source_item_ids": [
     "espeto-misto"
    ],
