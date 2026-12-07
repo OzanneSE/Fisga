@@ -11,7 +11,7 @@
  },
  "source": {
   "file_name": "cardapio.html",
-  "sha256": "59da7e56fb174e4e1a8e4834efbed1b94890b59e79a2115abc1174d23fa49985"
+  "sha256": "7a8780395b431d1c3a756b3f15422dc25e7b181cf50b78ca831b107d037948e3"
  },
  "notes": [
   "Carta de abertura de 01/12 com os ajustes de 03 e 05/12, conforme o cardápio publicado no site.",
@@ -71,26 +71,26 @@
   },
   {
    "id": "espeto-misto",
-   "name": "Espeto misto",
+   "name": "Misto do mar na forma",
    "service": "Carta",
    "category": "Primeiro na brasa",
-   "description": "Em 15 s: Camarão, lula e polvo no mesmo espeto, cada um cortado para ficar pronto junto com os outros. Vem com aioli de sumac e vinagrete de pimenta de cheiro.\nNa carta: Camarão, lula e polvo no mesmo espeto, cortados para chegar juntos ao ponto. Brasa alta, aioli de sumac e vinagrete de pimenta de cheiro.\nPreço: R$ 58 · meta 68\nPorção: 2 camarões · 40 g de lula · 20 g de polvo\nAlérgenos: crustáceo, molusco, ovo\nInfluência: Brasa de praia, com pimenta de cheiro do Nordeste e sumac\nAtenção: O ovo vem do aioli.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Espeto misto"
+   "description": "Em 15 s: Camarão, lula e polvo, cada um no ponto certo, chegam juntos na forma de ferro quente, sobre folha de bananeira. Vem com aioli de sumac e vinagrete de pimenta de cheiro.\nNa carta: Camarão, lula e polvo marcados na brasa alta, cada um no seu tempo, e servidos juntos na forma de ferro sobre folha de bananeira. Vinagrete de pimenta de cheiro e aioli de sumac.\nPreço: R$ 58 · meta 68\nPorção: 2 camarões · 40 g de lula · 20 g de polvo\nAlérgenos: crustáceo, molusco, ovo\nInfluência: Brasa de praia, com pimenta de cheiro do Nordeste e sumac\nAtenção: O ovo vem do aioli. Forma quente: avisar a mesa.\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Misto do mar na forma"
   },
   {
    "id": "eryngii",
-   "name": "Espeto de cogumelo eryngii",
+   "name": "Cogumelo eryngii na forma",
    "service": "Carta",
    "category": "Primeiro na brasa",
-   "description": "Em 15 s: Cogumelo eryngii, carnudo, laqueado na brasa com missô, gengibre e alho. É a opção vegetariana da brasa.\nNa carta: Eryngii em rodelas grossas, laqueado na brasa com azeite de missô, gengibre e alho. Raspas de limão na saída. Vegetariano.\nPreço: R$ 38 · meta 44\nPorção: 150 g\nAlérgenos: soja\nInfluência: Japão (missô)\nAtenção: Vegetariano. O missô tem soja.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Espeto de cogumelo eryngii"
+   "description": "Em 15 s: Cogumelo eryngii, carnudo, laqueado na brasa com missô, gengibre e alho. É a opção vegetariana da brasa.\nNa carta: Eryngii em rodelas grossas, laqueado na brasa com azeite de missô, gengibre e alho, servido na forma sobre folha de bananeira. Raspas de limão. Vegetariano.\nPreço: R$ 38 · meta 44\nPorção: 150 g\nAlérgenos: soja\nInfluência: Japão (missô)\nAtenção: Vegetariano. O missô tem soja.\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Cogumelo eryngii na forma"
   },
   {
    "id": "lula-grelhada",
    "name": "Lula grelhada inteira",
    "service": "Carta",
    "category": "Primeiro na brasa",
-   "description": "Em 15 s: Lula inteira, riscada, por poucos minutos na parte mais quente da brasa, para ficar macia. Vai com azeite de pimenta de cheiro e limão tostado.\nNa carta: Lula inteira, riscada, na zona mais quente da brasa por poucos minutos. Azeite de pimenta de cheiro e alho, limão tostado.\nPreço: R$ 74 · meta 86\nPorção: 120 a 150 g\nAlérgenos: molusco\nInfluência: Brasa de praia, com pimenta de cheiro do Nordeste\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "description": "Em 15 s: Lula inteira na brasa alta, por poucos minutos, sobre um molho cremoso de vinho branco e vermute. O gel de limão cravo corta e refresca.\nNa carta: Lula inteira, riscada, na zona mais quente da brasa por poucos minutos, sobre molho cremoso de vinho branco, vermute e tomilho. Gotas de gel de limão cravo.\nPreço: R$ 74 · meta 86\nPorção: 120 a 150 g\nAlérgenos: molusco, leite, peixe\nInfluência: França no molho, brasa de praia na lula\nAtenção: O molho leva creme e caldo de peixe.\nVinho: harmonização pendente (carta de vinhos a definir).",
    "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Lula grelhada inteira"
   },
   {
@@ -194,7 +194,7 @@
    "name": "Polvo grelhado para dividir",
    "service": "Carta",
    "category": "Da brasa",
-   "description": "Em 15 s: Tentáculos cozidos devagar e finalizados na brasa alta, para dividir. Combina com o purê de banana-da-terra, que é vendido à parte.\nNa carta: Tentáculos cozidos devagar e finalizados na brasa alta, azeite vermelho e vinagrete de pimenta de cheiro. Purê de banana-da-terra à parte.\nPreço: R$ 158 · meta 168\nPorção: 400 g de polvo cozido\nAlérgenos: molusco\nInfluência: Brasa da casa, com pimenta de cheiro do Nordeste\nAtenção: Purê à parte.\nPara vender: É um prato para dividir. Oferecer o purê de banana-da-terra junto.\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "description": "Em 15 s: Só a parte mais grossa e macia dos tentáculos, finalizada na brasa alta, para dividir. Combina com o purê de banana-da-terra, que é vendido à parte.\nNa carta: Só a parte grossa dos tentáculos, cozida devagar e finalizada na brasa alta sobre folha de bananeira, azeite vermelho e vinagrete de pimenta de cheiro. Purê de banana-da-terra à parte.\nPreço: R$ 158 · meta 168\nPorção: 400 g de polvo cozido\nAlérgenos: molusco\nInfluência: Brasa da casa, com pimenta de cheiro do Nordeste\nAtenção: Purê à parte.\nPara vender: É um prato para dividir. Oferecer o purê de banana-da-terra junto.\nVinho: harmonização pendente (carta de vinhos a definir).",
    "reference": "Cardápio de abertura (site, 06/12) › Da brasa › Polvo grelhado para dividir"
   },
   {
@@ -612,9 +612,9 @@
    "competence": "conhecer",
    "prompt": "Qual é a opção vegetariana da brasa?",
    "options": [
-    "Espeto de cogumelo eryngii",
+    "Cogumelo eryngii na forma",
     "Lula grelhada inteira",
-    "Espeto misto",
+    "Misto do mar na forma",
     "Pele crocante"
    ],
    "correct_index": 0,
@@ -723,7 +723,7 @@
   {
    "id": "q13",
    "competence": "conhecer",
-   "prompt": "Qual destes ingredientes do espeto misto pede atenção para alergia a ovo?",
+   "prompt": "Qual destes ingredientes do misto do mar na forma pede atenção para alergia a ovo?",
    "options": [
     "O aioli de sumac",
     "O vinagrete de pimenta de cheiro",
@@ -749,7 +749,7 @@
     "Sanduíche de polvo",
     "Lula grelhada inteira",
     "Polvo grelhado para dividir",
-    "Espeto misto"
+    "Misto do mar na forma"
    ],
    "correct_index": 0,
    "explanation": "O sanduíche de polvo tem gergelim, além de molusco, glúten, leite e ovo.",
@@ -1037,7 +1037,7 @@
     "Um tipo de alho"
    ],
    "correct_index": 0,
-   "explanation": "O sumac vai no aioli do espeto misto, do sanduíche de polvo e da croqueta.",
+   "explanation": "O sumac vai no aioli do misto do mar, do sanduíche de polvo e da croqueta.",
    "source_item_ids": [
     "espeto-misto"
    ],

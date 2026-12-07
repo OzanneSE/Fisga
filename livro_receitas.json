@@ -1,6 +1,6 @@
 {
  "app": "fisga-livro-receitas",
- "versao": "2026-12-06_v9",
+ "versao": "2026-12-07_v10",
  "fichas": [
   {
    "id": "G01",
@@ -168,7 +168,7 @@
    "origem": "mix",
    "rend": "≈ 450 ml",
    "val": "Ver atenção · definir com o RT (o DUE usava 60 dias, sem alho)",
-   "uso": "Lula grelhada inteira · creme de abacate · espeto misto · aioli de vinho branco (vieira, depois)",
+   "uso": "Misto do mar na forma · creme de abacate · aioli de vinho branco (vieira, depois)",
    "alerg": "Nenhum pela receita",
    "fonte": "Bases do DUE, B31. Alho e maceração no vácuo (3 ciclos sem selar): seus, 27/11.",
    "grupos": [
@@ -518,7 +518,7 @@
    "origem": "prop",
    "rend": "≈ 470 g",
    "val": "5 dias refrigerado (proposta) · RT",
-   "uso": "A definir: sem prato na carta de 01/12",
+   "uso": "Lula grelhada inteira: 5 g em gotas sobre o molho (07/12)",
    "alerg": "Nenhum pela receita",
    "fonte": "Técnica de gel fluido com ágar (1% do líquido): referência geral. Cascas branqueadas: suas, 27/11.",
    "grupos": [
@@ -922,7 +922,7 @@
    "origem": "grim",
    "rend": "≈ 10 L",
    "val": "2 a 3 dias refrigerado · congela bem",
-   "uso": "Caldo único (06/12): cortesia de boas-vindas (120 ml por pessoa) · executivo · caldeirada · arroz verde e laranja · purê de banana · croqueta · leite de tigre",
+   "uso": "Caldo único (06/12): cortesia de boas-vindas (120 ml por pessoa) · executivo · caldeirada · arroz verde e laranja · purê de banana · croqueta · leite de tigre · molho da lula (G60)",
    "alerg": "Peixe · sulfito (vinho)",
    "fonte": "Bases do DUE, B13 (método e 25 min) e ficha 007 do arquivo antigo de receitas (gramas). Espinha de peixe branco do dia no lugar do robalo. 06/12: um caldo só para todos os usos, fumê básico com cabeças, pele e espinhas (Fran).",
    "grupos": [
@@ -2250,7 +2250,7 @@
    "origem": "grim",
    "rend": "≈ 5,2 kg cozido (perda de 35% é referência: pesar)",
    "val": "3 dias refrigerado (012) · RT",
-   "uso": "Polvo grelhado para dividir · espeto misto · sanduíche de polvo · polvo com arroz verde (executivo)",
+   "uso": "Base grossa dos tentáculos → polvo para dividir · meio → sanduíche · pontas → misto na forma · cabeça e aparas → crocante (G57), arroz do mar do executivo, polvo à vinagrete (30 dias)",
    "alerg": "Molusco · leite",
    "fonte": "Bases do DUE, B34 (leite e choque térmico) com os aromáticos da ficha 012 do arquivo antigo de receitas.",
    "grupos": [
@@ -4943,6 +4943,105 @@
     "fator": 1
    },
    "notas": ""
+  },
+  {
+   "id": "G60",
+   "nome": "Molho de vinho branco e vermute",
+   "cat": "Caldos e molhos",
+   "praca": "Guarnições",
+   "origem": "mix",
+   "rend": "≈ 1,2 L",
+   "val": "3 dias refrigerado (proposta) · RT",
+   "uso": "Lula grelhada inteira: 60 ml",
+   "alerg": "Leite · peixe (fumet) · sulfito (vinho e vermute)",
+   "fonte": "Ingredientes do Fran, 07/12: vinho branco, cebola, tomilho, creme de leite, caldo de peixe, vermute. Quantidades e método (redução clássica): proposta do assistente, a fechar no teste.",
+   "grupos": [
+    {
+     "t": "Redução",
+     "itens": [
+      {
+       "q": "40",
+       "u": "g",
+       "i": "Manteiga",
+       "o": "proposta"
+      },
+      {
+       "q": "300",
+       "u": "g",
+       "i": "Cebola em brunoise",
+       "o": ""
+      },
+      {
+       "q": "10",
+       "u": "g",
+       "i": "Tomilho fresco",
+       "o": "ramos"
+      },
+      {
+       "q": "500",
+       "u": "ml",
+       "i": "Vinho branco seco",
+       "o": ""
+      },
+      {
+       "q": "200",
+       "u": "ml",
+       "i": "Vermute seco",
+       "o": ""
+      }
+     ]
+    },
+    {
+     "t": "Molho",
+     "itens": [
+      {
+       "q": "1",
+       "u": "l",
+       "i": "Fumet da casa (G12)",
+       "o": ""
+      },
+      {
+       "q": "1",
+       "u": "l",
+       "i": "Creme de leite fresco 35%",
+       "o": ""
+      },
+      {
+       "q": "",
+       "u": "q.b.",
+       "i": "Sal",
+       "o": ""
+      }
+     ]
+    }
+   ],
+   "passos": [
+    "Suar a cebola na manteiga com o tomilho, sem dourar.",
+    "Vinho e vermute; reduzir a 1/4.",
+    "Fumet; reduzir à metade.",
+    "Creme; ferver baixo até cobrir as costas da colher.",
+    "Coar apertando. Sal. Resfriar rápido em banho de gelo e etiquetar."
+   ],
+   "ponto": "Nappe leve, brilhante, ácido do vinho no fundo e perfume do vermute.",
+   "atencao": "No serviço: banho-maria acima de 60 °C, sem ferver (pesa e pode talhar). Reaquecer só a porção do turno.",
+   "notas": "",
+   "rev": "base",
+   "lote": {
+    "anc": [
+     1,
+     "l",
+     "de creme de leite"
+    ],
+    "rq": 1.2,
+    "ru": "L",
+    "rp": "≈",
+    "rt": "≈ 1,2 L",
+    "giro": "≈ 20 porções de 60 ml",
+    "cob": "3 dias (proposta)",
+    "freq": "2× por semana",
+    "guarda": "Pote, câmara; turno no banho-maria",
+    "fator": 1
+   }
   }
  ]
 }
