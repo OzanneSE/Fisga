@@ -70,7 +70,7 @@ function home(root) {
   if (p && approvedQuestions(p.bank).length) append(actions, button(p.state.active ? 'Retomar missão' : 'Começar missão', () => { saveState(startMission(p.bank, p.state)); navigate('train'); }));
   if (p) append(actions, button('Revisar o conteúdo', () => navigate('review'), 'quiet'));
   append(actions, importControl()); hero.appendChild(actions); root.appendChild(hero);
-  root.appendChild(node('p','O pacote do Fisga carrega sozinho quando o site abre com internet. Depois disso, funciona offline neste celular.','note'));
+  root.appendChild(node('p','O conteúdo do Fisga já vem dentro do app. Não precisa de arquivo nem de internet.','note'));
   const steps = node('div', null, 'grid');
   [['01','Consultar','Cada prato com a frase de 15 s, alérgenos, influência e como vender. Glossário e regras de serviço.'],['02','Revisar','O Guilherme lê as perguntas e aprova. Só o pacote aprovado libera o treino.'],['03','Treinar','Missões de 5 perguntas. O que você erra volta em 2, 7 e 21 dias.']].forEach(([n,t,d]) => append(steps, append(node('div',null,'panel'),node('span',n,'step'),node('h3',t),node('p',d,'muted')))); root.appendChild(steps);
   if (p) {
@@ -151,17 +151,23 @@ try { const raw=localStorage.getItem(STORE);rawRecovery=raw||'';storageSnapshot=
 catch{blocked=true;$('recovery').hidden=false;notice('Não foi possível acessar o progresso salvo. Seus dados não foram substituídos.',true);}
 render();
 // Fisga: carrega o pacote publicado no site, sem precisar de arquivo pelo WhatsApp.
-async function autoload(){
-  if (blocked || temporary) return;
-  let data; try { const r = await fetch(PACOTE_URL, { cache: 'no-cache' }); if (!r.ok) return; data = await r.json(); } catch { return; }
-  try { validateBank(data); } catch(e) { notice('O pacote do site está com problema: ' + e.message, true); return; }
+function carregar(data){
+  try { validateBank(data); } catch(e) { notice('O pacote do Fisga está com problema: ' + e.message, true); return; }
   const key = bankKey(data); const existing = saved.packages.find(p => bankKey(p.bank) === key);
-  if (existing) { if (JSON.stringify(existing.bank) !== JSON.stringify(data)) notice('O pacote do site mudou sem nova versão. Avise o Fran.', true); return; }
+  if (existing) { if (saved.selected !== key) { const n = JSON.parse(JSON.stringify(saved)); n.selected = key; try { commit(n); } catch {} render(); } return; }
   const next = JSON.parse(JSON.stringify(saved));
   if (next.packages.length >= 20) next.packages.shift();
   next.packages.push({ bank: data, state: initialState() }); next.selected = key;
   try { commit(next); } catch(e) { notice(e.message, true); return; }
-  notice(data.review.status === 'approved' ? 'Pacote aprovado carregado. Pronto para treinar.' : 'Pacote em revisão carregado. A consulta já funciona; o treino abre com a aprovação.');
+  notice(data.review.status === 'approved' ? 'Pacote aprovado carregado. Pronto para treinar.' : 'Conteúdo do Fisga carregado. A consulta já funciona; o treino abre com a aprovação do Guilherme.');
   render();
+}
+// Fisga: o pacote vem dentro da página (sem arquivo, sem internet). Se o site tiver versão mais nova, ela entra por cima.
+async function autoload(){
+  if (blocked || temporary) return;
+  if (typeof PACOTE_EMBUTIDO !== 'undefined') carregar(PACOTE_EMBUTIDO);
+  let data; try { const r = await fetch(PACOTE_URL, { cache: 'no-cache' }); if (!r.ok) return; data = await r.json(); } catch { return; }
+  if (typeof PACOTE_EMBUTIDO !== 'undefined' && bankKey(data) === bankKey(PACOTE_EMBUTIDO)) return;
+  carregar(data);
 }
 autoload();
