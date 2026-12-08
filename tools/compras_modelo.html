@@ -74,13 +74,13 @@ I('seco','g',['Panko','Farinha de trigo','Furikake','Missô','Azeitona preta','E
 I('seco','ml',['Azeite','Vinho branco','Dendê','Óleo de cozinha','Cerveja lager','Caldo de legumes']);
 I('pao','un',['Pão de cebolinha','Pão preto','Pão de leite','Pão achatado','Brioche']);
 I('conf','un',['Pudim (porção)','Torta basca (fatia)','Namelaka (porção)','Sorbet (porção, comprado)','Doce do dia (porção)']);
-I('casa','g',['Patacone','Molho de ervas e Dijon','Aioli de sumac','Vinagrete de pimenta de cheiro','Manteiga de camarão','Molho tártaro','Aioli de tahine negro','Creme de abacate','Aioli de vinho branco e pimenta de cheiro','Manteiga de ervas','Vinagrete de tangerina','Arroz base cozido','Mole verde','Base de moqueca','Maionese da casa','Tomate assado','Polvo cozido','Massa de croqueta']);
+I('casa','g',['Patacone','Molho de ervas e Dijon','Aioli de sumac','Vinagrete de pimenta de cheiro','Manteiga de camarão','Molho tártaro','Aioli de tahine negro','Creme de abacate','Aioli de vinho branco e pimenta de cheiro','Manteiga de ervas','Vinagrete de tangerina','Arroz base cozido','Pipián verde','Base de moqueca','Maionese da casa','Tomate assado','Polvo cozido','Massa de croqueta']);
 I('casa','ml',['Leite de tigre de tucupi','Caldo de peixe','Azeite vermelho']);
 // praça de cada base
-var BPRACA={'Patacone':'E','Molho de ervas e Dijon':'GM','Aioli de sumac':'GM','Vinagrete de pimenta de cheiro':'GM','Manteiga de camarão':'E','Molho tártaro':'GM','Aioli de tahine negro':'GM','Creme de abacate':'GM','Aioli de vinho branco e pimenta de cheiro':'GM','Manteiga de ervas':'G','Vinagrete de tangerina':'GM','Arroz base cozido':'E','Mole verde':'E','Base de moqueca':'E','Maionese da casa':'GM','Tomate assado':'E','Polvo cozido':'E','Massa de croqueta':'E','Leite de tigre de tucupi':'GM','Caldo de peixe':'E','Azeite vermelho':'GM'};
+var BPRACA={'Patacone':'E','Molho de ervas e Dijon':'GM','Aioli de sumac':'GM','Vinagrete de pimenta de cheiro':'GM','Manteiga de camarão':'E','Molho tártaro':'GM','Aioli de tahine negro':'GM','Creme de abacate':'GM','Aioli de vinho branco e pimenta de cheiro':'GM','Manteiga de ervas':'G','Vinagrete de tangerina':'GM','Arroz base cozido':'E','Pipián verde':'E','Base de moqueca':'E','Maionese da casa':'GM','Tomate assado':'E','Polvo cozido':'E','Massa de croqueta':'E','Leite de tigre de tucupi':'GM','Caldo de peixe':'E','Azeite vermelho':'GM'};
 var PRACA={G:'Grelha',GM:'Garde-manger',E:'Entremetier',C:'Confeitaria'};
 // lotes com receita (ficha de 16/11). Rendimento: P, pesar no primeiro lote.
-var LOTE={'Mole verde':{r:850,i:[['Talos e folhas de brócolis',500],['Cebola',100],['Alho',40],['Semente de abóbora',80],['Gengibre',5],['Cebolinha',100],['Coentro',100]]},
+var LOTE={'Pipián verde':{r:850,i:[['Talos e folhas de brócolis',500],['Cebola',100],['Alho',40],['Semente de abóbora',80],['Gengibre',5],['Cebolinha',100],['Coentro',100]]},
 'Polvo cozido':{r:500,i:[['Polvo cru',1000]]},
 'Arroz base cozido':{r:2100,i:[['Arroz carnaroli',1000],['Óleo de cozinha',80],['Cerveja lager',300],['Caldo de legumes',700]]}};
 // aproveitamento: quanto do que se compra vira produto (referência geral; pesar)
@@ -125,7 +125,7 @@ var PR=[
 ['verde','Salada verde','horta','GM',6,42,[['Alface',50,'P'],['Rúcula',30,'P'],['Agrião',30,'P'],['Vinagrete de tangerina',25,'P']]],
 ['g_sbat','Salada de batata com camarão','guarnicoes','GM',6,null,[['Batata',150,'P'],['Maionese da casa',40,'P'],['Camarão',40,'P']]],
 ['g_pure_b','Purê de banana-da-terra','guarnicoes','E',12,34,[['Banana-da-terra',200,'P'],['Caldo de peixe',50,'P'],['Azeite vermelho',10,'P']]],
-['g_averde','Arroz verde','guarnicoes','E',10,36,[['Arroz base cozido',180,'F'],['Mole verde',100,'F'],['Caldo de peixe',100,'F'],['Manteiga',20,'F'],['Leite de tigre de tucupi',20,'F'],['Cebolinha',5,'F']]],
+['g_averde','Arroz verde','guarnicoes','E',10,36,[['Arroz base cozido',180,'F'],['Pipián verde',100,'F'],['Caldo de peixe',100,'F'],['Manteiga',20,'F'],['Leite de tigre de tucupi',20,'F'],['Cebolinha',5,'F']]],
 ['g_alar','Arroz laranja','guarnicoes','E',10,36,[['Arroz base cozido',180,'F'],['Base de moqueca',100,'F'],['Caldo de peixe',100,'F'],['Vinagrete de pimenta de cheiro',80,'F']]],
 ['g_farofa','Farofa de cebola e dendê','guarnicoes','E',10,24,[['Cebola',50,'P'],['Dendê',10,'P'],['Manteiga',10,'P'],['Farinha de mandioca',50,'P']]],
 ['g_batata','Batata frita','guarnicoes','E',15,34,[['Batata',250,'P']]],

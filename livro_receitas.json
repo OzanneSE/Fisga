@@ -79,7 +79,7 @@
    "origem": "grim",
    "rend": "≈ 1,2 L + bagaço",
    "val": "7 dias refrigerado (DUE) · confirmar com o RT",
-   "uso": "Tiradito (leite de tigre) · vinagrete de pimenta de cheiro · mole verde · crudo",
+   "uso": "Tiradito (leite de tigre) · vinagrete de pimenta de cheiro · pipián verde · crudo",
    "alerg": "Nenhum pela receita",
    "fonte": "Bases do DUE, B25 (método 62 °C). Gramas: proposta para teste; o DUE trabalha em q.b. A 002 do arquivo antigo de receitas é a versão em azeite de oliva, branqueada.",
    "grupos": [
@@ -135,7 +135,7 @@
     "Folhas bem secas. Para verde claro e mais durável: branquear 10 s, gelo, espremer bem.",
     "Liquidificador com óleo, folhas, pimenta e alho, 6 a 7 min, até 62 °C internos.",
     "Coar no étamine sem pressionar. Decantar na geladeira e separar a água do fundo.",
-    "Bagaço do étamine: vai para o creme do tartar ou o mole verde. Zero desperdício."
+    "Bagaço do étamine: vai para o creme do tartar ou o pipián verde. Zero desperdício."
    ],
    "ponto": "Verde escuro e brilhante, cheiro de folha fresca, sem água no fundo.",
    "atencao": "Acima de 65 °C escurece e fica com gosto de cozido. Óleo com alho: sempre refrigerado, validade escrita.",
@@ -151,11 +151,11 @@
     "ru": "ml",
     "rp": "≈",
     "rx": " + bagaço",
-    "porc": "Leite de tigre, vinagrete, mole verde",
+    "porc": "Leite de tigre, vinagrete, pipián verde",
     "giro": "≈ 900 ml por semana",
     "cob": "1 semana (validade 7 dias)",
-    "freq": "1× por semana, antes do mole verde",
-    "guarda": "Pote opaco fechado na câmara. Bagaço em pote à parte: vai para o mole verde no mesmo dia.",
+    "freq": "1× por semana, antes do pipián verde",
+    "guarda": "Pote opaco fechado na câmara. Bagaço em pote à parte: vai para o pipián verde no mesmo dia.",
     "fator": 2,
     "rt": "≈ 1,2 L + bagaço"
    }
@@ -1019,7 +1019,7 @@
   },
   {
    "id": "G13",
-   "nome": "Mole verde",
+   "nome": "Pipián verde",
    "cat": "Caldos e molhos",
    "praca": "Guarnições",
    "origem": "fran",
@@ -1824,7 +1824,7 @@
     "Cerveja; deixar evaporar.",
     "Caldo quente aos poucos, mexendo, até cerca de 70% do cozimento (≈ 10 a 12 min, a medir).",
     "Espalhar em assadeira rasa e resfriar rápido (60 °C a 10 °C em até 2 h). Porcionar 180 g.",
-    "No serviço: terminar com o mole verde ou o creme de moqueca e caldo de peixe."
+    "No serviço: terminar com o pipián verde ou o creme de moqueca e caldo de peixe."
    ],
    "ponto": "Al dente com centro firme; termina na porção.",
    "atencao": "Passou do ponto no lote, vira papa na finalização.",
