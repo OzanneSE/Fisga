@@ -11,7 +11,7 @@ I('pescado','g',['Peixe do dia (lombo, cru)','Peixe inteiro (brasa)','Peixe dos 
 I('frutos','g',['Camarão grande','Camarão','Lula','Polvo cru','Mexilhão','Vôngole','Cascas e cabeças de camarão','Tinta de lula'])
 I('frutos','un',['Caviar, lata 15 g'])
 I('carnes','g',['Ancho','Frango (sobrecoxa)'])
-I('horti','g',['Limão','Limão cravo','Laranja-bahia','Tangerina','Maracujá','Cebola roxa','Cebola','Ciboulette','Cebolinha','Coentro','Hortelã','Salsa','Manjericão','Endro','Alho','Alho-poró','Tomate','Rúcula','Alface','Agrião','Folhas','Funcho','Pepino','Cenoura','Couve','Salsão','Brócolis','Talos e folhas de brócolis','Batata','Banana-da-terra','Abacate','Inhame','Cogumelo eryngii','Cogumelo paris','Palmito pupunha','Legumes da estação','Gengibre','Pimenta de cheiro','Pimenta dedo-de-moça','Pimentão vermelho','Pimentão amarelo','Mirtilo','Polpa de cajá','Fruta do dia'])
+I('horti','g',['Tomate verde (tomatillo)','Pimenta jalapeño','Limão','Limão cravo','Laranja-bahia','Tangerina','Maracujá','Cebola roxa','Cebola','Ciboulette','Cebolinha','Coentro','Hortelã','Salsa','Manjericão','Endro','Alho','Alho-poró','Tomate','Rúcula','Alface','Agrião','Folhas','Funcho','Pepino','Cenoura','Couve','Salsão','Brócolis','Talos e folhas de brócolis','Batata','Banana-da-terra','Abacate','Inhame','Cogumelo eryngii','Cogumelo paris','Palmito pupunha','Legumes da estação','Gengibre','Pimenta de cheiro','Pimenta dedo-de-moça','Pimentão vermelho','Pimentão amarelo','Mirtilo','Polpa de cajá','Fruta do dia'])
 I('horti','un',['Manga','Limão siciliano'])
 I('lat','g',['Manteiga','Queijo coalho','Creme de leite','Iogurte natural','Gema pasteurizada'])
 I('lat','ml',['Leite'])
@@ -53,7 +53,7 @@ R=[ # (regex sobre nome sem acento, canônico, fator de unidade)  fator converte
  (r'^alho-poro','Alho-poró'),(r'^alho','Alho'),(r'casca de cebola roxa','Casca de cebola roxa em pó'),(r'^cebola roxa','Cebola roxa'),(r'^cebolete|cebolinha','Cebolinha'),(r'^cebola','Cebola'),
  (r'^coentro','Coentro'),(r'salsinha|^salsa','Salsa'),(r'^salsao','Salsão'),(r'manjericao','Manjericão'),(r'^endro','Endro'),
  (r'pimenta de cheiro','Pimenta de cheiro'),(r'pimenta picante','Pimenta dedo-de-moça'),(r'pimentao vermelho','Pimentão vermelho'),(r'pimentao amarelo','Pimentão amarelo'),
- (r'^tomate','Tomate'),(r'limao cravo','Limão cravo'),(r'limao siciliano','Limão siciliano'),(r'^suco de limao','Limão'),(r'laranja','Laranja-bahia'),(r'tangerina','Tangerina'),(r'maracuja','Maracujá'),
+ (r'^tomate verde','Tomate verde (tomatillo)'),(r'jalapeno','Pimenta jalapeño'),(r'^tomate','Tomate'),(r'limao cravo','Limão cravo'),(r'limao siciliano','Limão siciliano'),(r'^suco de limao','Limão'),(r'laranja','Laranja-bahia'),(r'tangerina','Tangerina'),(r'maracuja','Maracujá'),
  (r'^manga','Manga'),(r'abacate','Abacate'),(r'banana-da-terra','Banana-da-terra'),(r'^batata','Batata'),(r'picles de cenoura|^cenoura','Cenoura'),(r'picles de pepino|^pepino','Pepino'),
  (r'^couve','Couve'),(r'^gengibre','Gengibre'),(r'talos e folhas de brocolis','Talos e folhas de brócolis'),(r'^inhame','Inhame'),(r'mirtilo','Mirtilo'),(r'polpa de caja','Polpa de cajá'),
  (r'hibisco','Hibisco em pó'),(r'^sumac','Sumac'),(r'azeitona preta','Azeitona preta'),
