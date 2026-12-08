@@ -1,7 +1,7 @@
 # Gera compras.html: carta → fichas por porção → bases do livro (lotes) → insumos com perda.
 # Rodar na raiz do repositório: python3 tools/compras_gerar.py
 import json,re,unicodedata
-VERSAO='v3 · 06/12'
+VERSAO='v4 · 08/12'
 F=json.load(open('livro_receitas.json'))['fichas']
 # ---------- insumos crus: nome canônico, categoria, unidade
 INS={}
@@ -216,7 +216,7 @@ new=''' // explode lotes em cascata (base dentro de base: alioli de sumac → al
  for(var pass=0;pass<8;pass++){var mud=false;Object.keys(LOTE).forEach(function(b){var d=(need[b]||0)-(feito[b]||0);if(d<=1e-9)return;feito[b]=need[b];mud=true;var r=S.rend[b]!=null&&S.rend[b]!==''?+S.rend[b]:LOTE[b].r;var nl=d*B/r;if(!lotes[b])lotes[b]={r:r,n:0};lotes[b].n+=nl;LOTE[b].i.forEach(function(x){soma(x[0],nl*x[1]/B)})});if(!mud)break}
 '''
 h=h.replace(old,new)
-h=h.replace("var KEY='fisga_semana_v1'","var KEY='fisga_compras_v3'")
+h=h.replace("var KEY='fisga_semana_v1'","var KEY='fisga_compras_v4'")
 h=h.replace('Produção da semana · v2 · 05/12','Pedidos e produção · '+VERSAO)
 h=h.replace('<title>Fisga · Produção da semana</title>','<title>Fisga · Pedidos e produção</title>')
 h=h.replace("['g_sbat'","['x_none'") 
@@ -229,6 +229,6 @@ h=h.replace("Mix de partida: proposta de 26/11 sobre a carta de 21/11, sem venda
 h=h.replace("Rendimento dos lotes (pesar)')","Rendimento dos lotes (pesar)');m.appendChild(E('p',{class:'pr'},'Padrão: o rendimento escrito no livro de receitas.'))")
 h=h.replace("'rende, em g: padrão '","(LOTE[b].id||'')+' · rende, em '+(INS[b]?INS[b][1]:'g')+': padrão '")
 h=h.replace('</div></div></header>','</div></div><a href="index.html" style="margin-left:auto;align-self:flex-start;font:600 11px/1 system-ui,sans-serif;letter-spacing:.12em;color:inherit;opacity:.7;text-decoration:none;border:1px solid currentColor;padding:6px 9px;border-radius:2px">INÍCIO</a></header>',1)
-assert 'fisga_compras_v3' in h
+assert 'fisga_compras_v4' in h
 open('compras.html','w').write(h)
 print('lotes',len(LOTE),'insumos',len(INS));print('sem regra:',sorted(FALTOU))

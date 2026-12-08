@@ -55,11 +55,11 @@ input.pq{padding:7px 4px;font-size:15px}
 @media print{nav,.acoes{display:none}}
 </style></head>
 <body>
-<header><svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg><div><div class="logo">FISGA</div><div class="sub">Pedidos e produção · v3 · 06/12</div></div><a href="index.html" style="margin-left:auto;align-self:flex-start;font:600 11px/1 system-ui,sans-serif;letter-spacing:.12em;color:inherit;opacity:.7;text-decoration:none;border:1px solid currentColor;padding:6px 9px;border-radius:2px">INÍCIO</a></header>
+<header><svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg><div><div class="logo">FISGA</div><div class="sub">Pedidos e produção · v4 · 08/12</div></div><a href="index.html" style="margin-left:auto;align-self:flex-start;font:600 11px/1 system-ui,sans-serif;letter-spacing:.12em;color:inherit;opacity:.7;text-decoration:none;border:1px solid currentColor;padding:6px 9px;border-radius:2px">INÍCIO</a></header>
 <nav><div class="row" id="tabs"></div></nav>
 <main id="m"></main>
 <script>
-// Fisga · pedidos, produção e compras da semana · v3 · 06/12/2026
+// Fisga · pedidos, produção e compras da semana · v4 · 08/12/2026
 // Gerado por tools/compras_gerar.py a partir do cardápio de 06/12 e do livro de receitas (livro_receitas.json).
 // Origem: F = carta/ficha da casa · P = proposta de partida (pesar e validar) · U = Fran.
 var CAT={pescado:'Pescado',frutos:'Frutos do mar',carnes:'Carnes',horti:'Hortifrúti',lat:'Laticínios e ovos',seco:'Seco e mercearia',pao:'Padaria',conf:'Confeitaria',casa:'Feito na casa'};
@@ -82,7 +82,7 @@ var CALDO_KG=1;
 var APARA_UTIL=0.6;
 // semana: Ter a Dom (Seg fechada). Turnos: executivo, almoço à la carte, estendido 10h30–12h30, jantar (U)
 var DIAS=['Ter','Qua','Qui','Sex','Sáb','Dom'];
-var PAX0=[[50,0,0,90],[50,0,0,90],[50,0,0,90],[50,0,0,90],[0,60,40,90],[0,60,40,90]];
+var PAX0=[[13,0,0,23],[13,0,0,23],[13,0,0,23],[13,0,0,23],[0,15,10,23],[0,15,10,23]];
 
 function calcula(S){
  // S: {pax:[[ex,alm,est,jan]x6], aberto:[bool x6], mix:{id:n}, buf:%, fic:{'id|i':q}, rend:{base:g}, aprov:{n:x}, preco:{n:x}}
@@ -104,7 +104,7 @@ function calcula(S){
  var aparas=0;Object.keys(compra).forEach(function(n){if(INS[n][0]==='pescado'&&n!=='Peixe inteiro (brasa)'&&n!=='Atum')aparas+=compra[n]-need[n]*B});
  return {dias:dias,tc:tc,tx:tx,B:B,por:por,need:need,lotes:lotes,compra:compra,cortesia:cortesia,aparas:aparas};
 }
-var KEY='fisga_compras_v3';
+var KEY='fisga_compras_v4';
 var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 function novo(){return{pax:JSON.parse(JSON.stringify(PAX0)),aberto:[false,true,true,true,true,true],mix:{},buf:15,fic:{},rend:{},aprov:{},preco:{},cort:CORT0.slice(),tab:'semana'}}
 S=S||novo();if(!S.cort)S.cort=CORT0.slice();['mix','fic','rend','aprov','preco'].forEach(function(k){S[k]=S[k]||{}});
