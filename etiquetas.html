@@ -497,6 +497,7 @@ function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 let CAT = ler(LS.cat, null) || CAT_PADRAO.map((x,i)=>({...x, id:'p'+(i+1)}));
+CAT.forEach(c=>{ if(c.n==='Mole verde'){ c.n='Pipián verde'; } }); // renomeado em 08/12/2026
 const CFG_PADRAO = {proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
 let CFG = Object.assign({}, CFG_PADRAO, ler(LS.cfg, {}));
 let LOG = ler(LS.log, []);
