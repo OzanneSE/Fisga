@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fisga · Pedido de laticínios e ovos</title>
+<style>
+@font-face{font-family:'Barlow';src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/barlow-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--fumo:#0E1013;--osso:#E9E3D8;--guelra:#9E2B22;--tinta:#14171A;--tinta2:#4A5257;--tinta3:#6B7378;--regua:#B6AFA3;--frio:#3F6E7C;
+--sans:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--serif:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--osso);color:var(--tinta);font-family:var(--sans);font-size:16px;padding:0 16px 120px;-webkit-font-smoothing:antialiased}
+.folha{max-width:640px;margin:0 auto}
+header{display:flex;gap:14px;align-items:center;padding:26px 0 18px;border-bottom:1px solid var(--regua)}
+.marca{width:30px;height:48px;flex:none}.marca line,.marca path{stroke:var(--tinta);fill:none;stroke-width:2.6;stroke-linecap:square}
+.logo{font-family:var(--cond);font-weight:300;letter-spacing:.3em;font-size:30px;line-height:1}
+.sub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--tinta3);margin-top:6px}
+header a{margin-left:auto;align-self:flex-start;font:600 11px/1 var(--sans);letter-spacing:.12em;color:inherit;opacity:.7;text-decoration:none;border:1px solid currentColor;padding:6px 9px;border-radius:2px}
+h2{font-family:var(--cond);font-weight:300;letter-spacing:.2em;font-size:18px;text-transform:uppercase;margin:26px 0 10px;color:var(--tinta2)}
+label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta3);margin:10px 0 4px}
+input,select,textarea{font:inherit;color:inherit;background:#F4F0E8;border:1px solid var(--regua);border-radius:3px;padding:9px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--frio);outline-offset:-1px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nota{font-family:var(--serif);font-size:14px;color:var(--tinta2);line-height:1.45;margin-top:10px}
+.busca{margin:6px 0 12px}
+.item{border-top:1px solid var(--regua);padding:12px 0}
+.item.ok .nome{text-decoration:line-through;color:var(--tinta3)}
+.l1{display:grid;grid-template-columns:28px 1fr 84px 70px;gap:8px;align-items:center}
+.l1 input[type=checkbox]{width:22px;height:22px;accent-color:var(--frio)}
+.nome{font-weight:600}
+.l1 input.q{text-align:right}
+.uso{font-family:var(--serif);font-size:13.5px;color:var(--tinta3);margin:6px 0 0 36px}
+.l2{display:grid;grid-template-columns:1fr 38px;gap:8px;margin:6px 0 0 36px}
+.l2 input{font-size:14px;padding:7px 9px}
+.x{background:none;border:1px solid var(--regua);border-radius:3px;color:var(--guelra);font:600 16px/1 var(--sans);cursor:pointer}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--fumo);color:var(--osso);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.barra .in{max-width:640px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--osso);background:none;color:var(--osso);padding:11px 12px;border-radius:2px;cursor:pointer}
+.btn.forte{background:var(--guelra);border-color:var(--guelra)}
+.cont{font-size:12px;letter-spacing:.1em;opacity:.75;margin-left:auto}
+.mini{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--regua);color:var(--tinta2);padding:8px 10px;border-radius:2px;cursor:pointer;margin:14px 8px 0 0}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tinta);color:var(--osso);padding:10px 14px;border-radius:3px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="folha">
+<header>
+<svg class="marca" viewBox="0 0 60 96" aria-hidden="true"><line x1="30" y1="6" x2="30" y2="88"/><path d="M14 18 L14 62 L30 88 L46 62 L46 18"/><line x1="14" y1="36" x2="19.5" y2="43"/><line x1="46" y1="36" x2="40.5" y2="43"/><line x1="30" y1="27" x2="35" y2="34"/></svg>
+<div><div class="logo">FISGA</div><div class="sub">Pedido de laticínios e ovos · v1 · 09/12</div></div>
+<a href="admin/index.html">ADMIN</a>
+</header>
+
+<h2>Pedido</h2>
+<div class="dupla">
+<div><label for="forn">Fornecedor</label><input id="forn" placeholder="nome"></div>
+<div><label for="data">Data do pedido</label><input id="data" type="date"></div>
+</div>
+<div class="dupla">
+<div><label for="entr">Entrega</label><input id="entr" placeholder="ex.: terça, até 10h"></div>
+<div><label for="resp">Quem pediu</label><input id="resp" placeholder="função"></div>
+</div>
+<label for="obsg">Observação geral</label>
+<textarea id="obsg" rows="2" placeholder="ex.: manteiga sem sal, ovos brancos"></textarea>
+<p class="nota">Lista de partida para 1 semana: semana de 165 pessoas na carta e 39 no executivo, com 15% de folga, calculada pelo site de compras em 09/12. Bases do livro ainda sem quantidade (fonduta, por exemplo) não entram na conta. Tudo aqui é editável e fica salvo neste aparelho.</p>
+
+<h2>Itens</h2>
+<input class="busca" id="busca" type="search" placeholder="buscar item">
+<div id="lista"></div>
+<button class="mini" id="add2">+ Adicionar item</button>
+<button class="mini" id="padrao">Voltar à lista de partida</button>
+</div>
+
+<div class="barra"><div class="in">
+<button class="btn" id="add">+ Item</button>
+<button class="btn forte" id="xlsx">Exportar .xlsx</button>
+<button class="btn" id="enviar" hidden>Enviar</button>
+<span class="cont" id="cont"></span>
+</div></div>
+<div id="toast"></div>
+
+<script>
+var PADRAO=[{"i": "Leite", "q": 4.6, "u": "l", "uso": "polvo grelhado para dividir, executivo (ilha flutuante), ilha flutuante, sanduíche de polvo, outros", "obs": ""}, {"i": "Manteiga", "q": 2.2, "u": "kg", "uso": "camarão na frigideira, pão de camarão e alho, arroz verde, mexilhão na panelinha, outros", "obs": "Conferir: com ou sem sal"}, {"i": "Creme de leite", "q": 470, "u": "g", "uso": "namelaka de chocolate", "obs": "Conferir teor de gordura para a namelaka"}, {"i": "Queijo coalho", "q": 460, "u": "g", "uso": "banana-da-terra na brasa, outros", "obs": ""}, {"i": "Ovo", "q": 7, "u": "dz", "uso": "executivo (ilha flutuante), ilha flutuante, lula à dorê, salada niçoise, outros", "obs": ""}];
+var UNS=['kg','g','l','ml','un','dz','maço','cx','pct','lata','bdj','fardo'];
+var KEY='fisga_laticinios_v1';
+function hoje(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function novo(){return{cab:{forn:'',data:hoje(),entr:'',resp:'',obsg:''},itens:PADRAO.map(function(x){return{i:x.i,q:x.q,u:x.u,uso:x.uso,obs:x.obs,ok:false}})}}
+var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||!S.itens)S=novo();
+function grava(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+function el(t,a,x){var e=document.createElement(t);for(var k in a||{})e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+
+['forn','data','entr','resp','obsg'].forEach(function(k){var e=document.getElementById(k);e.value=S.cab[k]||'';e.oninput=function(){S.cab[k]=e.value;grava()}});
+
+function desenha(foco){
+ var L=document.getElementById('lista');L.innerHTML='';var f=(document.getElementById('busca').value||'').toLowerCase();
+ S.itens.forEach(function(it,ix){
+  if(f&&(it.i+' '+it.obs+' '+it.uso).toLowerCase().indexOf(f)<0)return;
+  var d=el('div',{class:'item'+(it.ok?' ok':'')});
+  var l1=el('div',{class:'l1'});
+  var ck=el('input',{type:'checkbox','aria-label':'conferido'});ck.checked=!!it.ok;ck.onchange=function(){it.ok=ck.checked;d.classList.toggle('ok',it.ok);grava();conta()};
+  var nm=el('input',{class:'nome','aria-label':'item',placeholder:'item'});nm.value=it.i;nm.oninput=function(){it.i=nm.value;grava()};
+  var q=el('input',{class:'q',type:'number',inputmode:'decimal',step:'any',min:'0','aria-label':'quantidade'});q.value=it.q===''||it.q==null?'':it.q;q.oninput=function(){it.q=q.value===''?'':+q.value;grava();conta()};
+  var u=el('select',{'aria-label':'unidade'});UNS.concat(UNS.indexOf(it.u)<0&&it.u?[it.u]:[]).forEach(function(x){var o=el('option',{},x);if(x===it.u)o.selected=true;u.appendChild(o)});u.onchange=function(){it.u=u.value;grava()};
+  l1.append(ck,nm,q,u);d.appendChild(l1);
+  if(it.uso)d.appendChild(el('div',{class:'uso'},'Uso: '+it.uso));
+  var l2=el('div',{class:'l2'});
+  var ob=el('input',{placeholder:'observação','aria-label':'observação'});ob.value=it.obs||'';ob.oninput=function(){it.obs=ob.value;grava()};
+  var x=el('button',{class:'x','aria-label':'apagar item'},'×');x.onclick=function(){if(!confirm('Apagar '+(it.i||'este item')+'?'))return;S.itens.splice(ix,1);grava();desenha();conta()};
+  l2.append(ob,x);d.appendChild(l2);L.appendChild(d);
+  if(foco&&ix===S.itens.length-1)setTimeout(function(){nm.focus();d.scrollIntoView({block:'center'})},30);
+ });
+}
+function conta(){var n=S.itens.length,k=S.itens.filter(function(x){return x.ok}).length;document.getElementById('cont').textContent=n+' itens · '+k+' conferidos'}
+function addItem(){document.getElementById('busca').value='';S.itens.push({i:'',q:'',u:'kg',uso:'',obs:'',ok:false});grava();desenha(true);conta()}
+document.getElementById('add').onclick=addItem;document.getElementById('add2').onclick=addItem;
+document.getElementById('busca').oninput=function(){desenha()};
+document.getElementById('padrao').onclick=function(){if(!confirm('Voltar à lista de partida? Itens, quantidades e observações editados somem.'))return;var c=S.cab;S=novo();S.cab=c;grava();desenha();conta();toast('Lista de partida restaurada')};
+
+/* ---------- .xlsx sem internet: zip sem compressão + planilha OOXML ---------- */
+var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){var enc=new TextEncoder(),parts=[],cen=[],off=0;
+ files.forEach(function(f){var nm=enc.encode(f[0]),d=enc.encode(f[1]),cr=crc32(d);
+  var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,cr,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);c.setUint32(16,cr,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length});
+ var cs=cen.reduce(function(s,x){return s+x.length},0);var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cen,[new Uint8Array(e.buffer)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')}
+function col(i){return String.fromCharCode(65+i)}
+function planilha(){
+ var c=S.cab,rows=[],r=0;
+ function linha(cells,st){r++;rows.push('<row r="'+r+'">'+cells.map(function(v,i){var ref=col(i)+r,s=st!=null?' s="'+st+'"':'';
+  if(typeof v==='number')return '<c r="'+ref+'"'+s+'><v>'+v+'</v></c>';
+  return v===''||v==null?'':'<c r="'+ref+'" t="inlineStr"'+s+'><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}).join('')+'</row>')}
+ linha(['Fisga · Pedido de laticínios e ovos'],1);
+ linha(['Fornecedor',c.forn||'']);linha(['Data do pedido',c.data?c.data.split('-').reverse().join('/'):'']);linha(['Entrega',c.entr||'']);linha(['Quem pediu',c.resp||'']);
+ if(c.obsg)linha(['Observação',c.obsg]);
+ linha([]);
+ linha(['Item','Quantidade','Unidade','Observação','Uso','Conferido'],2);
+ S.itens.forEach(function(it){if(!it.i&&it.q==='')return;linha([it.i,it.q===''?'':+it.q,it.u,it.obs||'',it.uso||'',it.ok?'sim':''])});
+ var ws='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="2" width="12" customWidth="1"/><col min="3" max="3" width="9" customWidth="1"/><col min="4" max="4" width="44" customWidth="1"/><col min="5" max="5" width="44" customWidth="1"/><col min="6" max="6" width="11" customWidth="1"/></cols><sheetData>'+rows.join('')+'</sheetData></worksheet>';
+ return zip([
+  ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Laticinios" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0E1013"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+  ['xl/worksheets/sheet1.xml',ws]
+ ]);
+}
+function nomeArq(){return 'Fisga_laticinios_'+(S.cab.data||hoje())+'.xlsx'}
+document.getElementById('xlsx').onclick=function(){var b=planilha(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nomeArq();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast('Planilha gerada: '+nomeArq())};
+(function(){var b=document.getElementById('enviar');try{var f=new File([new Blob(['x'])],'t.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});if(navigator.canShare&&navigator.canShare({files:[f]})){b.hidden=false;b.onclick=function(){var file=new File([planilha()],nomeArq(),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});navigator.share({files:[file],title:'Pedido de laticínios e ovos · Fisga'}).catch(function(){})}}}catch(e){}})();
+desenha();conta();
+</script>
+</body>
+</html>

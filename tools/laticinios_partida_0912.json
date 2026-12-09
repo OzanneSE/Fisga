@@ -1,0 +1,37 @@
+[
+{
+"i": "Leite",
+"q": 4.6,
+"u": "l",
+"uso": "polvo grelhado para dividir, executivo (ilha flutuante), ilha flutuante, sanduíche de polvo, outros",
+"obs": ""
+},
+{
+"i": "Manteiga",
+"q": 2.2,
+"u": "kg",
+"uso": "camarão na frigideira, pão de camarão e alho, arroz verde, mexilhão na panelinha, outros",
+"obs": "Conferir: com ou sem sal"
+},
+{
+"i": "Creme de leite",
+"q": 470,
+"u": "g",
+"uso": "namelaka de chocolate",
+"obs": "Conferir teor de gordura para a namelaka"
+},
+{
+"i": "Queijo coalho",
+"q": 460,
+"u": "g",
+"uso": "banana-da-terra na brasa, outros",
+"obs": ""
+},
+{
+"i": "Ovo",
+"q": 7,
+"u": "dz",
+"uso": "executivo (ilha flutuante), ilha flutuante, lula à dorê, salada niçoise, outros",
+"obs": ""
+}
+]

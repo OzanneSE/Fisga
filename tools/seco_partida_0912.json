@@ -1,0 +1,366 @@
+[
+{
+"i": "Arroz carnaroli",
+"q": 9.1,
+"u": "kg",
+"uso": "arroz verde, arroz laranja, executivo (frango), executivo (arroz do mar)",
+"obs": "Arroz base do arroz verde e laranja"
+},
+{
+"i": "Caldo de legumes",
+"q": 6.3,
+"u": "l",
+"uso": "arroz verde, arroz laranja, executivo (frango), executivo (arroz do mar)",
+"obs": "Comprar pronto ou fazer na casa?"
+},
+{
+"i": "Louro",
+"q": 20,
+"u": "g",
+"uso": "polvo grelhado para dividir, sanduíche de polvo, outros",
+"obs": "Conta do site saiu errada (folha virou 100 g): conferir no estoque"
+},
+{
+"i": "Óleo vegetal",
+"q": 4.3,
+"u": "l",
+"uso": "arroz verde, purê de banana-da-terra, tiradito de tucupi, polvo grelhado para dividir, outros",
+"obs": ""
+},
+{
+"i": "Açúcar",
+"q": 3.6,
+"u": "kg",
+"uso": "executivo (ilha flutuante), ilha flutuante, merengue de verão, outros",
+"obs": ""
+},
+{
+"i": "Cerveja lager",
+"q": 2.7,
+"u": "l",
+"uso": "arroz verde, arroz laranja, executivo (frango), executivo (arroz do mar)",
+"obs": ""
+},
+{
+"i": "Azeite",
+"q": 2.6,
+"u": "l",
+"uso": "peixe na brasa, espaguete alle vongole, outros",
+"obs": ""
+},
+{
+"i": "Espaguete",
+"q": 2.3,
+"u": "kg",
+"uso": "espaguete alle vongole, outros",
+"obs": ""
+},
+{
+"i": "Vinho branco",
+"q": 2.2,
+"u": "l",
+"uso": "mexilhão na panelinha, espaguete alle vongole, caldeirada na panela de barro, outros",
+"obs": ""
+},
+{
+"i": "Arroz agulhinha",
+"q": 2.1,
+"u": "kg",
+"uso": "arroz branco, executivo (meio ancho)",
+"obs": ""
+},
+{
+"i": "Panko",
+"q": 2.0,
+"u": "kg",
+"uso": "croqueta de peixe, trio de fish sliders, executivo (croquete de peixe), outros",
+"obs": ""
+},
+{
+"i": "Farinha de mandioca",
+"q": 1.9,
+"u": "kg",
+"uso": "farofa de cebola e dendê",
+"obs": ""
+},
+{
+"i": "Farinha de trigo",
+"q": 1.4,
+"u": "kg",
+"uso": "lula à dorê, croqueta de peixe, executivo (croquete de peixe), outros",
+"obs": ""
+},
+{
+"i": "Rigatoni",
+"q": 1.3,
+"u": "kg",
+"uso": "executivo (rigatoni com fonduta e cogumelos), outros",
+"obs": ""
+},
+{
+"i": "Leite de coco",
+"q": 1.3,
+"u": "l",
+"uso": "arroz laranja",
+"obs": ""
+},
+{
+"i": "Polvilho doce",
+"q": 980,
+"u": "g",
+"uso": "pele crocante, cestinha de crocantes do mar",
+"obs": ""
+},
+{
+"i": "Óleo de fritura",
+"q": 850,
+"u": "ml",
+"uso": "batata frita, outros",
+"obs": "Conta só do consumo; troca do óleo da fritadeira à parte"
+},
+{
+"i": "Canela em pau",
+"q": 760,
+"u": "g",
+"uso": "executivo (ilha flutuante), ilha flutuante",
+"obs": ""
+},
+{
+"i": "Chocolate 70%",
+"q": 760,
+"u": "g",
+"uso": "namelaka de chocolate",
+"obs": ""
+},
+{
+"i": "Feijão-verde",
+"q": 720,
+"u": "g",
+"uso": "executivo (tataki de atum), outros",
+"obs": ""
+},
+{
+"i": "Tucupi",
+"q": 700,
+"u": "ml",
+"uso": "tiradito de tucupi, arroz verde",
+"obs": "Sempre bem fervido antes de usar"
+},
+{
+"i": "Amido de milho",
+"q": 580,
+"u": "g",
+"uso": "trio de fish sliders, sanduíche de polvo, executivo (ilha flutuante), ilha flutuante, outros",
+"obs": ""
+},
+{
+"i": "Semente de abóbora",
+"q": 540,
+"u": "g",
+"uso": "arroz verde, executivo (frango)",
+"obs": "Sem casca, crua · 1 lote de pipián usa 600 g"
+},
+{
+"i": "Sal",
+"q": 390,
+"u": "g",
+"uso": "trio de fish sliders, purê de banana-da-terra, outros",
+"obs": ""
+},
+{
+"i": "Colorau",
+"q": 340,
+"u": "g",
+"uso": "purê de banana-da-terra, polvo grelhado para dividir, executivo (tataki de atum)",
+"obs": ""
+},
+{
+"i": "Azeitona preta",
+"q": 310,
+"u": "g",
+"uso": "salada niçoise, outros",
+"obs": ""
+},
+{
+"i": "Melaço",
+"q": 230,
+"u": "g",
+"uso": "banana-da-terra na brasa, outros",
+"obs": ""
+},
+{
+"i": "Mostarda de Dijon",
+"q": 200,
+"u": "g",
+"uso": "tártar de atum no patacone, executivo (mini tártar de atum com torrada), lula à dorê, salada niçoise, outros",
+"obs": ""
+},
+{
+"i": "Vinagre de maçã",
+"q": 180,
+"u": "ml",
+"uso": "lula à dorê",
+"obs": ""
+},
+{
+"i": "Páprica doce",
+"q": 120,
+"u": "g",
+"uso": "purê de banana-da-terra, polvo grelhado para dividir, executivo (tataki de atum), outros",
+"obs": ""
+},
+{
+"i": "Shoyu",
+"q": 110,
+"u": "ml",
+"uso": "crudo do peixe do dia",
+"obs": ""
+},
+{
+"i": "Casca de cebola roxa em pó",
+"q": 100,
+"u": "g",
+"uso": "espeto misto, trio de fish sliders, croqueta de peixe, sanduíche de polvo, outros",
+"obs": ""
+},
+{
+"i": "Hibisco em pó",
+"q": 80,
+"u": "g",
+"uso": "espeto misto, trio de fish sliders, croqueta de peixe, sanduíche de polvo, outros",
+"obs": ""
+},
+{
+"i": "Chocolate branco",
+"q": 70,
+"u": "g",
+"uso": "merengue de verão",
+"obs": ""
+},
+{
+"i": "Albumina",
+"q": 60,
+"u": "g",
+"uso": "merengue de verão",
+"obs": ""
+},
+{
+"i": "Páprica defumada",
+"q": 60,
+"u": "g",
+"uso": "purê de banana-da-terra, polvo grelhado para dividir, executivo (tataki de atum)",
+"obs": ""
+},
+{
+"i": "Sumac",
+"q": 50,
+"u": "g",
+"uso": "espeto misto, trio de fish sliders, croqueta de peixe, sanduíche de polvo, outros",
+"obs": ""
+},
+{
+"i": "Cachaça",
+"q": 50,
+"u": "ml",
+"uso": "merengue de verão",
+"obs": ""
+},
+{
+"i": "Açúcar de confeiteiro",
+"q": 50,
+"u": "g",
+"uso": "namelaka de chocolate",
+"obs": ""
+},
+{
+"i": "Mirin",
+"q": 40,
+"u": "ml",
+"uso": "crudo do peixe do dia",
+"obs": ""
+},
+{
+"i": "Missô",
+"q": 30,
+"u": "g",
+"uso": "espeto de cogumelo eryngii",
+"obs": ""
+},
+{
+"i": "Dendê",
+"q": 30,
+"u": "ml",
+"uso": "farofa de cebola e dendê, arroz laranja",
+"obs": ""
+},
+{
+"i": "Molho inglês",
+"q": 20,
+"u": "ml",
+"uso": "tártar de atum no patacone, executivo (mini tártar de atum com torrada)",
+"obs": ""
+},
+{
+"i": "Vinagre de arroz",
+"q": 20,
+"u": "ml",
+"uso": "crudo do peixe do dia",
+"obs": ""
+},
+{
+"i": "Gelatina sem sabor",
+"q": 20,
+"u": "g",
+"uso": "namelaka de chocolate",
+"obs": ""
+},
+{
+"i": "Hondashi",
+"q": 10,
+"u": "g",
+"uso": "pele crocante",
+"obs": "Estoque parado: usar antes de comprar"
+},
+{
+"i": "Cacau em pó",
+"q": 10,
+"u": "g",
+"uso": "namelaka de chocolate",
+"obs": ""
+},
+{
+"i": "Kombu",
+"q": 10,
+"u": "g",
+"uso": "crudo do peixe do dia",
+"obs": ""
+},
+{
+"i": "Tabasco",
+"q": 10,
+"u": "ml",
+"uso": "tártar de atum no patacone, executivo (mini tártar de atum com torrada)",
+"obs": ""
+},
+{
+"i": "Katsuobushi",
+"q": 10,
+"u": "g",
+"uso": "crudo do peixe do dia",
+"obs": ""
+},
+{
+"i": "Semente de mostarda",
+"q": 10,
+"u": "g",
+"uso": "lula à dorê",
+"obs": ""
+},
+{
+"i": "Açafrão",
+"q": 10,
+"u": "g",
+"uso": "caldeirada na panela de barro, outros",
+"obs": ""
+}
+]
