@@ -122,6 +122,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
       <input type="text" id="nomeLivre" placeholder="Ex.: Molho do dia" oninput="att()">
     </div>
     <div id="msgVal"></div>
+    <div class="linha2" id="wSif">
+      <div><label class="f">SIF do produto</label><input type="text" id="sif" inputmode="numeric" maxlength="12" placeholder="nº no rótulo" oninput="att()"></div>
+      <div><label class="f">Lote do fabricante</label><input type="text" id="loteFab" maxlength="16" oninput="att()"></div>
+    </div>
   </div>
 
   <div class="card">
@@ -259,6 +263,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
     <input type="text" id="ajPracas">
     <label class="f">Nome no topo da etiqueta</label>
     <input type="text" id="ajCasa" maxlength="14">
+    <label class="f">Razão social</label><input type="text" id="ajRazao">
+    <label class="f">CNPJ</label><input type="text" id="ajCnpj" inputmode="numeric">
+    <label class="f">Endereço</label><input type="text" id="ajEnd">
   </div>
   <div class="chips"><button class="chip on" onclick="salvarAj()">Salvar ajustes</button></div>
   <p class="mini" style="margin-top:16px">Bluetooth funciona no Chrome do Android, com a página aberta por https (site do Fisga). No iPhone e fora do site, use “Salvar / enviar imagem” e imprima pelo app da impressora.</p>
@@ -297,6 +304,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
   <label class="f">Temperatura máxima no frio (°C)</label><select id="edTm"><option value="2">2 °C · pescado</option><option value="4">4 °C · demais preparados</option><option value="5">5 °C · hortifrúti</option></select>
   <div class="rot">Alérgenos</div>
   <div class="chips" id="edAl"></div>
+  <div class="linha2">
+    <div><label class="f">SIF</label><input type="text" id="edSif" inputmode="numeric"></div>
+    <div><label class="f">Fornecedor</label><input type="text" id="edForn"></div>
+  </div>
   <label class="f">Nota</label><input type="text" id="edNota">
   <div class="chips" style="margin-top:16px">
     <button class="chip on" onclick="salvarEd()">Salvar</button>
@@ -383,6 +394,7 @@ const CAT_PADRAO = [
 {n:'Lula para espeto misto', k:'lula', t:'porcao', pr:'G', ...PX, p:40, u:'g', al:['MOLUSCO']},
 {n:'Aparas de lula', k:'lula', t:'porcao', pr:'GM', ...PX, r:1, o:'casa', al:['MOLUSCO'], nota:'Destino: arroz do mar, executivo.'},
 // ===== POLVO =====
+{n:'Tentáculos de polvo cozido congelado', k:'polvo', t:'receb', pr:'GM', arm:'c', c:'fab', r:1, d:1, ...PC, o:'cvs', al:['MOLUSCO'], forn:'Gondomar (Fortaleza/CE)', sif:'', cod:'03443', nota:'Caixa de 10 kg. Fechado no freezer: vale a validade do fabricante. Depois de descongelar: pescado cozido, 1 dia. O SIF está no rótulo da caixa (a nota traz só o RGP CE-I0003952-5).'},
 {n:'Polvo cru (recebimento)', k:'polvo', t:'receb', pr:'GM', ...PX, al:['MOLUSCO']},
 {n:'Polvo cozido inteiro', k:'polvo', t:'producao', pr:'E', ...PK, al:['MOLUSCO'], nota:'Pescado cozido: 1 dia. Para durar, congelar porcionado.'},
 {n:'Polvo · tentáculo para grelhado', k:'polvo', t:'porcao', pr:'G', ...PK, al:['MOLUSCO'], nota:'Prato para dividir; purê à parte.'},
@@ -492,14 +504,15 @@ const CAT_PADRAO = [
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v4', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v5', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 let CAT = ler(LS.cat, null) || CAT_PADRAO.map((x,i)=>({...x, id:'p'+(i+1)}));
 CAT.forEach(c=>{ if(c.n==='Mole verde'){ c.n='Pipián verde'; } }); // renomeado em 08/12/2026
-const CFG_PADRAO = {proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
+const CFG_PADRAO = {razao:'FISGA RESTAURANTE LTDA', cnpj:'70.124.817/0001-57', end:'R. Padre Carvalho, 204 · Pinheiros · São Paulo/SP · 05427-020', proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
 let CFG = Object.assign({}, CFG_PADRAO, ler(LS.cfg, {}));
+for(const k of ['razao','cnpj','end']) if(!CFG[k]) CFG[k]=CFG_PADRAO[k];
 let LOG = ler(LS.log, []);
 let FILA = ler(LS.fila, []);
 const S = {tipo:'producao', itemId:null, store:'r', qtd:1, cat:'', lote:''};
@@ -549,7 +562,7 @@ function listar(){
   $('lista').innerHTML = l.map(x=>`<div class="item${x.id===S.itemId?' on':''}" onclick="escolher('${x.id}')"><span>${esc(x.n)}</span><small>${diasResumo(x)} ${validStatus(x)}</small></div>`).join('') || '<div class="item"><span class="mini">Nada encontrado. Use o tipo Livre ou cadastre no Catálogo.</span></div>';
 }
 function diasResumo(x){
-  const p=[]; if(x.r!=null) p.push('R '+(x.r==='RT'?'?':x.r+'d')); if(x.c!=null) p.push('C '+(x.c==='RT'?'?':x.c+'d')); if(x.a!=null) p.push('A '+(x.a==='RT'?'?':x.a+'d'));
+  const p=[]; const dd=v=>v==='fab'?'fab.':(v==='RT'?'?':v+'d'); if(x.r!=null) p.push('R '+dd(x.r)); if(x.c!=null) p.push('C '+dd(x.c)); if(x.a!=null) p.push('A '+dd(x.a));
   if(x.p) p.unshift(x.p+' '+(x.u||'g'));
   return p.join(' · ');
 }
@@ -557,7 +570,9 @@ function escolher(id){
   S.itemId=id; const it=item();
   if(it){
     if(it.t && it.t!==S.tipo && (S.tipo==='producao'||S.tipo==='porcao')) setTipo(it.t);
-    const disp = storesDisp(it); if(!disp.includes(S.store)) S.store=disp[0]||'r';
+    const disp = storesDisp(it); if(it.arm && disp.includes(it.arm)) S.store=it.arm; else if(!disp.includes(S.store)) S.store=disp[0]||'r';
+    $('sif').value = it.sif||''; $('loteFab').value='';
+    if(it.forn && !$('forn').value) $('forn').value=it.forn;
     if(it.p && (!$('peso').value || S.pesoAuto)){ $('peso').value=it.p; $('un').value=it.u||'g'; S.pesoAuto=true; }
     else if(!it.p && S.pesoAuto){ $('peso').value=''; S.pesoAuto=false; }
   }
@@ -604,6 +619,7 @@ function calcValidade(agora){
       return {data:fab, fonte:'fab'}; }
     if(!(typeof dias==='number')) return {data:null, falta:true, msg:'Digite a validade do fabricante.'};
   }
+  if(dias==='fab' && !temManual) return {data:null, falta:true, msg:'Vale a validade do fabricante: use o tipo Recebimento e digite a data da caixa.'};
   if(temManual){
     const m=parseInt(manual);
     if(typeof dias==='number' && m>dias){ teto=true; }
@@ -628,7 +644,7 @@ function dadosEtiqueta(agora, lote){
   const pesoN=$('peso').value; const un=$('un').value;
   const peso = pesoN ? (String(pesoN).replace('.',',')+' '+un) : '';
   const extras=[];
-  if(S.tipo==='receb'){ if($('forn').value.trim()) extras.push($('forn').value.trim()+($('nf').value.trim()?' · NF '+$('nf').value.trim():'')); if($('tempRec').value!=='') extras.push('Recebido a '+String($('tempRec').value).replace('.',',')+' °C'); }
+  if(S.tipo==='receb'){ if($('nf').value.trim()) extras.push('NF '+$('nf').value.trim()); if($('tempRec').value!=='') extras.push('Recebido a '+String($('tempRec').value).replace('.',',')+' °C'); }
   if($('obs').value.trim()) extras.push($('obs').value.trim());
   const st=STORES[S.store];
   const faixa = S.store==='r' ? ('0 a '+((it&&it.tm)||5)+' °C') : st.faixa;
@@ -637,7 +653,9 @@ function dadosEtiqueta(agora, lote){
     nome, store:st.nome.toUpperCase(), faixa,
     peso, lote: lote||S.lote, agora, val:v,
     resp:($('resp').value.trim()||'—'), praca:$('praca').value||'',
-    al: it ? (it.al||[]) : [], extras, qtd:S.qtd
+    al: it ? (it.al||[]) : [], extras, qtd:S.qtd,
+    sif: $('sif').value.trim(), loteFab: $('loteFab').value.trim(), forn: ($('forn').value.trim() || (it&&it.forn) || ''),
+    razao: CFG.razao, cnpj: CFG.cnpj, end: CFG.end
   };
 }
 function textoQR(d){
@@ -708,23 +726,27 @@ function desenhar(cv, d, escala){
   }
   ctx.fillStyle='#000';
 
-  // 6. QR + responsável + alérgenos
-  const qTam=164, qy=470, comQR = CFG.modo!=='txt';
+  // 6. responsável, SIF, alérgenos (QR só no modo imagem)
+  const qTam=118, qy=470, comQR = CFG.modo!=='txt';
   if(comQR) desenharQR(ctx, textoQR(d), M-4, qy, qTam);
   const rx=comQR?M+qTam+6:M, rw=W-M-rx;
   ctx.textAlign='left';
-  f(ctx,600,14); ctx.fillText('RESPONSÁVEL', rx, qy+16);
-  f(ctx,800,26); ctx.fillText(ajustar(ctx, d.resp, rw), rx, qy+42);
-  if(d.praca){ f(ctx,600,18); ctx.fillText(ajustar(ctx, d.praca, rw), rx, qy+63); }
-  let yy=qy+88;
-  if(d.al.length){
-    f(ctx,600,14); ctx.fillText('ALÉRGENOS', rx, yy); yy+=21;
-    f(ctx,800,18); for(const l of quebrar(ctx, d.al.join(', '), rw).slice(0,2)){ ctx.fillText(l, rx, yy); yy+=20; }
+  f(ctx,800,30); ctx.fillText(ajustar(ctx, d.resp, rw*0.6), rx, qy+26);
+  if(d.praca){ f(ctx,600,18); ctx.textAlign='right'; ctx.fillText(ajustar(ctx, d.praca, rw*0.4), W-M, qy+24); ctx.textAlign='left'; }
+  let yy=qy+50;
+  if(d.sif||d.forn||d.loteFab){
+    f(ctx,800,18); ctx.fillText(ajustar(ctx,'SIF '+(d.sif||'______')+(d.loteFab?'  ·  LT '+d.loteFab:''), rw), rx, yy); yy+=20;
+    if(d.forn){ f(ctx,500,15); ctx.fillText(ajustar(ctx,d.forn,rw), rx, yy); yy+=18; }
   }
+  if(d.al.length){ f(ctx,800,16); for(const l of quebrar(ctx, 'ALÉRG: '+d.al.join(', '), rw).slice(0,2)){ if(yy>586) break; ctx.fillText(l, rx, yy); yy+=18; } }
   f(ctx,500,15);
-  for(const e of d.extras){ for(const l of quebrar(ctx,e,rw)){ if(yy>H-8) break; ctx.fillText(l, rx, yy+2); yy+=17; } }
+  for(const e of d.extras){ for(const l of quebrar(ctx,e,rw)){ if(yy>586) break; ctx.fillText(l, rx, yy); yy+=17; } }
+  // rodapé da casa
+  ctx.fillRect(M,594,W-2*M,2);
+  { const t1=(d.razao||'')+' · CNPJ '+(d.cnpj||''); caber(ctx,t1,700,15,W-2*M,9); ctx.fillText(t1, M, 612);
+    const t2=d.end||''; caber(ctx,t2,500,14,W-2*M,9); ctx.fillText(t2, M, 630); }
 }
-function caber(ctx, t, peso, tam, w){ while(tam>14){ f(ctx,peso,tam); if(ctx.measureText(t).width<=w) return tam; tam-=2; } return tam; }
+function caber(ctx, t, peso, tam, w, min){ while(tam>(min||14)){ f(ctx,peso,tam); if(ctx.measureText(t).width<=w) return tam; tam-=2; } return tam; }
 function ajustar(ctx, t, w){ t=String(t); while(t.length>1 && ctx.measureText(t).width>w) t=t.slice(0,-1); return t; }
 function desenharQR(ctx, txt, x, y, tam){
   try{
@@ -862,38 +884,50 @@ function tsplTexto(d, copias){
   const s=t=>semAcento(t).replace(/"/g,"'"); const R='\r\n'; const X0=12, XR=372, CW=12;
   const dir=(t,mul)=>Math.max(X0, XR-t.length*CW*(mul||1));
   const cab=(t,max)=>s(t).slice(0,max);
-  let c=cabTSPL();
+  const T=(x,y,f,mx,my,t)=>{ c+='TEXT '+x+','+y+',"'+f+'",0,'+mx+','+my+',"'+t+'"'+R; };
+  let c=cabTSPL(), y;
   // topo
-  c+='TEXT '+X0+',10,"3",0,2,2,"'+cab(d.casa,8)+'"'+R;
-  const topo=cab(d.topo,12); c+='TEXT '+dir(topo)+',22,"2",0,1,1,"'+topo+'"'+R;
-  c+='BAR '+X0+',56,'+(XR-X0)+',3'+R;
-  c+='TEXT '+X0+',66,"2",0,1,1,"'+cab(d.store+' '+d.faixa,30)+'"'+R;
-  // nome: 15 caracteres por linha (x2), até 3 linhas de 60 pontos
-  const ls=quebrarTxt(s(d.nome),15).slice(0,3); let y=96+Math.floor((182-ls.length*62)/2);
-  for(const l of ls){ c+='TEXT '+X0+','+y+',"3",0,2,3,"'+l+'"'+R; y+=62; }
-  c+='BAR '+X0+',284,'+(XR-X0)+',3'+R;
+  T(X0,6,3,2,2,cab(d.casa,8));
+  const topo=cab(d.topo,12); T(dir(topo),18,2,1,1,topo);
+  c+='BAR '+X0+',50,'+(XR-X0)+',3'+R;
+  T(X0,58,2,1,1,cab(d.store+' '+d.faixa,30));
+  // nome: 15 caracteres por linha, até 3 linhas
+  const ls=quebrarTxt(s(d.nome),15).slice(0,3); y=84+Math.floor((174-ls.length*58)/2);
+  for(const l of ls){ T(X0,y,3,2,3,l); y+=58; }
+  c+='BAR '+X0+',262,'+(XR-X0)+',3'+R;
   // peso e lote
-  if(d.peso) c+='TEXT '+X0+',296,"3",0,2,2,"'+cab(d.peso,8)+'"'+R;
-  const lote=cab(d.lote,15); c+='TEXT '+dir(lote)+',306,"2",0,1,1,"'+lote+'"'+R;
-  c+='BAR '+X0+',344,'+(XR-X0)+',2'+R;
-  // preparo (esquerda) e validade (caixa à direita)
-  c+='TEXT '+X0+',356,"2",0,1,1,"'+cab(d.rotData,12)+'"'+R;
-  c+='TEXT '+X0+',382,"3",0,2,2,"'+dm(d.agora)+'"'+R;
-  c+='TEXT '+X0+',432,"2",0,1,1,"'+hm(d.agora)+' '+s(DIAS[d.agora.getDay()])+'"'+R;
-  c+='BOX 172,350,'+XR+',470,4'+R;
-  c+='TEXT 186,358,"2",0,1,1,"VALIDADE '+s(DIAS[d.val.data.getDay()])+'"'+R;
-  c+='TEXT 186,384,"3",0,3,3,"'+dm(d.val.data)+'"'+R;
-  c+='TEXT 186,446,"2",0,1,1,"ate 23:59"'+R;
-  // rodapé
-  c+='TEXT '+X0+',484,"2",0,1,1,"RESPONSAVEL"'+R;
-  c+='TEXT '+X0+',508,"3",0,2,2,"'+cab(d.resp,10)+'"'+R;
-  const pr=cab(d.praca,12); if(pr) c+='TEXT '+dir(pr)+',520,"2",0,1,1,"'+pr+'"'+R;
-  y=560;
-  if(d.al.length){ for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),30).slice(0,2)){ c+='TEXT '+X0+','+y+',"2",0,1,1,"'+l+'"'+R; y+=24; } }
-  if(d.extras.length && y<=584){ c+='TEXT '+X0+','+y+',"2",0,1,1,"'+cab(d.extras[0],30)+'"'+R; }
+  if(d.peso) T(X0,272,3,2,2,cab(d.peso,8));
+  const lote=cab(d.lote,15); T(dir(lote),284,2,1,1,lote);
+  c+='BAR '+X0+',316,'+(XR-X0)+',2'+R;
+  // preparo e validade
+  T(X0,324,2,1,1,cab(d.rotData,12));
+  T(X0,348,3,2,2,dm(d.agora));
+  T(X0,394,2,1,1,hm(d.agora)+' '+s(DIAS[d.agora.getDay()]));
+  c+='BOX 172,320,'+XR+',432,4'+R;
+  T(186,326,2,1,1,'VALIDADE '+s(DIAS[d.val.data.getDay()]));
+  T(186,350,3,3,3,dm(d.val.data));
+  T(186,410,2,1,1,'ate '+dmy(d.val.data));
+  // responsável e praça
+  T(X0,440,3,2,2,cab(d.resp,10));
+  const pr=cab(d.praca,12); if(pr) T(dir(pr),452,2,1,1,pr);
+  // SIF, lote do fabricante e fornecedor
+  y=486;
+  if(d.sif||d.forn||d.loteFab){
+    const l1='SIF '+(d.sif?s(d.sif):'______')+(d.loteFab?'  LT '+s(d.loteFab):'');
+    T(X0,y,2,1,1,cab(l1,30)); y+=22;
+    if(d.forn){ T(X0,y,2,1,1,cab(d.forn,30)); y+=22; }
+  }
+  // alérgenos e observação
+  if(d.al.length){ for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),30).slice(0,2)){ if(y>552) break; T(X0,y,2,1,1,l); y+=22; } }
+  for(const e of d.extras){ if(y>552) break; T(X0,y,2,1,1,cab(e,30)); y+=22; }
+  // rodapé da casa
+  c+='BAR '+X0+',580,'+(XR-X0)+',2'+R;
+  T(X0,586,2,1,1,cab('CNPJ '+d.cnpj,30));
+  T(X0,608,2,1,1,cab(enderecoCurto(d.end),30));
   c+='PRINT 1,'+(copias||1)+R;
   return TXT(c);
 }
+function enderecoCurto(e){ return semAcento(String(e||'').replace(/\s*·\s*/g,' ').replace(/,/g,'').replace(/S[aã]o Paulo\/SP/i,'SP')).replace(/^R(ua)?\.?\s+/i,'R ').replace(/Padre/i,'PE').replace(/\s+\d{5}-\d{3}$/,'').replace(/\s+/g,' ').toUpperCase(); }
 function quebrarTxt(t,max){ const p=t.split(' '); const o=[]; let l=''; for(const w of p){ if((l+' '+w).trim().length<=max) l=(l+' '+w).trim(); else { if(l) o.push(l); l=w.slice(0,max); } } if(l) o.push(l); return o; }
 function escposTexto(d){
   const s=t=>semAcento(t); const B=a=>new Uint8Array(a); const L=t=>TXT(s(t)+'\n');
@@ -923,8 +957,9 @@ async function garantirBT(){ if(BT.st==='on') return true; return await btConect
 async function imprimirDados(d){
   for(const c of comandos(d)) await enviar(c);
 }
-function registrar(d){
-  LOG.unshift({lote:d.lote, nome:d.nome, tipo:d.topo, arm:d.store, peso:d.peso, prep:d.agora.toISOString(), val:d.val.data?d.val.data.toISOString():'', manual:d.val.fonte==='manual', resp:d.resp, praca:d.praca, qtd:d.qtd, al:d.al.join(', '), extra:d.extras.join(' / ')});
+function guardarSif(d){ const it=item(); if(it && d.sif && it.sif!==d.sif){ it.sif=d.sif; gravar(LS.cat,CAT); } }
+function registrar(d){ guardarSif(d);
+  LOG.unshift({lote:d.lote, nome:d.nome, tipo:d.topo, arm:d.store, peso:d.peso, prep:d.agora.toISOString(), val:d.val.data?d.val.data.toISOString():'', manual:d.val.fonte==='manual', resp:d.resp, praca:d.praca, qtd:d.qtd, al:d.al.join(', '), extra:d.extras.join(' / '), sif:d.sif||'', loteFab:d.loteFab||'', forn:d.forn||''});
   if(LOG.length>3000) LOG.length=3000; gravar(LS.log, LOG);
 }
 async function imprimirAtual(){
@@ -949,7 +984,7 @@ async function testeCru(tipo){
 }
 async function testeImp(){
   if(!(await garantirBT())) return;
-  const d={casa:(CFG.casa||'FISGA').toUpperCase(), topo:'TESTE', rotData:'PREPARO', nome:'Teste de impressão ÇÃÉ', store:'REFRIGERADO', faixa:'0 a 5 °C', peso:'1,5 kg', lote:novoLote(new Date()), agora:new Date(), val:{data:new Date(Date.now()+2*864e5)}, resp:'TESTE', praca:'Cozinha', al:['PEIXE','LEITE'], extras:['Confira margens e acentos'], qtd:1};
+  const d={casa:(CFG.casa||'FISGA').toUpperCase(), topo:'TESTE', rotData:'PREPARO', nome:'Teste de impressão ÇÃÉ', store:'REFRIGERADO', faixa:'0 a 5 °C', peso:'1,5 kg', lote:novoLote(new Date()), agora:new Date(), val:{data:new Date(Date.now()+2*864e5)}, resp:'TESTE', praca:'Cozinha', al:['PEIXE','LEITE'], extras:['Confira margens'], qtd:1, sif:'1234', loteFab:'L001', forn:'Fornecedor teste', razao:CFG.razao, cnpj:CFG.cnpj, end:CFG.end};
   try{ await imprimirDados(d); toast('Teste enviado'); }catch(e){ toast('Falhou: '+e.message,1); }
 }
 function pngBlob(d){ return new Promise(r=>{ const cv=document.createElement('canvas'); desenhar(cv,d,2); cv.toBlob(r,'image/png'); }); }
@@ -1053,18 +1088,18 @@ function editar(id){
   $('edNome').value=x.n; $('edCat').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}"${x.k===k?' selected':''}>${v}</option>`).join('');
   $('edTipo').innerHTML=TIPOS.filter(t=>t.id!=='livre').map(t=>`<option value="${t.id}"${x.t===t.id?' selected':''}>${t.nome}</option>`).join('');
   const v=k=>x[k]==null?'':x[k]; $('edR').value=v('r'); $('edC').value=v('c'); $('edA').value=v('a'); $('edD').value=v('d');
-  $('edOri').value=x.o||'casa'; $('edP').value=x.p||''; $('edU').value=x.u||'g'; $('edPr').innerHTML=Object.entries(PRACAS).map(([k,v])=>`<option value="${k}"${x.pr===k?' selected':''}>${v}</option>`).join(''); $('edTm').value=String(x.tm||4); $('edNota').value=x.nota||''; edAl=[...(x.al||[])]; montarEdAl();
+  $('edOri').value=x.o||'casa'; $('edP').value=x.p||''; $('edU').value=x.u||'g'; $('edPr').innerHTML=Object.entries(PRACAS).map(([k,v])=>`<option value="${k}"${x.pr===k?' selected':''}>${v}</option>`).join(''); $('edTm').value=String(x.tm||4); $('edNota').value=x.nota||''; $('edSif').value=x.sif||''; $('edForn').value=x.forn||''; edAl=[...(x.al||[])]; montarEdAl();
   $('edDel').classList.toggle('hide',!id); $('mEd').classList.add('on');
 }
 function montarEdAl(){ $('edAl').innerHTML=ALERG.map(a=>`<button class="chip al${edAl.includes(a)?' on':''}" onclick="togAl('${a}')">${a}</button>`).join(''); }
 function togAl(a){ edAl=edAl.includes(a)?edAl.filter(x=>x!==a):[...edAl,a]; montarEdAl(); }
-function lerDias(id){ const t=$(id).value.trim().toUpperCase(); if(t==='') return undefined; if(t==='RT'||t==='?') return 'RT'; const n=parseInt(t); return isNaN(n)?'RT':Math.max(0,n); }
+function lerDias(id){ const t=$(id).value.trim().toUpperCase(); if(t==='') return undefined; if(t==='RT'||t==='?') return 'RT'; if(t.startsWith('FAB')) return 'fab'; const n=parseInt(t); return isNaN(n)?'RT':Math.max(0,n); }
 function salvarEd(){
   const n=$('edNome').value.trim(); if(!n){ toast('Falta o nome',1); return; }
-  const x={n, k:$('edCat').value, t:$('edTipo').value, al:edAl, o:$('edOri').value, tm:parseInt($('edTm').value), pr:$('edPr').value, nota:$('edNota').value.trim()};
+  const x={n, k:$('edCat').value, t:$('edTipo').value, al:edAl, o:$('edOri').value, tm:parseInt($('edTm').value), pr:$('edPr').value, nota:$('edNota').value.trim(), sif:$('edSif').value.trim(), forn:$('edForn').value.trim()};
   if($('edP').value){ x.p=parseFloat($('edP').value); x.u=$('edU').value; }
   for(const [k,id] of [['r','edR'],['c','edC'],['a','edA'],['d','edD']]){ const v=lerDias(id); if(v!==undefined) x[k]=v; }
-  if(edId){ const i=CAT.findIndex(c=>c.id===edId); CAT[i]={...x,id:edId}; } else CAT.push({...x,id:'u'+Date.now()});
+  if(edId){ const i=CAT.findIndex(c=>c.id===edId); const {r,c,a,d,...resto}=CAT[i]; CAT[i]={...resto,...x,id:edId}; } else CAT.push({...x,id:'u'+Date.now()});
   gravar(LS.cat,CAT); fecharEd(); listarCat(); listar(); att(); toast('Catálogo salvo');
 }
 function apagarEd(){ if(!confirm('Apagar este produto do catálogo?')) return; CAT=CAT.filter(c=>c.id!==edId); if(S.itemId===edId) S.itemId=null; gravar(LS.cat,CAT); fecharEd(); listarCat(); listar(); att(); }
@@ -1089,9 +1124,9 @@ function listarReg(){
     return `<div class="reg"><b>${esc(x.nome)}</b>${x.manual?'<span class="tag ref">VAL. MANUAL</span>':''}<br><span class="mini">${esc(x.lote)} · ${esc(x.tipo)} · ${esc(x.arm)}${x.peso?' · '+esc(x.peso):''} · ${x.qtd} etq.<br>${dmy(p)} ${hm(p)} → val. ${v?dmy(v):'—'} · ${esc(x.resp)} ${esc(x.praca)}</span></div>`; }).join('') || '<p class="mini">Nada impresso ainda.</p>';
 }
 function exportarCSV(){
-  const cab=['lote','produto','tipo','armazenamento','peso','preparo','validade','validade_manual','responsavel','praca','etiquetas','alergenos','observacao'];
+  const cab=['lote','produto','tipo','armazenamento','peso','preparo','validade','validade_manual','responsavel','praca','etiquetas','alergenos','observacao','sif','lote_fabricante','fornecedor'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-  const lin=LOG.map(x=>{ const p=new Date(x.prep), v=x.val?new Date(x.val):null; return [x.lote,x.nome,x.tipo,x.arm,x.peso,dmy(p)+' '+hm(p),v?dmy(v):'',x.manual?'sim':'nao',x.resp,x.praca,x.qtd,x.al,x.extra].map(q).join(';'); });
+  const lin=LOG.map(x=>{ const p=new Date(x.prep), v=x.val?new Date(x.val):null; return [x.lote,x.nome,x.tipo,x.arm,x.peso,dmy(p)+' '+hm(p),v?dmy(v):'',x.manual?'sim':'nao',x.resp,x.praca,x.qtd,x.al,x.extra,x.sif||'',x.loteFab||'',x.forn||''].map(q).join(';'); });
   baixar('Fisga_etiquetas_registro_'+hojeArq()+'.csv', '﻿'+cab.join(';')+'\n'+lin.join('\n'), 'text/csv');
 }
 function limparReg(){ if(confirm('Apagar todo o registro deste aparelho? Exporte antes.')){ LOG=[]; gravar(LS.log,LOG); listarReg(); } }
@@ -1104,12 +1139,12 @@ function montarAj(){
   chipsAj('ajQr',[['texto','Texto (offline)'],['link','Link']],'qr');
   $('wLink').classList.toggle('hide', CFG.qr!=='link');
   $('ajChunk').value=String(CFG.chunk); $('ajDelay').value=String(CFG.delay); $('ajAvanco').value=CFG.avanco; $('ajDens').value=CFG.dens; $('ajInv').checked=!!CFG.inv;
-  $('ajLink').value=CFG.link; $('ajPracas').value=CFG.pracas; $('ajCasa').value=CFG.casa;
+  $('ajLink').value=CFG.link; $('ajPracas').value=CFG.pracas; $('ajCasa').value=CFG.casa; $('ajRazao').value=CFG.razao; $('ajCnpj').value=CFG.cnpj; $('ajEnd').value=CFG.end;
 }
 function salvarAj(){
   CFG.chunk=parseInt($('ajChunk').value); CFG.delay=parseInt($('ajDelay').value); CFG.avanco=parseFloat($('ajAvanco').value)||0;
   CFG.dens=Math.max(0,Math.min(15,parseInt($('ajDens').value)||8)); CFG.inv=$('ajInv').checked; CFG.link=$('ajLink').value.trim();
-  CFG.pracas=$('ajPracas').value||CFG_PADRAO.pracas; CFG.casa=($('ajCasa').value.trim()||'FISGA');
+  CFG.pracas=$('ajPracas').value||CFG_PADRAO.pracas; CFG.casa=($('ajCasa').value.trim()||'FISGA'); CFG.razao=$('ajRazao').value.trim()||CFG_PADRAO.razao; CFG.cnpj=$('ajCnpj').value.trim()||CFG_PADRAO.cnpj; CFG.end=$('ajEnd').value.trim()||CFG_PADRAO.end;
   gravar(LS.cfg,CFG); montarPracas(); montarAj(); att(); toast('Ajustes salvos');
 }
 
