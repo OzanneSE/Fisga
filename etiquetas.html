@@ -644,7 +644,7 @@ function dadosEtiqueta(agora, lote){
   const pesoN=$('peso').value; const un=$('un').value;
   const peso = pesoN ? (String(pesoN).replace('.',',')+' '+un) : '';
   const extras=[];
-  if(S.tipo==='receb'){ if($('nf').value.trim()) extras.push('NF '+$('nf').value.trim()); if($('tempRec').value!=='') extras.push('Recebido a '+String($('tempRec').value).replace('.',',')+' °C'); }
+  if(S.tipo==='receb'){ if($('nf').value.trim()) extras.push('NF '+$('nf').value.trim()); if($('tempRec').value!=='') extras.push('Rec. a '+String($('tempRec').value).replace('.',',')+' °C'); }
   if($('obs').value.trim()) extras.push($('obs').value.trim());
   const st=STORES[S.store];
   const faixa = S.store==='r' ? ('0 a '+((it&&it.tm)||5)+' °C') : st.faixa;
@@ -886,44 +886,43 @@ function tsplTexto(d, copias){
   const cab=(t,max)=>s(t).slice(0,max);
   const T=(x,y,f,mx,my,t)=>{ c+='TEXT '+x+','+y+',"'+f+'",0,'+mx+','+my+',"'+t+'"'+R; };
   let c=cabTSPL(), y;
-  // topo
-  T(X0,6,3,2,2,cab(d.casa,8));
-  const topo=cab(d.topo,12); T(dir(topo),18,2,1,1,topo);
-  c+='BAR '+X0+',50,'+(XR-X0)+',3'+R;
-  T(X0,58,2,1,1,cab(d.store+' '+d.faixa,30));
+  // ajuste 09/12 (XD210/PT-260): topo desce 8, nome com linhas mais juntas, rodapé com linhas de 24 e fim em ~590
+  T(X0,14,3,2,2,cab(d.casa,8));
+  const topo=cab(d.topo,12); T(dir(topo),24,2,1,1,topo);
+  c+='BAR '+X0+',58,'+(XR-X0)+',3'+R;
+  T(X0,64,2,1,1,cab(d.store+' '+d.faixa,30));
   // nome: 15 caracteres por linha, até 3 linhas
-  const ls=quebrarTxt(s(d.nome),15).slice(0,3); y=84+Math.floor((174-ls.length*58)/2);
-  for(const l of ls){ T(X0,y,3,2,3,l); y+=58; }
+  const ls=quebrarTxt(s(d.nome),15).slice(0,3); y=92+Math.floor((168-ls.length*56)/2);
+  for(const l of ls){ T(X0,y,3,2,3,l); y+=56; }
   c+='BAR '+X0+',262,'+(XR-X0)+',3'+R;
   // peso e lote
-  if(d.peso) T(X0,272,3,2,2,cab(d.peso,8));
-  const lote=cab(d.lote,15); T(dir(lote),284,2,1,1,lote);
-  c+='BAR '+X0+',316,'+(XR-X0)+',2'+R;
+  if(d.peso) T(X0,268,3,2,2,cab(d.peso,8));
+  const lote=cab(d.lote,15); T(dir(lote),280,2,1,1,lote);
+  c+='BAR '+X0+',312,'+(XR-X0)+',2'+R;
   // preparo e validade
-  T(X0,324,2,1,1,cab(d.rotData,12));
-  T(X0,348,3,2,2,dm(d.agora));
-  T(X0,394,2,1,1,hm(d.agora)+' '+s(DIAS[d.agora.getDay()]));
-  c+='BOX 172,320,'+XR+',432,4'+R;
-  T(186,326,2,1,1,'VALIDADE '+s(DIAS[d.val.data.getDay()]));
-  T(186,350,3,3,3,dm(d.val.data));
-  T(186,410,2,1,1,'ate '+dmy(d.val.data));
+  T(X0,320,2,1,1,cab(d.rotData,12));
+  T(X0,342,3,2,2,dm(d.agora));
+  T(X0,388,2,1,1,hm(d.agora)+' '+s(DIAS[d.agora.getDay()]));
+  c+='BOX 172,316,'+XR+',414,4'+R;
+  T(186,320,2,1,1,'VALIDADE '+s(DIAS[d.val.data.getDay()]));
+  T(186,342,3,3,2,dm(d.val.data));
+  T(186,388,2,1,1,'ate '+dmy(d.val.data));
   // responsável e praça
-  T(X0,440,3,2,2,cab(d.resp,10));
-  const pr=cab(d.praca,12); if(pr) T(dir(pr),452,2,1,1,pr);
-  // SIF, lote do fabricante e fornecedor
-  y=486;
+  T(X0,420,3,2,2,cab(d.resp,10));
+  const pr=cab(d.praca,12); if(pr) T(dir(pr),432,2,1,1,pr);
+  // SIF + fornecedor + lote do fabricante numa linha só; alérgenos; observação
+  y=466;
   if(d.sif||d.forn||d.loteFab){
-    const l1='SIF '+(d.sif?s(d.sif):'______')+(d.loteFab?'  LT '+s(d.loteFab):'');
-    T(X0,y,2,1,1,cab(l1,30)); y+=22;
-    if(d.forn){ T(X0,y,2,1,1,cab(d.forn,30)); y+=22; }
+    const forn=String(d.forn||'').split('(')[0].trim();
+    const l1=['SIF '+(d.sif?s(d.sif):'_____'), s(forn).toUpperCase(), d.loteFab?'LT '+s(d.loteFab):''].filter(Boolean).join(' - ');
+    T(X0,y,2,1,1,cab(l1,30)); y+=24;
   }
-  // alérgenos e observação
-  if(d.al.length){ for(const l of quebrarTxt('ALERG: '+s(d.al.join(', ')),30).slice(0,2)){ if(y>552) break; T(X0,y,2,1,1,l); y+=22; } }
-  for(const e of d.extras){ if(y>552) break; T(X0,y,2,1,1,cab(e,30)); y+=22; }
+  if(d.al.length){ T(X0,y,2,1,1,cab('ALERG: '+s(d.al.join(', ')),30)); y+=24; }
+  if(d.extras.length && y<=514){ T(X0,y,2,1,1,cab(d.extras.join(' - '),30)); }
   // rodapé da casa
-  c+='BAR '+X0+',580,'+(XR-X0)+',2'+R;
-  T(X0,586,2,1,1,cab('CNPJ '+d.cnpj,30));
-  T(X0,608,2,1,1,cab(enderecoCurto(d.end),30));
+  c+='BAR '+X0+',542,'+(XR-X0)+',2'+R;
+  T(X0,548,2,1,1,cab('CNPJ '+d.cnpj,30));
+  T(X0,572,2,1,1,cab(enderecoCurto(d.end),30));
   c+='PRINT 1,'+(copias||1)+R;
   return TXT(c);
 }
