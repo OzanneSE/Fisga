@@ -5,20 +5,21 @@
   "id": "fisga",
   "name": "Fisga · Peixe, brasa e vinho"
  },
- "version": "2026-12-09-v1-rascunho",
+ "version": "2026-12-09-v2-aprovado",
  "review": {
-  "status": "draft"
+  "status": "approved",
+  "by": "Fran Ozanne · liberado para a abertura, revisão do Guilherme pendente",
+  "at": "2026-12-09T20:44:52Z"
  },
  "source": {
   "file_name": "cardapio.html",
   "sha256": "92b970707ae3189a32d890268428a9f85019bcc6b4a98ead22b222c85cfc1338"
  },
  "notes": [
-  "Carta de abertura de 01/12 com os ajustes de 03 e 05/12, conforme o cardápio publicado no site.",
-  "Descrições de 15 s, influências e dicas de venda são propostas para a revisão do Guilherme.",
+  "Cardápio celular V2 de 09/12/2026, igual ao publicado no site.",
+  "Liberado pelo Fran para a equipe treinar na abertura. Frases de 15 s, influências e dicas de venda seguem em revisão com o Guilherme.",
   "Alérgenos seguem o cardápio publicado. Falta conferir com o catálogo de etiquetas e com a nutricionista.",
-  "Harmonização de vinho pendente: a carta de vinhos ainda não foi definida.",
-  "O trio de fish sliders precisa de confirmação: saiu do site em 05/12, mas ainda aparece publicado."
+  "Harmonização de vinho pendente: a carta de vinhos ainda não foi definida."
  ],
  "items": [
   {
@@ -27,7 +28,7 @@
    "service": "Carta",
    "category": "No gelo",
    "description": "Em 15 s: O clássico peruano: peixe branco do dia no leite de tigre, com abacate, e chips de banana e canchita para dar crocância.\nNa carta: Peixe branco em cubos no leite de tigre clássico, com creme de abacate, cebola roxa, dedo-de-moça, coentro, chips de banana e canchita (milho peruano tostado).\nPreço: R$ 48 · meta 72\nPorção: 140 g de peixe · 50 ml de leite de tigre · 50 g de chips de banana\nAlérgenos: peixe\nInfluência: Peru\nAtenção: Prato cru.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › No gelo › Ceviche"
+   "reference": "Cardápio do site (V2, 09/12) › No gelo › Ceviche"
   },
   {
    "id": "crudo",
@@ -35,7 +36,7 @@
    "service": "Carta",
    "category": "No gelo",
    "description": "Em 15 s: O peixe que chegou hoje, cortado na hora, só com o ponzu da casa. É o jeito mais direto de provar o frescor.\nNa carta: Peixe que chegou hoje, cortado na hora em fatias finas, com o ponzu da casa.\nPreço: R$ 52 · meta 68\nPorção: 80 g de peixe · 15 ml de ponzu\nAlérgenos: peixe, soja, glúten\nInfluência: Japão\nAtenção: Prato cru. O ponzu tem soja e glúten.\nPara vender: Saber no briefing qual é o peixe do dia.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › No gelo › Crudo do peixe do dia"
+   "reference": "Cardápio do site (V2, 09/12) › No gelo › Crudo do peixe do dia"
   },
   {
    "id": "carpaccio",
@@ -43,7 +44,7 @@
    "service": "Carta",
    "category": "No gelo",
    "description": "Em 15 s: Lâminas finas de peixe com azeite verde, limão e erva-doce; as torradas de focaccia vêm ao lado.\nNa carta: Peixe branco ou salmão em lâminas finas, citronete de azeite verde e limão, erva-doce. Torradas de focaccia ao lado.\nPreço: R$ 46 · meta 64\nPorção: 70 g de peixe · 4 torradas de focaccia\nAlérgenos: peixe, glúten\nInfluência: Itália\nAtenção: Prato cru. Saber no briefing se hoje é peixe branco ou salmão.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › No gelo › Carpaccio Fisga"
+   "reference": "Cardápio do site (V2, 09/12) › No gelo › Carpaccio Fisga"
   },
   {
    "id": "tartar",
@@ -51,7 +52,7 @@
    "service": "Carta",
    "category": "No gelo",
    "description": "Em 15 s: Atum em cubos, temperado no clássico, servido em cima do patacone: banana-da-terra verde amassada e frita.\nNa carta: Atum em cubos, preparo clássico, sobre patacone crocante.\nPreço: R$ 50 · meta 68\nPorção: gramatura a fechar na ficha\nAlérgenos: peixe, mostarda, glúten\nInfluência: América Latina (patacone)\nAtenção: Prato cru.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › No gelo › Tártar de atum no patacone"
+   "reference": "Cardápio do site (V2, 09/12) › No gelo › Tártar de atum no patacone"
   },
   {
    "id": "tiradito",
@@ -59,7 +60,7 @@
    "service": "Carta",
    "category": "No gelo",
    "description": "Em 15 s: Peixe do dia fatiado fino, banhado na hora num leite de tigre de tucupi e laranja-bahia.\nNa carta: Peixe do dia em fatias finas, banhado na hora num leite de tigre de tucupi e laranja-bahia, com caldo de peixe gelatinoso. Pimenta de cheiro, coentro e azeite verde.\nPreço: R$ 58 · meta 70\nPorção: 100 g de lombo · 60 ml de leite de tigre\nAlérgenos: peixe\nInfluência: Peru no corte, Norte do Brasil no tucupi\nAtenção: Prato cru. O leite de tigre entra na hora de servir.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › No gelo › Tiradito de tucupi"
+   "reference": "Cardápio do site (V2, 09/12) › No gelo › Tiradito de tucupi"
   },
   {
    "id": "caviar",
@@ -67,7 +68,7 @@
    "service": "Carta",
    "category": "No gelo",
    "description": "Em 15 s: Lata de 15 g no gelo, com colher de madrepérola, que não passa gosto de metal.\nNa carta: Lata de 15 g servida no gelo, com colher de madrepérola. Use como preferir.\nPreço: R$ 380\nPorção: 15 g\nAlérgenos: peixe\nInfluência: Clássico internacional\nAtenção: Produto cru.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › No gelo › Caviar de esturjão"
+   "reference": "Cardápio do site (V2, 09/12) › No gelo › Caviar de esturjão"
   },
   {
    "id": "espeto-misto",
@@ -75,7 +76,7 @@
    "service": "Carta",
    "category": "Primeiro na brasa",
    "description": "Em 15 s: Camarão, lula e polvo no mesmo espeto, sobre folha de bananeira, com um toque de aioli de sumac em cada pedaço e o vinagrete de pimenta de cheiro num potinho.\nNa carta: Camarão, lula e polvo no mesmo espeto, cortados para chegar juntos ao ponto, sobre folha de bananeira. Aioli de sumac em cada pedaço e vinagrete de pimenta de cheiro ao lado.\nPreço: R$ 54 · meta 68\nPorção: 2 camarões · 40 g de lula · 20 g de polvo\nAlérgenos: crustáceo, molusco, ovo\nInfluência: Brasa de praia, com pimenta de cheiro do Nordeste e sumac\nAtenção: O ovo vem do aioli.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Espeto misto"
+   "reference": "Cardápio do site (V2, 09/12) › Primeiro na brasa › Espeto misto"
   },
   {
    "id": "eryngii",
@@ -83,7 +84,7 @@
    "service": "Carta",
    "category": "Primeiro na brasa",
    "description": "Em 15 s: Cogumelo eryngii, carnudo, laqueado na brasa com missô, gengibre e alho. É a opção vegetariana da brasa.\nNa carta: Eryngii em rodelas grossas, laqueado na brasa com azeite de missô, gengibre e alho, sobre folha de bananeira. Raspas de limão. Vegetariano.\nPreço: R$ 38 · meta 44\nPorção: 150 g\nAlérgenos: soja\nInfluência: Japão (missô)\nAtenção: Vegetariano. O missô tem soja.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Espeto de cogumelo eryngii"
+   "reference": "Cardápio do site (V2, 09/12) › Primeiro na brasa › Espeto de cogumelo eryngii"
   },
   {
    "id": "lula-grelhada",
@@ -91,7 +92,7 @@
    "service": "Carta",
    "category": "Primeiro na brasa",
    "description": "Em 15 s: Lula inteira na brasa alta, por poucos minutos, sobre um molho cremoso de vinho branco e vermute. O gel de limão cravo corta e refresca.\nNa carta: Lula inteira, riscada, na zona mais quente da brasa por poucos minutos, sobre molho cremoso de vinho branco, vermute e tomilho. Gotas de gel de limão cravo.\nPreço: R$ 54 · meta 86\nPorção: 120 a 150 g\nAlérgenos: molusco, leite, peixe\nInfluência: França no molho, brasa de praia na lula\nAtenção: O molho leva creme e caldo de peixe.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Primeiro na brasa › Lula grelhada inteira"
+   "reference": "Cardápio do site (V2, 09/12) › Primeiro na brasa › Lula grelhada inteira"
   },
   {
    "id": "pao-camarao",
@@ -99,7 +100,7 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: Receita do Gerônimo Athuel, do Ocyá, no Rio, usada com a autorização dele. É um pão de leite com maionese de camarão defumado e camarõezinhos por cima.\nNa carta: Pão de camarão do Gerônimo Athuel, com a assinatura dele. Pão de leite recheado com maionese de óleo de camarão defumado. Por cima, camarõezinhos refogados, manteiga de camarão, alioli branco e cebolete.\nPreço: R$ 38\nPorção: 80 g de maionese de camarão · 30 g de camarão\nAlérgenos: crustáceo, glúten, leite, ovo\nInfluência: Rio de Janeiro (Ocyá)\nAtenção: Dizer sempre que a receita é do Gerônimo.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Pão de camarão e alho"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Pão de camarão e alho"
   },
   {
    "id": "camarao-frigideira",
@@ -107,7 +108,7 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: Camarão finalizado numa manteiga feita com as próprias cascas. Chega na frigideira de ferro, com pão para molhar.\nNa carta: Camarão salteado em frigideira de ferro e finalizado na manteiga feita com as próprias cascas. Sai na frigideira, com pão para molhar.\nPreço: R$ 62\nPorção: 200 g de camarão · 40 g de manteiga de camarão\nAlérgenos: crustáceo, leite, glúten\nInfluência: Aproveitamento da casa\nAtenção: Frigideira de ferro quente: avisar a mesa.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Camarão na frigideira"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Camarão na frigideira"
   },
   {
    "id": "lula-dore",
@@ -115,15 +116,15 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: O clássico do bar de praia: anéis de lula empanados na hora e fritos rápido. Vêm com limão e molho tártaro.\nNa carta: Anéis de lula passados na farinha e no ovo na hora e fritos rápido, macios e dourados. Limão e molho tártaro com picles da casa.\nPreço: R$ 54\nPorção: 150 g de lula\nAlérgenos: molusco, glúten, ovo, mostarda\nInfluência: Bar de praia brasileiro\nAtenção: Frito.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Lula à dorê"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Lula à dorê"
   },
   {
    "id": "sliders",
    "name": "Trio de fish sliders",
    "service": "Carta",
    "category": "Quentes e balcão",
-   "description": "Em 15 s: Três minissanduíches de peixe empanado no panko, no pão da casa, com creme de abacate e saladinha fresca.\nNa carta: Três minis de peixe empanado no panko, com carapau e outros peixes do dia, no pão da casa. Creme de abacate embaixo, maionese roxa de sumac e saladinha de cebola roxa, hortelã e dedo-de-moça por cima, com um fio de citronete na saída.\nPreço: R$ 48 · meta 58\nPorção: 3 × 40 g de peixe\nAlérgenos: peixe, glúten, ovo\nInfluência: Bar de praia, com panko japonês\nAtenção: CONFIRMAR: em 05/12 o slider saiu do cardápio do site, mas ainda aparece na versão publicada.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Trio de fish sliders"
+   "description": "Em 15 s: Três minissanduíches de peixe empanado no panko, no pão da casa, com creme de abacate e saladinha fresca.\nNa carta: Três minis de peixe empanado no panko, com carapau e outros peixes do dia, no pão da casa. Creme de abacate embaixo, maionese roxa de sumac e saladinha de cebola roxa, hortelã e dedo-de-moça por cima, com um fio de citronete na saída.\nPreço: R$ 48 · meta 58\nPorção: 3 × 40 g de peixe\nAlérgenos: peixe, glúten, ovo\nInfluência: Bar de praia, com panko japonês\nVinho: harmonização pendente (carta de vinhos a definir).",
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Trio de fish sliders"
   },
   {
    "id": "mexilhao",
@@ -131,7 +132,7 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: Mexilhões abertos no vinho branco com alho, manteiga e salsa. O caldo que sobra é para molhar o pão.\nNa carta: Mexilhões abertos no vinho branco com alho, manteiga e salsa. O caldo fica para o pão.\nPreço: R$ 58 · meta 68\nPorção: 500 g com casca\nAlérgenos: molusco, leite, glúten\nInfluência: França\nAtenção: Panelinha quente.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Mexilhão na panelinha"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Mexilhão na panelinha"
   },
   {
    "id": "sanduiche-polvo",
@@ -139,7 +140,7 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: Polvo na brasa no pão preto feito com tinta de lula, com aioli de sumac, tomate assado e cebola crocante.\nNa carta: Polvo na brasa no pão preto de tinta de lula, com aioli de sumac, tomate assado, rúcula e cotton onion crocante.\nPreço: R$ 58 · meta 64\nPorção: 120 g de polvo\nAlérgenos: molusco, glúten, leite, ovo, gergelim\nInfluência: Brasa da casa, com sumac\nAtenção: Tem gergelim.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Sanduíche de polvo"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Sanduíche de polvo"
   },
   {
    "id": "pele",
@@ -147,15 +148,7 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: Um crocante feito de peixe do dia com polvilho, em forma de pele, que estufa na brasa. Bom para beliscar com a bebida.\nNa carta: Crocante de peixe do dia e polvilho, em forma de pele, estufado na brasa. Pó roxo, flor de sal e limão.\nPreço: R$ 24 · meta 28\nPorção: ≈ 10 folhas\nAlérgenos: peixe\nInfluência: Aproveitamento da casa\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Pele crocante"
-  },
-  {
-   "id": "cestinha",
-   "name": "Cestinha de crocantes do mar",
-   "service": "Carta",
-   "category": "Quentes e balcão",
-   "description": "Em 15 s: Crocantes de polvo, lula e camarão estufados na brasa, cada um na forma do bicho.\nNa carta: Polvo, lula e camarão em crocantes estufados na brasa, cada um na forma do bicho: tentáculo escuro com tinta, anel branco e camarão dourado.\nPreço: preço a definir\nPorção: porção a fechar\nAlérgenos: molusco, crustáceo\nInfluência: Aproveitamento da casa\nAtenção: Porção e preço ainda a fechar.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Cestinha de crocantes do mar"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Pele crocante"
   },
   {
    "id": "croqueta",
@@ -163,7 +156,7 @@
    "service": "Carta",
    "category": "Quentes e balcão",
    "description": "Em 15 s: Quatro croquetas feitas com as aparas do peixe do dia, caldo de espinha e inhame. A casca é fina e o centro cremoso.\nNa carta: Quatro croquetas de aparas do dia, com caldo de espinha e inhame. Casca fina e crocante, centro cremoso. Alioli de sumac.\nPreço: R$ 38 · meta 46\nPorção: 4 × 30 g\nAlérgenos: peixe, glúten, ovo, leite\nInfluência: Espanha (croqueta), com aproveitamento do peixe\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Quentes e balcão › Croqueta de peixe"
+   "reference": "Cardápio do site (V2, 09/12) › Quentes e balcão › Croqueta de peixe"
   },
   {
    "id": "peixe-p",
@@ -171,7 +164,7 @@
    "service": "Carta",
    "category": "Da brasa",
    "description": "Em 15 s: Peixe do dia com a pele seca na casa, levado à brasa até a pele estalar. O P serve 1 a 2 pessoas.\nNa carta: Para 1 a 2 pessoas. Peixe do dia em banda ou filé, com pele seca na casa, na brasa até a pele estalar. Limão e azeite. Chega com guarnições sugeridas pela cozinha, vendidas à parte.\nPreço: R$ 84 · meta 88\nPorção: 350 g\nAlérgenos: peixe\nInfluência: Brasa da casa\nAtenção: Guarnições à parte.\nPara vender: Perguntar quantas pessoas vão comer: P serve 1 a 2, M serve 2 a 3, G serve 4. Avisar que as guarnições são cobradas à parte.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da brasa › Peixe na brasa P"
+   "reference": "Cardápio do site (V2, 09/12) › Da brasa › Peixe na brasa P"
   },
   {
    "id": "peixe-m",
@@ -179,7 +172,7 @@
    "service": "Carta",
    "category": "Da brasa",
    "description": "Em 15 s: O mesmo peixe da brasa, em banda ou espalmado, para 2 a 3 pessoas.\nNa carta: Para 2 a 3 pessoas. Banda ou espalmado. Mesma brasa, mesmo cuidado.\nPreço: R$ 148 · meta 156\nPorção: 550 g\nAlérgenos: peixe\nInfluência: Brasa da casa\nAtenção: Guarnições à parte.\nPara vender: Mesa de 2 a 3 pessoas. Sugerir as guarnições junto.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da brasa › Peixe na brasa M"
+   "reference": "Cardápio do site (V2, 09/12) › Da brasa › Peixe na brasa M"
   },
   {
    "id": "peixe-g",
@@ -187,7 +180,7 @@
    "service": "Carta",
    "category": "Da brasa",
    "description": "Em 15 s: O peixe espalmado, servido aberto inteiro no centro da mesa, para 4 pessoas.\nNa carta: Para 4 pessoas. Espalmado, servido inteiro aberto, para a reunião em volta do peixe.\nPreço: R$ 210 · meta 220\nPorção: 800 g\nAlérgenos: peixe\nInfluência: Brasa da casa\nAtenção: Guarnições à parte.\nPara vender: Mesa de 4 pessoas. É o prato da reunião em volta do peixe.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da brasa › Peixe na brasa G"
+   "reference": "Cardápio do site (V2, 09/12) › Da brasa › Peixe na brasa G"
   },
   {
    "id": "polvo",
@@ -195,7 +188,7 @@
    "service": "Carta",
    "category": "Da brasa",
    "description": "Em 15 s: Só a parte mais grossa e macia dos tentáculos, finalizada na brasa alta, para dividir. Combina com o purê de banana-da-terra, que é vendido à parte.\nNa carta: Só a parte grossa dos tentáculos, cozida devagar e finalizada na brasa alta sobre folha de bananeira, azeite vermelho e vinagrete de pimenta de cheiro. Purê de banana-da-terra à parte.\nPreço: R$ 145 · meta 168\nPorção: 400 g de polvo cozido\nAlérgenos: molusco\nInfluência: Brasa da casa, com pimenta de cheiro do Nordeste\nAtenção: Purê à parte.\nPara vender: É um prato para dividir. Oferecer o purê de banana-da-terra junto.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da brasa › Polvo grelhado para dividir"
+   "reference": "Cardápio do site (V2, 09/12) › Da brasa › Polvo grelhado para dividir"
   },
   {
    "id": "ancho",
@@ -203,7 +196,7 @@
    "service": "Carta",
    "category": "Da brasa",
    "description": "Em 15 s: Ancho na brasa, descansado e fatiado, com manteiga de ervas derretendo por cima. É a opção de carne da casa.\nNa carta: Corte único, ponto médio, descansado e fatiado. Manteiga de ervas derretendo por cima.\nPreço: R$ 140 · meta 145\nPorção: 260 g\nAlérgenos: leite\nInfluência: Churrasco\nAtenção: A casa serve ao ponto médio. Se o cliente pedir outro ponto, confirmar com a grelha.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da brasa › Ancho na brasa"
+   "reference": "Cardápio do site (V2, 09/12) › Da brasa › Ancho na brasa"
   },
   {
    "id": "vongole",
@@ -211,7 +204,7 @@
    "service": "Carta",
    "category": "Da panela",
    "description": "Em 15 s: Vôngole fresco aberto no alho e no vinho branco, com o espaguete terminado na panela até o molho ficar cremoso.\nNa carta: Vôngole fresco aberto no alho e vinho branco, espaguete terminado na panela até o molho emulsionar. Salsa e azeite cru.\nPreço: R$ 128 · meta 138\nPorção: 250 g de vôngole · 120 g de massa\nAlérgenos: glúten, molusco\nInfluência: Itália\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da panela › Espaguete alle vongole"
+   "reference": "Cardápio do site (V2, 09/12) › Da panela › Espaguete alle vongole"
   },
   {
    "id": "caldeirada",
@@ -219,7 +212,7 @@
    "service": "Carta",
    "category": "Da panela",
    "description": "Em 15 s: Para 2 pessoas. O filé é marcado na brasa e terminado num caldo feito com a cabeça do peixe, tomate, açafrão e vinho. Chega fervendo na panela de barro.\nNa carta: Para 2 pessoas. Filé do dia marcado na brasa, terminado num caldo rico feito com a cabeça, tomate, açafrão e vinho branco. Chega fervendo.\nPreço: R$ 230 · meta 245\nPorção: 400 g de peixe\nAlérgenos: peixe\nInfluência: Portugal e litoral brasileiro\nAtenção: Panela de barro fervendo: avisar a mesa e pôr na base.\nPara vender: Mesa de 2 pessoas.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da panela › Caldeirada na panela de barro"
+   "reference": "Cardápio do site (V2, 09/12) › Da panela › Caldeirada na panela de barro"
   },
   {
    "id": "nicoise",
@@ -227,7 +220,7 @@
    "service": "Carta",
    "category": "Da horta",
    "description": "Em 15 s: A salada clássica de Nice, com carapau ou anchova confitados no azeite, ovo, azeitona, batata e vinagrete de tangerina.\nNa carta: Carapau ou anchova confitados, ovo, azeitona preta, batata, folhas e vinagrete de tangerina.\nPreço: R$ 58 · meta 68\nPorção: 80 g de peixe\nAlérgenos: peixe, ovo, mostarda\nInfluência: França\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da horta › Salada niçoise"
+   "reference": "Cardápio do site (V2, 09/12) › Da horta › Salada niçoise"
   },
   {
    "id": "brocolis",
@@ -235,7 +228,7 @@
    "service": "Carta",
    "category": "Da horta",
    "description": "Em 15 s: Brócolis com as pontas tostadas na brasa, batatas crocantes e vinagrete de pimenta de cheiro.\nNa carta: Brócolis com as pontas tostadas na brasa, batatas crocantes e vinagrete de pimenta de cheiro.\nPreço: R$ 40 · meta 46\nPorção: 200 g de brócolis · 150 g de batata\nAlérgenos: nenhum listado no cardápio\nInfluência: Brasa da casa\nAtenção: Confirmar alérgenos com a cozinha antes de garantir.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da horta › Brócolis grelhado com batatas douradas"
+   "reference": "Cardápio do site (V2, 09/12) › Da horta › Brócolis grelhado com batatas douradas"
   },
   {
    "id": "pupunha",
@@ -243,7 +236,7 @@
    "service": "Carta",
    "category": "Da horta",
    "description": "Em 15 s: Palmito pupunha inteiro, grelhado, com manteiga de limão e ervas.\nNa carta: Pupunha inteira grelhada, manteiga de limão e ervas.\nPreço: R$ 44 · meta 54\nPorção: 250 g\nAlérgenos: leite\nInfluência: Brasil\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da horta › Palmito pupunha"
+   "reference": "Cardápio do site (V2, 09/12) › Da horta › Palmito pupunha"
   },
   {
    "id": "salada-verde",
@@ -251,7 +244,7 @@
    "service": "Carta",
    "category": "Da horta",
    "description": "Em 15 s: Alface, rúcula e agrião com vinagrete de tangerina.\nNa carta: Alface, rúcula e agrião, vinagrete de tangerina.\nPreço: R$ 36 · meta 42\nPorção: 80 g\nAlérgenos: mostarda\nInfluência: Casa\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Da horta › Salada verde"
+   "reference": "Cardápio do site (V2, 09/12) › Da horta › Salada verde"
   },
   {
    "id": "pure-banana",
@@ -259,7 +252,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Banana-da-terra assada na casca e batida com caldo de peixe. É o acompanhamento que a cozinha mais indica com o polvo e o peixe.\nNa carta: Banana assada na casca, batida com caldo de peixe e azeite vermelho.\nPreço: R$ 34\nPorção: 200 g\nAlérgenos: peixe\nInfluência: Nordeste\nAtenção: Tem peixe: não é vegetariano.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Purê de banana-da-terra"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Purê de banana-da-terra"
   },
   {
    "id": "arroz-verde",
@@ -267,7 +260,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Arroz carnaroli cremoso, verde de brócolis e ervas, feito com caldo de peixe.\nNa carta: Carnaroli com pipián verde de brócolis e ervas, caldo de peixe, manteiga e leite de tigre.\nPreço: R$ 36\nPorção: 180 g de arroz\nAlérgenos: peixe, leite, glúten\nInfluência: Casa\nAtenção: Tem peixe: não é vegetariano.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Arroz verde"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Arroz verde"
   },
   {
    "id": "arroz-laranja",
@@ -275,7 +268,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Arroz carnaroli cremoso com creme de moqueca e caldo de peixe.\nNa carta: Carnaroli com creme de moqueca, caldo de peixe e vinagrete de pimenta de cheiro.\nPreço: R$ 36\nPorção: 180 g de arroz\nAlérgenos: peixe, glúten\nInfluência: Bahia (moqueca)\nAtenção: Tem peixe: não é vegetariano.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Arroz laranja"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Arroz laranja"
   },
   {
    "id": "farofa",
@@ -283,7 +276,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Farofa de cebola caramelizada com dendê e manteiga.\nNa carta: Cebola caramelizada, dendê e manteiga, farinha torrada.\nPreço: R$ 24\nPorção: 80 g\nAlérgenos: leite\nInfluência: Bahia (dendê)\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Farofa de cebola e dendê"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Farofa de cebola e dendê"
   },
   {
    "id": "batata-frita",
@@ -291,7 +284,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Batata frita duas vezes, para ficar crocante por fora.\nNa carta: Dupla fritura.\nPreço: R$ 34\nPorção: ≈ 180 g\nAlérgenos: nenhum listado no cardápio\nInfluência: Clássico\nAtenção: Frito. Confirmar a fritadeira com a cozinha antes de garantir que não tem alérgenos.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Batata frita"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Batata frita"
   },
   {
    "id": "arroz-branco",
@@ -299,7 +292,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Arroz branco soltinho.\nNa carta: Soltinho.\nPreço: R$ 26\nPorção: 180 g\nAlérgenos: nenhum listado no cardápio\nInfluência: Clássico\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Arroz branco"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Arroz branco"
   },
   {
    "id": "pure-batata",
@@ -307,7 +300,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Purê de batata com manteiga e leite.\nNa carta: Batata, manteiga e leite.\nPreço: R$ 32\nPorção: 200 g\nAlérgenos: leite\nInfluência: Clássico\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Purê de batata"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Purê de batata"
   },
   {
    "id": "legumes",
@@ -315,7 +308,7 @@
    "service": "Carta",
    "category": "Para acompanhar",
    "description": "Em 15 s: Legumes da estação feitos na brasa.\nNa carta: Da estação, na brasa.\nPreço: R$ 38\nPorção: 200 g\nAlérgenos: nenhum listado no cardápio\nInfluência: Brasa da casa\nAtenção: Saber no briefing quais legumes estão no dia.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Para acompanhar › Legumes grelhados"
+   "reference": "Cardápio do site (V2, 09/12) › Para acompanhar › Legumes grelhados"
   },
   {
    "id": "pudim",
@@ -323,7 +316,7 @@
    "service": "Carta",
    "category": "Doces",
    "description": "Em 15 s: Pudim com caramelo escuro, feito na casa todos os dias.\nNa carta: Caramelo escuro, feito na casa todos os dias.\nPreço: R$ 34 · meta 38\nPorção: 1 fatia\nAlérgenos: leite, ovo\nInfluência: Brasil\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Doces › Pudim de leite queimado"
+   "reference": "Cardápio do site (V2, 09/12) › Doces › Pudim de leite queimado"
   },
   {
    "id": "sorbet",
@@ -331,7 +324,7 @@
    "service": "Carta",
    "category": "Doces",
    "description": "Em 15 s: Sorbet de limão siciliano, finalizado com azeite e flor de sal.\nNa carta: Azeite e flor de sal.\nPreço: R$ 30 · meta 34\nPorção: 100 g\nAlérgenos: nenhum listado no cardápio\nInfluência: Itália\nAtenção: Confirmar alérgenos com a cozinha antes de garantir.\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Doces › Sorbet de limão siciliano"
+   "reference": "Cardápio do site (V2, 09/12) › Doces › Sorbet de limão siciliano"
   },
   {
    "id": "namelaka",
@@ -339,7 +332,7 @@
    "service": "Carta",
    "category": "Doces",
    "description": "Em 15 s: Creme de chocolate bem aerado, com laranja e uma telha crocante de cacau.\nNa carta: Creme de chocolate aerado, confit de laranja e tuile de cacau.\nPreço: R$ 38 · meta 42\nPorção: 1 porção\nAlérgenos: leite, glúten, ovo\nInfluência: Confeitaria japonesa (namelaka)\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Doces › Namelaka de chocolate"
+   "reference": "Cardápio do site (V2, 09/12) › Doces › Namelaka de chocolate"
   },
   {
    "id": "banana-brasa",
@@ -347,7 +340,7 @@
    "service": "Carta",
    "category": "Doces",
    "description": "Em 15 s: Banana-da-terra assada na casca, com queijo coalho derretido e melaço de cana.\nNa carta: Assada na casca, queijo coalho derretido e melaço de cana.\nPreço: R$ 32 · meta 36\nPorção: 1 banana\nAlérgenos: leite\nInfluência: Nordeste\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Doces › Banana-da-terra na brasa"
+   "reference": "Cardápio do site (V2, 09/12) › Doces › Banana-da-terra na brasa"
   },
   {
    "id": "merengue",
@@ -355,7 +348,7 @@
    "service": "Carta",
    "category": "Doces",
    "description": "Em 15 s: Um disco fino de merengue de maracujá que o cliente quebra na mesa, com creme de chocolate branco e manjericão, manga e calda de cajá com cachaça.\nNa carta: Merengue de maracujá, creme de chocolate branco e manjericão, calda de cajá, manga e cachaça.\nPreço: R$ 38\nPorção: 1 porção\nAlérgenos: ovo, leite, álcool\nInfluência: Frutas do Nordeste\nAtenção: Tem álcool (cachaça).\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Doces › Merengue de verão"
+   "reference": "Cardápio do site (V2, 09/12) › Doces › Merengue de verão"
   },
   {
    "id": "ilha",
@@ -363,7 +356,7 @@
    "service": "Carta",
    "category": "Doces",
    "description": "Em 15 s: Pudim de clara com caramelo, sobre creme inglês de limão e canela.\nNa carta: Pudim de clara com caramelo sobre creme inglês de limão e canela.\nPreço: R$ 38\nPorção: 1 porção\nAlérgenos: ovo, leite\nInfluência: França\nVinho: harmonização pendente (carta de vinhos a definir).",
-   "reference": "Cardápio de abertura (site, 06/12) › Doces › Ilha flutuante"
+   "reference": "Cardápio do site (V2, 09/12) › Doces › Ilha flutuante"
   },
   {
    "id": "ex-regra",
@@ -371,7 +364,7 @@
    "service": "Executivo",
    "category": "Almoço executivo",
    "description": "Terça a sexta, no almoço. R$ 100 por pessoa, com entrada, prato, sobremesa, bebida e serviço, do soft opening até 10/02/2027. Depois de 10/02, o preço passa a seguir a escala da proteína. Uma escolha em cada etapa. Boas-vindas: caldo de peixe.",
-   "reference": "Cardápio de abertura (site, 06/12) › Almoço executivo"
+   "reference": "Cardápio do site (V2, 09/12) › Almoço executivo"
   },
   {
    "id": "ex-entradas",
@@ -379,7 +372,7 @@
    "service": "Executivo",
    "category": "Almoço executivo",
    "description": "Croquete de peixe · mini ceviche com chips · mini tártar de atum com torrada. Atenção: o mini ceviche e o mini tártar são crus.",
-   "reference": "Cardápio de abertura (site, 06/12) › Almoço executivo"
+   "reference": "Cardápio do site (V2, 09/12) › Almoço executivo"
   },
   {
    "id": "ex-principais",
@@ -387,7 +380,7 @@
    "service": "Executivo",
    "category": "Almoço executivo",
    "description": "Frango com salada, arroz verde e batatas coradas · meio ancho com arroz, salada e purê de batata · tataki de atum com vinagrete de feijão-verde e purê de banana · arroz do mar (carnaroli, frutos do mar, creme de pimentões e bisque de camarão) · rigatoni com fonduta de queijo e cogumelos (vegetariano). Atenção: o arroz do mar leva crustáceo; o arroz verde leva caldo de peixe.",
-   "reference": "Cardápio de abertura (site, 06/12) › Almoço executivo"
+   "reference": "Cardápio do site (V2, 09/12) › Almoço executivo"
   },
   {
    "id": "ex-sobremesas",
@@ -395,7 +388,7 @@
    "service": "Executivo",
    "category": "Almoço executivo",
    "description": "Ilha flutuante · mini pudim · cookie de frutas vermelhas · fruta do dia.",
-   "reference": "Cardápio de abertura (site, 06/12) › Almoço executivo"
+   "reference": "Cardápio do site (V2, 09/12) › Almoço executivo"
   },
   {
    "id": "glossario",
@@ -403,7 +396,7 @@
    "service": "Consulta",
    "category": "Glossário",
    "description": "Folha de bananeira: Vai embaixo do espeto, do polvo e do peixe. Passa pela brasa antes e perfuma o prato. Não é para comer.\nLimão cravo: Limão de casca laranja e perfume forte. Na casa, em gel, sobre a lula grelhada.\nVermute: Vinho aromatizado com ervas. Na casa, cozido no molho da lula.\nAioli / alioli: Emulsão de alho e azeite, cremosa como uma maionese. Na casa: aioli de sumac e alioli branco.\nBanda: Metade do peixe, cortada no sentido do comprimento, com pele.\nBisque: Caldo encorpado feito com as cascas e cabeças de camarão.\nCanchita: Milho peruano tostado e crocante.\nCarnaroli: Arroz italiano de grão médio, que fica cremoso e firme.\nCeviche: Prato peruano de peixe cru em cubos no leite de tigre.\nCitronete: Molho de azeite com limão. Na casa: azeite verde e limão.\nConfit: Cozido devagar, imerso em gordura, em temperatura baixa.\nCoalho: Queijo do Nordeste que derrete sem escorrer, bom para a brasa.\nCrudo: Peixe cru fatiado, temperado de leve na hora.\nDendê: Azeite de palma, vermelho, da cozinha baiana.\nEspalmado: Peixe aberto pelas costas ou pela barriga e servido aberto, como um livro.\nEryngii: Cogumelo de talo grosso e carnudo, firme na brasa.\nFonduta: Molho de queijo derretido, cremoso.\nLeite de tigre: Caldo ácido do ceviche: limão, sal, pimenta e o suco do próprio peixe.\nMissô: Pasta japonesa de soja fermentada. Contém soja.\nMoqueca (creme de): Base de leite de coco, dendê, tomate e pimentões, da cozinha baiana. CONFIRMAR a composição com a cozinha.\nNamelaka: Técnica de creme de chocolate bem macio. A palavra é japonesa e quer dizer cremoso.\nPanko: Farinha de pão japonesa, que deixa o empanado mais leve e crocante.\nPatacone: Banana-da-terra verde, frita, amassada e frita de novo, até ficar crocante.\nPimenta de cheiro: Pimenta aromática do Norte e do Nordeste, de pouca ardência.\nPipián verde: Molho verde mexicano engrossado com semente de abóbora. Na casa: de brócolis, semente de abóbora e ervas.\nPolvilho: Fécula da mandioca. Dá a textura crocante e estufada.\nPonzu: Molho japonês cítrico com shoyu. Contém soja e glúten.\nSumac: Fruto seco e moído, vermelho e azedinho, do Oriente Médio.\nTataki: Peixe selado rapidamente por fora e cru por dentro, fatiado.\nTiradito: Prato peruano de peixe cru em fatias finas, banhado na hora.\nTucupi: Caldo amarelo da mandioca brava, do Norte. Só se usa depois de bem fervido.",
-   "reference": "Glossário do salão (rascunho de 06/12)"
+   "reference": "Glossário do salão (versão de 09/12)"
   }
  ],
  "protocols": [
@@ -411,79 +404,79 @@
    "id": "p-acolhida",
    "name": "Acolhida e caldo de cortesia",
    "description": "Cada comensal recebe cerca de 120 ml de caldo de peixe, por cortesia da casa, logo depois de sentar. Ao servir, apresentar: caldo feito com as espinhas e cabeças do peixe do dia.\nSituação: decidido 05/12 (caldo); apresentação é proposta.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-peixe-dia",
    "name": "Peixe do dia e lousa",
    "description": "Antes de cada turno, saber quais peixes chegaram, o que sobra de cada um e qual vai no crudo e no carpaccio. Quando um peixe acabar, risca-se a lousa na hora e todo o salão é avisado. Nunca vender um peixe que já acabou.\nSituação: proposta.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-tamanhos",
    "name": "Venda do peixe na brasa",
    "description": "Primeiro perguntar quantas pessoas vão comer. O P serve 1 a 2 pessoas (350 g), o M serve 2 a 3 (550 g) e o G serve 4 (800 g). O peixe vem em banda, filé ou espalmado, nunca inteiro fechado. A cozinha sugere guarnições, que são cobradas à parte. Avisar o cliente disso antes de fechar o pedido.\nSituação: decidido (tamanhos e guarnição à parte).",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-alergenos",
    "name": "Alérgenos",
    "description": "Em toda mesa, perguntar se alguém tem alergia ou restrição. Nunca garantir de cabeça: na dúvida, confirmar com a cozinha antes de anotar. A lista oficial de alérgenos da casa é a mesma das etiquetas da cozinha. Atenção aos alérgenos escondidos: ovo nos aiolis, peixe no purê de banana e nos arrozes, soja e glúten no ponzu e gergelim no sanduíche de polvo.\nSituação: proposta (lista ainda a conferir com a nutricionista).",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-cru",
    "name": "Pratos crus",
    "description": "São crus o ceviche, o crudo, o carpaccio, o tártar de atum, o tiradito, o caviar e, no executivo, o mini ceviche e o mini tártar. Avisar ao servir. Se alguém da mesa perguntar sobre gestantes, crianças pequenas ou pessoas com imunidade baixa, indicar pratos cozidos. Aviso definitivo a validar com o RT e a nutricionista.\nSituação: proposta.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-quentes",
    "name": "Barro e ferro quentes",
    "description": "A caldeirada chega fervendo na panela de barro, o camarão na frigideira de ferro e o mexilhão na panelinha. Levar com pegador, apoiar na base, avisar a mesa e não deixar a peça perto de criança.\nSituação: proposta.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-ordem",
    "name": "Ordem de saída",
    "description": "Sugestão de ordem: primeiro os pratos do gelo, depois o primeiro na brasa e os quentes, em seguida a brasa e a panela com as guarnições, e por fim os doces. Combinar com a mesa se ela quiser tudo junto.\nSituação: proposta.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-executivo",
    "name": "Almoço executivo",
    "description": "De terça a sexta, no almoço. Custa R$ 100 por pessoa, com entrada, prato, sobremesa, bebida e serviço, do soft opening até 10/02/2027. A mesa escolhe uma opção em cada etapa e começa com o caldo de boas-vindas.\nSituação: decidido 03/12.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-origem",
    "name": "Origem e crédito",
    "description": "O peixe chega inteiro, com cabeça e olhos, pelo barco do sócio de pescados da casa, sem intermediário. O pão de camarão e alho é receita do Gerônimo Athuel, do Ocyá, no Rio, e entra com a assinatura dele. A filosofia de aproveitar o peixe inteiro, com vários destinos, também vem dele. Contar isso com orgulho e sem exagero.\nSituação: decidido (crédito e origem).",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-fritos",
    "name": "Fritura compartilhada",
    "description": "Se a fritadeira for a mesma para peixe, crustáceo e molusco, qualquer frito pode ter traços desses alérgenos. Para um cliente alérgico, sempre confirmar com a cozinha antes de servir um frito.\nSituação: proposta (confirmar com a cozinha).",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-briefing-dia",
    "name": "Briefing diário · pauta fixa",
    "description": "Conduzido pelo Guilherme, em 10 minutos, antes de cada turno. Pauta: 1) o que acabou ou está em falta; 2) os peixes do dia e quantos de cada tamanho saem; 3) o que vender hoje; 4) reservas, aniversários e alérgenos já avisados; 5) recado dos donos; 6) um prato provado e contado em voz alta por alguém da equipe, em 15 segundos.\nSituação: proposta (horários a definir).",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-briefing-semana",
    "name": "Briefing semanal · pauta fixa",
    "description": "Conduzido pelo Guilherme, em 30 minutos, na terça antes do almoço (a segunda é folga geral). Pauta: 1) números da semana, com ticket médio e guarnições por peixe; 2) reclamações e elogios; 3) mudanças de carta e de preço; 4) treino de um tema; 5) quem se destacou na semana; 6) resultado do treino no app.\nSituação: proposta.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   },
   {
    "id": "p-vinho",
    "name": "Vinho",
    "description": "A carta de vinhos ainda não foi definida. Até lá, a harmonização fica em branco no treino.\nSituação: pendente.",
-   "reference": "Guia do garçom do Fisga (rascunho de 06/12)"
+   "reference": "Guia do garçom do Fisga (versão de 09/12)"
   }
  ],
  "questions": [
@@ -502,8 +495,8 @@
    "source_item_ids": [
     "tiradito"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q02",
@@ -520,8 +513,8 @@
    "source_item_ids": [
     "peixe-m"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-tamanhos"
    ]
@@ -540,8 +533,8 @@
    "source_item_ids": [
     "peixe-g"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-tamanhos"
    ]
@@ -561,8 +554,8 @@
    "source_item_ids": [
     "pao-camarao"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-origem"
    ]
@@ -582,8 +575,8 @@
    "source_item_ids": [
     "crudo"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-alergenos"
    ]
@@ -604,8 +597,8 @@
     "pure-batata",
     "pure-banana"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q07",
@@ -622,8 +615,8 @@
    "source_item_ids": [
     "eryngii"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q08",
@@ -640,8 +633,8 @@
    "source_item_ids": [
     "tartar"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-cru"
    ]
@@ -661,8 +654,8 @@
    "source_item_ids": [
     "caldeirada"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-quentes"
    ]
@@ -681,8 +674,8 @@
    "source_item_ids": [
     "caldeirada"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q11",
@@ -699,8 +692,8 @@
    "source_item_ids": [
     "peixe-p"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q12",
@@ -717,8 +710,8 @@
    "source_item_ids": [
     "polvo"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q13",
@@ -735,8 +728,8 @@
    "source_item_ids": [
     "espeto-misto"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-alergenos"
    ]
@@ -756,8 +749,8 @@
    "source_item_ids": [
     "sanduiche-polvo"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-alergenos"
    ]
@@ -777,8 +770,8 @@
    "source_item_ids": [
     "croqueta"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q16",
@@ -795,8 +788,8 @@
    "source_item_ids": [
     "tiradito"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q17",
@@ -813,8 +806,8 @@
    "source_item_ids": [
     "tartar"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q18",
@@ -829,8 +822,8 @@
    "correct_index": 1,
    "explanation": "Do soft opening até 10/02/2027, o executivo custa R$ 100 com tudo incluído.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-executivo"
    ]
@@ -848,8 +841,8 @@
    "correct_index": 0,
    "explanation": "O arroz do mar leva frutos do mar e bisque de camarão.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-executivo",
     "p-alergenos"
@@ -868,8 +861,8 @@
    "correct_index": 0,
    "explanation": "A cortesia da casa é um caldo de peixe de cerca de 120 ml para cada comensal.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-acolhida"
    ]
@@ -889,8 +882,8 @@
    "source_item_ids": [
     "batata-frita"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-fritos",
     "p-alergenos"
@@ -909,8 +902,8 @@
    "correct_index": 1,
    "explanation": "Lousa desatualizada vira reclamação. Riscou na hora, todo o salão fica sabendo.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-peixe-dia"
    ]
@@ -930,8 +923,8 @@
    "source_item_ids": [
     "ceviche"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q24",
@@ -948,8 +941,8 @@
    "source_item_ids": [
     "merengue"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q25",
@@ -966,8 +959,8 @@
    "source_item_ids": [
     "camarao-frigideira"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q26",
@@ -984,8 +977,8 @@
    "source_item_ids": [
     "ancho"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q27",
@@ -1002,8 +995,8 @@
    "source_item_ids": [
     "carpaccio"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-cru"
    ]
@@ -1023,8 +1016,8 @@
    "source_item_ids": [
     "mexilhao"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q29",
@@ -1041,8 +1034,8 @@
    "source_item_ids": [
     "espeto-misto"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q30",
@@ -1057,8 +1050,8 @@
    "correct_index": 0,
    "explanation": "A pauta fixa começa pelo que acabou ou está em falta, seguido pelos peixes do dia.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-briefing-dia"
    ]
@@ -1076,8 +1069,8 @@
    "correct_index": 0,
    "explanation": "O Guilherme conduz os briefings e aprova o treinamento.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-briefing-dia",
     "p-briefing-semana"
@@ -1098,8 +1091,8 @@
    "source_item_ids": [
     "arroz-laranja"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q33",
@@ -1116,8 +1109,8 @@
    "source_item_ids": [
     "crudo"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q34",
@@ -1132,8 +1125,8 @@
    "correct_index": 0,
    "explanation": "Chegar inteiro, com cabeça e olhos, é o que atesta o frescor. O peixe vem sem intermediário.",
    "source_item_ids": [],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-origem"
    ]
@@ -1153,8 +1146,8 @@
    "source_item_ids": [
     "banana-brasa"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q36",
@@ -1171,8 +1164,8 @@
    "source_item_ids": [
     "polvo"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q37",
@@ -1189,8 +1182,8 @@
    "source_item_ids": [
     "espeto-misto"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q38",
@@ -1207,8 +1200,8 @@
    "source_item_ids": [
     "lula-grelhada"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q39",
@@ -1225,8 +1218,8 @@
    "source_item_ids": [
     "lula-grelhada"
    ],
-   "status": "draft",
-   "active": false,
+   "status": "approved",
+   "active": true,
    "source_protocol_ids": [
     "p-alergenos"
    ]
@@ -1246,8 +1239,8 @@
    "source_item_ids": [
     "polvo"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   },
   {
    "id": "q41",
@@ -1265,8 +1258,8 @@
     "espeto-misto",
     "polvo"
    ],
-   "status": "draft",
-   "active": false
+   "status": "approved",
+   "active": true
   }
  ]
 }

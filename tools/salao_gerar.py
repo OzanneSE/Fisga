@@ -11,8 +11,11 @@ import salao_dados as D
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 aprovador = None
+liberado = '--liberar' in sys.argv
 if '--aprovar' in sys.argv:
     aprovador = sys.argv[sys.argv.index('--aprovar') + 1]
+elif liberado:
+    aprovador = 'Fran Ozanne · liberado para a abertura, revisão do Guilherme pendente'
 
 fonte = os.path.join(RAIZ, 'cardapio.html')
 sha = hashlib.sha256(open(fonte, 'rb').read()).hexdigest()
@@ -27,14 +30,14 @@ def texto_prato(p):
     return "\n".join(linhas)
 
 items = [{"id": p[0], "name": p[2], "service": "Carta", "category": p[1],
-          "description": texto_prato(p), "reference": f"Cardápio de abertura (site, 06/12) › {p[1]} › {p[2]}"} for p in D.PRATOS]
+          "description": texto_prato(p), "reference": f"Cardápio do site (V2, 09/12) › {p[1]} › {p[2]}"} for p in D.PRATOS]
 items += [{"id": e[0], "name": e[1], "service": "Executivo", "category": "Almoço executivo",
-           "description": e[2], "reference": "Cardápio de abertura (site, 06/12) › Almoço executivo"} for e in D.EXECUTIVO]
+           "description": e[2], "reference": "Cardápio do site (V2, 09/12) › Almoço executivo"} for e in D.EXECUTIVO]
 gl = "\n".join(f"{t}: {x}" for t, x in D.GLOSSARIO)
 items.append({"id": "glossario", "name": "Glossário da casa", "service": "Consulta", "category": "Glossário",
-              "description": gl, "reference": "Glossário do salão (rascunho de 06/12)"})
+              "description": gl, "reference": "Glossário do salão (versão de 09/12)"})
 protocols = [{"id": p[0], "name": p[1], "description": f"{p[2]}\nSituação: {p[3]}.",
-              "reference": "Guia do garçom do Fisga (rascunho de 06/12)"} for p in D.PROTOCOLOS]
+              "reference": "Guia do garçom do Fisga (versão de 09/12)"} for p in D.PROTOCOLOS]
 
 ok = aprovador is not None
 questions = []
@@ -52,11 +55,10 @@ pacote = {"format": "npl-manual", "schema_version": 1,
           "restaurant": {"id": "fisga", "name": "Fisga · Peixe, brasa e vinho"},
           "version": versao, "review": review,
           "source": {"file_name": "cardapio.html", "sha256": sha},
-          "notes": ["Carta de abertura de 01/12 com os ajustes de 03 e 05/12, conforme o cardápio publicado no site.",
-                    "Descrições de 15 s, influências e dicas de venda são propostas para a revisão do Guilherme.",
+          "notes": ["Cardápio celular V2 de 09/12/2026, igual ao publicado no site.",
+                    "Liberado pelo Fran para a equipe treinar na abertura. Frases de 15 s, influências e dicas de venda seguem em revisão com o Guilherme." if liberado else "Descrições de 15 s, influências e dicas de venda são propostas para a revisão do Guilherme.",
                     "Alérgenos seguem o cardápio publicado. Falta conferir com o catálogo de etiquetas e com a nutricionista.",
-                    "Harmonização de vinho pendente: a carta de vinhos ainda não foi definida.",
-                    "O trio de fish sliders precisa de confirmação: saiu do site em 05/12, mas ainda aparece publicado."],
+                    "Harmonização de vinho pendente: a carta de vinhos ainda não foi definida."],
           "items": items, "protocols": protocols, "questions": questions}
 os.makedirs(os.path.join(RAIZ, 'admin', 'treino'), exist_ok=True)
 json.dump(pacote, open(os.path.join(RAIZ, 'admin', 'treino', 'pacote_fisga.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -88,7 +90,7 @@ def perg(q):
     li = ''.join(f'<li{" class=ok" if i == ci else ""}>{e(o)}</li>' for i, o in enumerate(opts))
     return f'<details class="item"><summary><b>{qid[1:]}.</b> {e(prompt)} <span class="tag">{comp}</span></summary><ol type="A">{li}</ol><div class="desc">{e(expl)}</div></details>'
 pergs = f'<section><h3>PERGUNTAS DO TREINO · {len(D.PERGUNTAS)}</h3>' + ''.join(perg(q) for q in D.PERGUNTAS) + '</section>'
-estado = f'APROVADO por {e(aprovador)}' if ok else 'RASCUNHO para aprovação do Guilherme'
+estado = 'LIBERADO PARA TREINO · REVISÃO DO GUILHERME PENDENTE' if liberado else f'APROVADO por {e(aprovador)}' if ok else 'RASCUNHO para aprovação do Guilherme'
 
 pagina = f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

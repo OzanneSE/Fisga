@@ -1,9 +1,9 @@
 # Fisga · Salão · fonte única
 # Daqui saem o cardápio expandido (admin/salao.html) e o pacote do app de treino (admin/treino/pacote_fisga.json).
-# Base: cardápio publicado em cardapio.html (carta de 01/12 com ajustes de 03/12 e 05/12).
+# Base: cardápio publicado em cardapio.html (cardápio celular V2 de 09/12/2026).
 # Tudo em RASCUNHO até a aprovação do Guilherme. "pitch", "infl" e "vender" são sugestões do assistente para revisão.
 
-VERSAO = "2026-12-09-v1"
+VERSAO = "2026-12-09-v2"
 
 # (id, seção, nome, preço, descrição da carta, porção, alérgenos, pitch 15 s, influência, atenção, vender)
 PRATOS = [
@@ -74,7 +74,7 @@ PRATOS = [
  "Três minis de peixe empanado no panko, com carapau e outros peixes do dia, no pão da casa. Creme de abacate embaixo, maionese roxa de sumac e saladinha de cebola roxa, hortelã e dedo-de-moça por cima, com um fio de citronete na saída.",
  "3 × 40 g de peixe","peixe, glúten, ovo",
  "Três minissanduíches de peixe empanado no panko, no pão da casa, com creme de abacate e saladinha fresca.",
- "Bar de praia, com panko japonês","CONFIRMAR: em 05/12 o slider saiu do cardápio do site, mas ainda aparece na versão publicada.",""),
+ "Bar de praia, com panko japonês","",""),
 ("mexilhao","Quentes e balcão","Mexilhão na panelinha","R$ 58 · meta 68",
  "Mexilhões abertos no vinho branco com alho, manteiga e salsa. O caldo fica para o pão.",
  "500 g com casca","molusco, leite, glúten",
@@ -90,11 +90,6 @@ PRATOS = [
  "≈ 10 folhas","peixe",
  "Um crocante feito de peixe do dia com polvilho, em forma de pele, que estufa na brasa. Bom para beliscar com a bebida.",
  "Aproveitamento da casa","",""),
-("cestinha","Quentes e balcão","Cestinha de crocantes do mar","preço a definir",
- "Polvo, lula e camarão em crocantes estufados na brasa, cada um na forma do bicho: tentáculo escuro com tinta, anel branco e camarão dourado.",
- "porção a fechar","molusco, crustáceo",
- "Crocantes de polvo, lula e camarão estufados na brasa, cada um na forma do bicho.",
- "Aproveitamento da casa","Porção e preço ainda a fechar.",""),
 ("croqueta","Quentes e balcão","Croqueta de peixe","R$ 38 · meta 46",
  "Quatro croquetas de aparas do dia, com caldo de espinha e inhame. Casca fina e crocante, centro cremoso. Alioli de sumac.",
  "4 × 30 g","peixe, glúten, ovo, leite",
