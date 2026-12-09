@@ -679,22 +679,17 @@ function desenhar(cv, d, escala){
   const ctx=cv.getContext('2d'); ctx.setTransform(escala,0,0,escala,0,0);
   ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#000'; ctx.textBaseline='alphabetic';
 
-  // 1. topo
-  ctx.fillRect(0,0,W,46);
-  ctx.fillStyle='#fff'; f(ctx,800,32); ctx.textAlign='left'; ctx.fillText(d.casa.split('').join(String.fromCharCode(8202)), M+2, 35);
-  f(ctx,700,22); ctx.textAlign='right'; ctx.fillText(d.topo, W-M, 32);
-  ctx.fillStyle='#000';
-
-  // 2. armazenamento
-  f(ctx,800,24); ctx.textAlign='left'; ctx.fillText(d.store, M, 76);
-  const ws=ctx.measureText(d.store).width; f(ctx,500,20); ctx.fillText('  '+d.faixa, M+ws, 76);
+  // 1. topo (sem cabeçalho): tipo · armazenamento
+  f(ctx,800,22); ctx.textAlign='left'; ctx.fillText(d.topo+' · '+d.store, M, 26);
+  { const w0=ctx.measureText(d.topo+' · '+d.store).width; f(ctx,500,18); ctx.fillText('  '+d.faixa, M+w0, 26); }
+  ctx.fillRect(M,36,W-2*M,2);
 
   // 3. nome
   const nome = d.nome || 'Escolha o produto';
   let tam=74, ls;
-  for(; tam>=30; tam-=2){ f(ctx,800,tam); ls=quebrar(ctx,nome,W-2*M); const lh=tam*0.98; if(ls.length<=3 && ls.length*lh<=176 && ls.every(l=>ctx.measureText(l).width<=W-2*M)) break; }
+  for(tam=86; tam>=30; tam-=2){ f(ctx,800,tam); ls=quebrar(ctx,nome,W-2*M); const lh=tam*0.98; if(ls.length<=3 && ls.length*lh<=226 && ls.every(l=>ctx.measureText(l).width<=W-2*M)) break; }
   if(!ls) ls=[nome];
-  const lh=tam*0.98; let y=92+Math.max(0,(176-ls.length*lh)/2)+tam*0.8;
+  const lh=tam*0.98; let y=44+Math.max(0,(226-ls.length*lh)/2)+tam*0.8;
   ctx.textAlign='left'; if(!d.nome) ctx.fillStyle='#999';
   for(const l of ls.slice(0,3)){ ctx.fillText(l, M, y); y+=lh; }
   ctx.fillStyle='#000';
@@ -743,7 +738,7 @@ function desenhar(cv, d, escala){
   for(const e of d.extras){ for(const l of quebrar(ctx,e,rw)){ if(yy>586) break; ctx.fillText(l, rx, yy); yy+=17; } }
   // rodapé da casa
   ctx.fillRect(M,594,W-2*M,2);
-  { const t1=(d.razao||'')+' · CNPJ '+(d.cnpj||''); caber(ctx,t1,700,15,W-2*M,9); ctx.fillText(t1, M, 612);
+  { const t1=(d.casa||'FISGA')+' · '+(d.razao||'')+' · CNPJ '+(d.cnpj||''); caber(ctx,t1,700,15,W-2*M,9); ctx.fillText(t1, M, 612);
     const t2=d.end||''; caber(ctx,t2,500,14,W-2*M,9); ctx.fillText(t2, M, 630); }
 }
 function caber(ctx, t, peso, tam, w, min){ while(tam>(min||14)){ f(ctx,peso,tam); if(ctx.measureText(t).width<=w) return tam; tam-=2; } return tam; }
@@ -886,43 +881,42 @@ function tsplTexto(d, copias){
   const cab=(t,max)=>s(t).slice(0,max);
   const T=(x,y,f,mx,my,t)=>{ c+='TEXT '+x+','+y+',"'+f+'",0,'+mx+','+my+',"'+t+'"'+R; };
   let c=cabTSPL(), y;
-  // ajuste 09/12 (XD210/PT-260): topo desce 8, nome com linhas mais juntas, rodapé com linhas de 24 e fim em ~590
-  T(X0,14,3,2,2,cab(d.casa,8));
-  const topo=cab(d.topo,12); T(dir(topo),24,2,1,1,topo);
-  c+='BAR '+X0+',58,'+(XR-X0)+',3'+R;
-  T(X0,64,2,1,1,cab(d.store+' '+d.faixa,30));
+  // ajuste 09/12 (2): sem cabeçalho; topo = tipo e armazenamento; FISGA pequeno no rodapé; tudo termina em ~566
+  const faixaCurta = d.store==='CONGELADO' ? '-18 oC' : s(d.faixa);
+  T(X0,10,2,1,1,cab(d.topo+' - '+d.store+' '+faixaCurta,30));
+  c+='BAR '+X0+',36,'+(XR-X0)+',3'+R;
   // nome: 15 caracteres por linha, até 3 linhas
-  const ls=quebrarTxt(s(d.nome),15).slice(0,3); y=92+Math.floor((168-ls.length*56)/2);
+  const ls=quebrarTxt(s(d.nome),15).slice(0,3); y=44+Math.floor((168-ls.length*56)/2);
   for(const l of ls){ T(X0,y,3,2,3,l); y+=56; }
-  c+='BAR '+X0+',262,'+(XR-X0)+',3'+R;
+  c+='BAR '+X0+',214,'+(XR-X0)+',3'+R;
   // peso e lote
-  if(d.peso) T(X0,268,3,2,2,cab(d.peso,8));
-  const lote=cab(d.lote,15); T(dir(lote),280,2,1,1,lote);
-  c+='BAR '+X0+',312,'+(XR-X0)+',2'+R;
+  if(d.peso) T(X0,220,3,2,2,cab(d.peso,8));
+  const lote=cab(d.lote,15); T(dir(lote),232,2,1,1,lote);
+  c+='BAR '+X0+',264,'+(XR-X0)+',2'+R;
   // preparo e validade
-  T(X0,320,2,1,1,cab(d.rotData,12));
-  T(X0,342,3,2,2,dm(d.agora));
-  T(X0,388,2,1,1,hm(d.agora)+' '+s(DIAS[d.agora.getDay()]));
-  c+='BOX 172,316,'+XR+',414,4'+R;
-  T(186,320,2,1,1,'VALIDADE '+s(DIAS[d.val.data.getDay()]));
-  T(186,342,3,3,2,dm(d.val.data));
-  T(186,388,2,1,1,'ate '+dmy(d.val.data));
+  T(X0,272,2,1,1,cab(d.rotData,12));
+  T(X0,294,3,2,2,dm(d.agora));
+  T(X0,344,2,1,1,hm(d.agora)+' '+s(DIAS[d.agora.getDay()]));
+  c+='BOX 172,268,'+XR+',386,4'+R;
+  T(186,272,2,1,1,'VALIDADE '+s(DIAS[d.val.data.getDay()]));
+  T(186,294,3,3,3,dm(d.val.data));
+  T(186,358,2,1,1,'ate '+dmy(d.val.data));
   // responsável e praça
-  T(X0,420,3,2,2,cab(d.resp,10));
-  const pr=cab(d.praca,12); if(pr) T(dir(pr),432,2,1,1,pr);
-  // SIF + fornecedor + lote do fabricante numa linha só; alérgenos; observação
-  y=466;
+  T(X0,394,3,2,2,cab(d.resp,10));
+  const pr=cab(d.praca,12); if(pr) T(dir(pr),406,2,1,1,pr);
+  // SIF + fornecedor + lote do fabricante; alérgenos; observação
+  y=440;
   if(d.sif||d.forn||d.loteFab){
     const forn=String(d.forn||'').split('(')[0].trim();
     const l1=['SIF '+(d.sif?s(d.sif):'_____'), s(forn).toUpperCase(), d.loteFab?'LT '+s(d.loteFab):''].filter(Boolean).join(' - ');
     T(X0,y,2,1,1,cab(l1,30)); y+=24;
   }
   if(d.al.length){ T(X0,y,2,1,1,cab('ALERG: '+s(d.al.join(', ')),30)); y+=24; }
-  if(d.extras.length && y<=514){ T(X0,y,2,1,1,cab(d.extras.join(' - '),30)); }
-  // rodapé da casa
-  c+='BAR '+X0+',542,'+(XR-X0)+',2'+R;
-  T(X0,548,2,1,1,cab('CNPJ '+d.cnpj,30));
-  T(X0,572,2,1,1,cab(enderecoCurto(d.end),30));
+  if(d.extras.length && y<=488){ T(X0,y,2,1,1,cab(d.extras.join(' - '),30)); }
+  // rodapé: FISGA + CNPJ + endereço
+  c+='BAR '+X0+',516,'+(XR-X0)+',2'+R;
+  T(X0,522,2,1,1,cab(d.casa+' CNPJ '+d.cnpj,30));
+  T(X0,546,2,1,1,cab(enderecoCurto(d.end),30));
   c+='PRINT 1,'+(copias||1)+R;
   return TXT(c);
 }
