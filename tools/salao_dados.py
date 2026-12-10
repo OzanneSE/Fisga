@@ -3,7 +3,7 @@
 # Base: cardápio publicado em cardapio.html (cardápio celular V2 de 09/12/2026).
 # Tudo em RASCUNHO até a aprovação do Guilherme. "pitch", "infl" e "vender" são sugestões do assistente para revisão.
 
-VERSAO = "2026-12-09-v2"
+VERSAO = "2026-12-10-v3"
 
 # (id, seção, nome, preço, descrição da carta, porção, alérgenos, pitch 15 s, influência, atenção, vender)
 PRATOS = [
@@ -270,7 +270,7 @@ PROTOCOLOS = [
 ("p-briefing-semana","Briefing semanal · pauta fixa",
  "Conduzido pelo Guilherme, em 30 minutos, na terça antes do almoço (a segunda é folga geral). Pauta: 1) números da semana, com ticket médio e guarnições por peixe; 2) reclamações e elogios; 3) mudanças de carta e de preço; 4) treino de um tema; 5) quem se destacou na semana; 6) resultado do treino no app.","proposta"),
 ("p-vinho","Vinho",
- "A carta de vinhos ainda não foi definida. Até lá, a harmonização fica em branco no treino.","pendente"),
+ "A carta de vinhos é a da casa e está fechada. Cada prato tem uma taça, uma garrafa de entrada e uma de destaque (ver a linha Vinho de cada prato e a página Vinho e prato). Espumante só em garrafa: em taça, só em evento, como o das ostras. A casa não trabalha vinho de sobremesa. Peixe magro pede branco salino (Albariño, Chablis); peixe gordo aceita rosé ou tinto leve servido fresco.","regras decididas 10/12; pares de vinho são sugestão, validar com o sommelier"),
 ]
 
 # (id, competência, pergunta, [opções], índice certo, explicação, [pratos], [protocolos])
@@ -316,4 +316,9 @@ PERGUNTAS = [
 ("q39","aplicar","Um cliente com alergia a leite quer a lula grelhada. O que você faz?",["Avisa que o molho leva creme de leite e confirma com a cozinha antes de anotar","Garante que lula não tem leite","Tira o limão","Serve sem avisar"],0,"O molho da lula leva creme de leite e caldo de peixe. Nunca garantir de cabeça: confirmar com a cozinha.",["lula-grelhada"],["p-alergenos"]),
 ("q40","explicar","Por que o polvo para dividir é tão macio?",["Porque vai só a parte grossa dos tentáculos, cozida devagar e finalizada na brasa","Porque é polvo pequeno","Porque é frito","Porque vem cru"],0,"Entra só a parte grossa dos tentáculos. As outras partes do polvo têm outros destinos na casa, como o sanduíche e o espeto.",["polvo"],[]),
 ("q41","conhecer","Para que serve a folha de bananeira embaixo do espeto e do polvo?",["Perfuma o prato: ela passa pela brasa antes de ir para baixo","É para o cliente comer","É só enfeite","Para esconder o molho"],0,"A folha é passada na brasa e perfuma o prato. Não é para comer.",["espeto-misto","polvo"],[]),
+("q42","conhecer","Um cliente pede espumante em taça. O que você responde?",["Que espumante é só em garrafa e oferece uma garrafa ou um branco em taça","Que abre uma garrafa e vende em taça","Que a casa não tem espumante","Que só serve espumante com sobremesa"],0,"Espumante em taça dá muita perda, então a casa vende só em garrafa. Em taça, só em evento, como o das ostras.",[],["p-vinho"]),
+("q43","aplicar","Uma mesa pede ceviche e quer uma taça de vinho. Qual você indica?",["Pfaffmann Riesling","Royal Road Malbec","Um Tintinho","Monólogo Chardonnay"],0,"O leite de tigre pede vinho de acidez alta, sem madeira e sem tanino. Em taça, o Riesling.",["ceviche"],["p-vinho"]),
+("q44","aplicar","Qual taça acompanha o tiradito de tucupi?",["Villaggio Conti Arancione, o vinho laranja","Royal Road Malbec","Beyra Rosé","Novaia Valpolicella"],0,"O vinho laranja tem notas de casca de laranja, que fazem ponte com a laranja-bahia do leite de tigre.",["tiradito"],["p-vinho"]),
+("q45","aplicar","Uma mesa de peixe na brasa quer tinto. O que você sugere?",["Pequenos Rebentos Atlântico, tinto leve do Vinho Verde, servido fresco","Cavas de Weinert 2013","Fishing Monkey Cabernet Sauvignon","Ninella Primitivo"],0,"Com peixe, tinto leve, fresco e com pouco tanino. O Atlântico foi feito para isso. Os tintos de peso ficam para o ancho.",["peixe-p","peixe-m","peixe-g"],["p-vinho"]),
+("q46","conhecer","Qual vinho a casa sugere com o doce?",["Nenhum: a casa não trabalha vinho de sobremesa","Um vinho do Porto","O Riesling","Espumante em taça"],0,"A casa não trabalha vinho de sobremesa. Os doces ficam sem par de vinho.",["pudim"],["p-vinho"]),
 ]

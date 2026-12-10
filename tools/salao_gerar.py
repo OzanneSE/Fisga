@@ -8,6 +8,7 @@ Uso: python3 tools/salao_gerar.py            -> rascunho
 import hashlib, json, sys, html, datetime, os
 sys.path.insert(0, os.path.dirname(__file__))
 import salao_dados as D
+import vinhos_dados as V
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 aprovador = None
@@ -26,7 +27,8 @@ def texto_prato(p):
               f"Alérgenos: {alerg}", f"Influência: {infl}"]
     if aten: linhas.append(f"Atenção: {aten}")
     if vender: linhas.append(f"Para vender: {vender}")
-    linhas.append("Vinho: harmonização pendente (carta de vinhos a definir).")
+    vv = V.linha_vinho(_id)
+    linhas.append(f"Vinho: {vv}" if vv else "Vinho: harmonização pendente.")
     return "\n".join(linhas)
 
 items = [{"id": p[0], "name": p[2], "service": "Carta", "category": p[1],
@@ -58,7 +60,7 @@ pacote = {"format": "npl-manual", "schema_version": 1,
           "notes": ["Cardápio celular V2 de 09/12/2026, igual ao publicado no site.",
                     "Liberado pelo Fran para a equipe treinar na abertura. Frases de 15 s, influências e dicas de venda seguem em revisão com o Guilherme." if liberado else "Descrições de 15 s, influências e dicas de venda são propostas para a revisão do Guilherme.",
                     "Alérgenos seguem o cardápio publicado. Falta conferir com o catálogo de etiquetas e com a nutricionista.",
-                    "Harmonização de vinho pendente: a carta de vinhos ainda não foi definida."],
+                    "Vinho: " + V.STATUS],
           "items": items, "protocols": protocols, "questions": questions}
 os.makedirs(os.path.join(RAIZ, 'admin', 'treino'), exist_ok=True)
 json.dump(pacote, open(os.path.join(RAIZ, 'admin', 'treino', 'pacote_fisga.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -76,7 +78,8 @@ def card(p):
     out += f'<dl><dt>Porção</dt><dd>{e(porc)}</dd><dt>Alérgenos</dt><dd>{e(alerg)}</dd><dt>Influência</dt><dd>{e(infl)}</dd>'
     if aten: out += f'<dt>Atenção</dt><dd>{e(aten)}</dd>'
     if vender: out += f'<dt>Para vender</dt><dd>{e(vender)}</dd>'
-    out += '<dt>Vinho</dt><dd class="pend">pendente</dd></dl></div>'
+    vv = V.linha_vinho(_id)
+    out += (f'<dt>Vinho</dt><dd>{e(vv)}</dd></dl></div>' if vv else '<dt>Vinho</dt><dd class="pend">pendente</dd></dl></div>')
     return out
 carta = ''.join(f'<section><h3>{e(s.upper())}</h3>' + ''.join(card(p) for p in D.PRATOS if p[1] == s) + '</section>' for s in secs)
 carta += '<section><h3>ALMOÇO EXECUTIVO</h3>' + ''.join(f'<div class="item"><div class="nome">{e(n)}</div><div class="desc">{e(t)}</div></div>' for _, n, t in D.EXECUTIVO) + '</section>'
