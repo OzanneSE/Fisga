@@ -544,13 +544,16 @@ const CAT_PADRAO = [
 {n:'Ovos (bandeja)', k:'latic', t:'receb', pr:'C', o:'cvs', al:['OVO'], nota:'Validade do fabricante.'},
 {n:'Parmesão ralado', k:'latic', t:'porcao', pr:'E', r:3, ...CR, o:'cvs', al:['LEITE']},
 // ===== LIMPEZA =====
+{n:'Desincrustante alcalino (diluído)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[], nota:'Diluição do rótulo. Borrifador identificado. Luva e óculos. Nunca misturar com outro produto. Enxaguar a superfície antes de voltar alimento.'},
+{n:'Água sanitária (diluída)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[], nota:'Diluição do rótulo. Preparar no dia, em frasco opaco e identificado. Nunca misturar com outro produto.'},
+{n:'Detergente (diluído)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[], nota:'Diluição do rótulo. Frasco identificado. Nunca misturar com outro produto.'},
 {n:'Solução sanitizante (diluída)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[]},
 {n:'Álcool 70% (diluído)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[]},
 {n:'Solução de higienização de vegetais', k:'limpeza', t:'producao', pr:'GM', a:0, o:'casa', al:[], nota:'Preparar a cada uso.'},
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v9', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v10', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
