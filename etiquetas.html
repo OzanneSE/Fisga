@@ -100,6 +100,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
   <button class="on" data-a="imp">Imprimir</button>
   <button data-a="fila">Fila</button>
   <button data-a="cat">Catálogo</button>
+  <button data-a="est">Estoque</button>
   <button data-a="reg">Registro</button>
   <button data-a="aj">Ajustes</button>
 </nav>
@@ -213,6 +214,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
 </section>
 
 <!-- ================= REGISTRO ================= -->
+<section class="aba" id="a-est">
+  <h2>Estoque · sinalização</h2>
+  <p class="mini">Placas para caixas e prateleiras, no mesmo papel 50×80. Escolha, confira e imprima. Conteúdo e local são editáveis.</p>
+  <div class="chips" id="estLista" style="margin:10px 0"></div>
+  <div class="card">
+    <div class="linha2">
+      <div><label class="f">Tipo</label><select id="estTipo" onchange="estAtt()"><option>CAIXA</option><option>PRATELEIRA</option><option>GAVETA</option><option>PORTA</option></select></div>
+      <div><label class="f">Onde fica</label><input type="text" id="estOnde" maxlength="24" placeholder="ex.: câmara fria" oninput="estAtt()"></div>
+    </div>
+    <label class="f">Nome</label><input type="text" id="estNome" maxlength="30" oninput="estAtt()">
+    <label class="f">O que vai aqui (um por linha)</label><textarea id="estCont" oninput="estAtt()"></textarea>
+    <div class="qtd" style="margin-top:10px"><button onclick="estQ(-1)">−</button><output id="estQO">1</output><button onclick="estQ(1)">+</button><span class="mini" style="margin-left:8px">placas</span></div>
+  </div>
+  <div class="prev"><canvas id="cvPlaca" width="400" height="640"></canvas></div>
+  <div class="chips" style="margin-top:10px;justify-content:center">
+    <button class="chip on" onclick="estImprimir()">Imprimir placa</button>
+    <button class="chip" onclick="estSalvar()">Salvar</button>
+    <button class="chip" onclick="estNovo()">+ Nova</button>
+    <button class="chip" onclick="estApagar()" style="color:var(--guelra)">Apagar</button>
+    <button class="chip" onclick="estReset()">Voltar à lista original</button>
+  </div>
+</section>
+
 <section class="aba" id="a-reg">
   <h2>Registro</h2>
   <p class="mini">Tudo o que foi impresso neste aparelho. Exporte no fim da semana.</p>
@@ -507,6 +531,7 @@ const CAT_PADRAO = [
 {n:'Cogumelo eryngii limpo', k:'horti', t:'porcao', pr:'G', ...HX, al:[], nota:'Espeto de cogumelo; aparas para os cogumelos salteados. Limpar com pano ou escova, sem deixar de molho. Câmara fria, até 5 °C, em caixa com papel, sem filme.'},
 {n:'Shiitake limpo', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Limpar com pano ou escova, sem deixar de molho. Câmara fria, até 5 °C, em caixa com papel, sem filme.'},
 {n:'Cogumelo paris limpo', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Limpar com pano ou escova, sem deixar de molho. Câmara fria, até 5 °C, em caixa com papel, sem filme.'},
+{n:'Pepino higienizado', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Inteiro. Higienizar, secar bem e guardar em caixa com papel. Câmara fria, até 5 °C.'},
 {n:'Pimenta de cheiro higienizada', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Inteira, com cabo. Higienizar com luva, secar bem e guardar em caixa com papel. Câmara fria, até 5 °C.'},
 {n:'Pimenta jalapeño higienizada', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Inteira, com cabo. Higienizar com luva, secar bem e guardar em caixa com papel. Câmara fria, até 5 °C.'},
 {n:'Pimenta dedo-de-moça higienizada', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Inteira, com cabo. Higienizar com luva, secar bem e guardar em caixa com papel. Câmara fria, até 5 °C.'},
@@ -525,7 +550,7 @@ const CAT_PADRAO = [
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v8', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v9', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
@@ -1088,6 +1113,92 @@ function enviarLista(){
   if(navigator.share) navigator.share({text:t}).catch(()=>{}); else { navigator.clipboard&&navigator.clipboard.writeText(t); toast('Lista copiada'); }
 }
 
+
+// ====================== ESTOQUE · SINALIZAÇÃO ======================
+const LOCAIS_PADRAO = [
+  {t:'CAIXA', n:'Cogumelos', c:'Eryngii\nShiitake\nParis'},
+  {t:'CAIXA', n:'Cebola', c:'Cebola\nCebola roxa\nCebola pequena'},
+  {t:'CAIXA', n:'Raízes', c:'Inhame\nCenoura\nGengibre'},
+  {t:'CAIXA', n:'Banana-da-terra', c:''},
+  {t:'CAIXA', n:'Batata Asterix', c:''},
+  {t:'CAIXA', n:'Cítricos', c:'Limão\nLimão-siciliano\nLaranja-bahia\nLaranja importada'},
+  {t:'CAIXA', n:'Frutas', c:'Maracujá\nManga\nAbacate\nFruta do dia'},
+  {t:'CAIXA', n:'Pimentões', c:'Pimentão vermelho\nPimentão amarelo'},
+  {t:'PRATELEIRA', n:'Folhas frescas', c:'Folhas e ervas higienizadas\nEtiqueta com validade em cada caixa'},
+  {t:'PRATELEIRA', n:'Laticínios', c:'Manteiga\nCreme de leite\nLeite\nQueijos'},
+  {t:'PRATELEIRA', n:'Produções', c:'Bases e molhos do dia\nSempre etiquetados\nMais antigo na frente'},
+];
+const LS_LOC='fisga_etq_locais_v1';
+let LOC = ler(LS_LOC, null) || LOCAIS_PADRAO.map((x,i)=>({...x, o:'', id:'l'+(i+1)}));
+let EST={id:null, q:1};
+function estOrdenar(){ LOC.sort((a,b)=>(a.t+a.n).localeCompare(b.t+b.n,'pt-BR',{sensitivity:'base'})); }
+function estMontar(){
+  estOrdenar();
+  if(!EST.id && LOC.length) EST.id=LOC[0].id;
+  $('estLista').innerHTML=LOC.map(x=>`<button class="chip${x.id===EST.id?' on':''}" onclick="estEscolher('${x.id}')">${x.t==='CAIXA'?'▢':'▤'} ${esc(x.n)}</button>`).join('');
+  const x=LOC.find(l=>l.id===EST.id);
+  if(x){ $('estTipo').value=x.t; $('estNome').value=x.n; $('estCont').value=x.c||''; $('estOnde').value=x.o||''; }
+  estAtt();
+}
+function estEscolher(id){ EST.id=id; EST.q=1; $('estQO').textContent=1; estMontar(); }
+function estQ(n){ EST.q=Math.max(1,Math.min(20,EST.q+n)); $('estQO').textContent=EST.q; }
+function estDados(){ return {t:$('estTipo').value, n:$('estNome').value.trim(), c:$('estCont').value.split('\n').map(l=>l.trim()).filter(Boolean), o:$('estOnde').value.trim()}; }
+function estAtt(){ desenharPlaca($('cvPlaca'), estDados(), 1); }
+function desenharPlaca(cv, p, escala){
+  const W=400,H=640,M=12; cv.width=Math.round(W*escala); cv.height=Math.round(H*escala);
+  const ctx=cv.getContext('2d'); ctx.setTransform(escala,0,0,escala,0,0);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#000'; ctx.textAlign='left';
+  f(ctx,800,22); ctx.fillText('ESTOQUE · '+p.t+(p.o?' · '+p.o.toUpperCase():''), M, 26); ctx.fillRect(M,36,W-2*M,3);
+  const nome=(p.n||'Nome').toUpperCase(); let tam=96, ls;
+  for(; tam>=34; tam-=2){ f(ctx,800,tam); ls=quebrar(ctx,nome,W-2*M); if(ls.length<=3 && ls.length*tam*0.95<=290 && ls.every(l=>ctx.measureText(l).width<=W-2*M)) break; }
+  ls=ls.slice(0,3); let y=44+Math.max(0,(300-ls.length*tam*0.95)/2)+tam*0.82; for(const l of ls){ ctx.fillText(l,M,y); y+=tam*0.95; }
+  ctx.fillRect(M,352,W-2*M,3);
+  f(ctx,600,16); ctx.fillText('O QUE VAI AQUI', M, 376);
+  f(ctx,700,24); let yy=406; for(const c of p.c.slice(0,7)){ ctx.fillText(ajustar(ctx,'· '+c,W-2*M),M,yy); yy+=28; }
+  ctx.fillRect(M,594,W-2*M,2);
+  f(ctx,700,15); ctx.fillText(ajustar(ctx,(CFG.casa||'FISGA')+' · '+(CFG.razao||'')+' · CNPJ '+(CFG.cnpj||''),W-2*M),M,614);
+}
+function tsplPlaca(p, copias){
+  const s=t=>semAcento(t).replace(/"/g,"'"); const R='\r\n'; const X0=12, XR=372;
+  let c=cabTSPL(); const T=(x,y,fn,mx,my,t)=>{ c+='TEXT '+x+','+y+',"'+fn+'",0,'+mx+','+my+',"'+t+'"'+R; };
+  T(X0,10,2,1,1,s('ESTOQUE - '+p.t+(p.o?' - '+p.o:'')).toUpperCase().slice(0,30));
+  c+='BAR '+X0+',36,'+(XR-X0)+',3'+R;
+  // nome grande: 3x4 (36x80) até 10 letras por linha; se não couber, 2x4 (24x80) até 15
+  const nome=s(p.n||'').toUpperCase();
+  let mx=3, ls=quebrarTxt(nome,10);
+  if(ls.length>3 || nome.split(' ').some(w=>w.length>10)){ mx=2; ls=quebrarTxt(nome,15); }
+  ls=ls.slice(0,3); let y=48+Math.floor((270-ls.length*88)/2);
+  for(const l of ls){ T(X0,y,3,mx,4,l); y+=88; }
+  c+='BAR '+X0+',326,'+(XR-X0)+',3'+R;
+  T(X0,336,2,1,1,'O QUE VAI AQUI');
+  y=362; for(const it of p.c.slice(0,7)){ if(y>500) break; T(X0,y,3,1,1,('- '+s(it)).slice(0,30)); y+=24; }
+  c+='BAR '+X0+',516,'+(XR-X0)+',2'+R;
+  T(X0,522,2,1,1,s((CFG.casa||'FISGA')+' CNPJ '+CFG.cnpj).slice(0,30));
+  c+='PRINT 1,'+(copias||1)+R;
+  return TXT(c);
+}
+async function estImprimir(){
+  const p=estDados(); if(!p.n){ toast('Falta o nome.',1); return; }
+  if(!(await garantirBT())) return;
+  try{
+    if(CFG.proto==='tspl' && CFG.modo==='txt') await enviar(tsplPlaca(p,EST.q));
+    else { const cv=document.createElement('canvas'); const larg=CFG.proto==='tspl'?400:384; desenharPlaca(cv,p,larg/400);
+      const ctx=cv.getContext('2d'); const w=cv.width,h=cv.height,bw=Math.ceil(w/8),px=ctx.getImageData(0,0,w,h).data,bits=new Uint8Array(bw*h);
+      for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){ const i=(yy*w+xx)*4; if(px[i]<140) bits[yy*bw+(xx>>3)]|=(0x80>>(xx&7)); }
+      if(CFG.proto==='tspl'){ const d=CFG.inv?bits:bits.map(b=>(~b)&255); await enviar(juntar([TXT(cabTSPL()+'BITMAP 0,0,'+bw+','+h+',0,'), d, TXT('\r\nPRINT 1,'+EST.q+'\r\n')])); }
+      else { const pt=[new Uint8Array([0x1B,0x40])]; for(let yy=0;yy<h;yy+=48){ const n=Math.min(48,h-yy); pt.push(new Uint8Array([0x1D,0x76,0x30,0,bw&255,bw>>8,n&255,n>>8])); pt.push(bits.slice(yy*bw,(yy+n)*bw)); } pt.push(avancoESC()); const um=juntar(pt); for(let k=0;k<EST.q;k++) await enviar(um); }
+    }
+    toast(EST.q+' placa'+(EST.q>1?'s':'')+': '+p.n);
+  }catch(e){ toast('Falhou: '+e.message,1); }
+}
+function estSalvar(){ const p=estDados(); if(!p.n){ toast('Falta o nome.',1); return; }
+  const x={t:p.t, n:p.n, c:p.c.join('\n'), o:p.o};
+  const i=LOC.findIndex(l=>l.id===EST.id); if(i>=0) LOC[i]={...LOC[i],...x}; else { EST.id='u'+Date.now(); LOC.push({...x,id:EST.id}); }
+  gravar(LS_LOC,LOC); estMontar(); toast('Salvo'); }
+function estNovo(){ EST.id=null; $('estTipo').value='CAIXA'; $('estNome').value=''; $('estCont').value=''; $('estOnde').value=''; EST.id='novo'; $('estLista').querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); estAtt(); $('estNome').focus(); }
+function estApagar(){ const i=LOC.findIndex(l=>l.id===EST.id); if(i<0) return; if(!confirm('Apagar esta placa?')) return; LOC.splice(i,1); EST.id=null; gravar(LS_LOC,LOC); estMontar(); }
+function estReset(){ if(!confirm('Voltar à lista original de caixas e prateleiras?')) return; localStorage.removeItem(LS_LOC); LOC=LOCAIS_PADRAO.map((x,i)=>({...x,o:'',id:'l'+(i+1)})); EST.id=null; estMontar(); }
+
 // ====================== CATÁLOGO ======================
 let edId=null, edAl=[];
 function listarCat(){
@@ -1170,7 +1281,7 @@ $('nav').addEventListener('click', e=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on', x.id==='a-'+b.dataset.a));
   document.querySelector('.acoes').classList.toggle('hide', b.dataset.a!=='imp');
-  if(b.dataset.a==='cat') listarCat(); if(b.dataset.a==='reg') listarReg(); if(b.dataset.a==='fila'){ listarFila(); lpMontar(); } if(b.dataset.a==='aj') montarAj(); if(b.dataset.a==='imp') att();
+  if(b.dataset.a==='cat') listarCat(); if(b.dataset.a==='reg') listarReg(); if(b.dataset.a==='fila'){ listarFila(); lpMontar(); } if(b.dataset.a==='aj') montarAj(); if(b.dataset.a==='imp') att(); if(b.dataset.a==='est') estMontar();
   scrollTo(0,0);
 });
 $('mEd').addEventListener('click', e=>{ if(e.target.id==='mEd') fecharEd(); });
