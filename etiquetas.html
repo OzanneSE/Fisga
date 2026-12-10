@@ -530,6 +530,8 @@ function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 let CAT = ler(LS.cat, null) || CAT_PADRAO.map((x,i)=>({...x, id:'p'+(i+1)}));
+function ordenar(){ CAT.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR',{sensitivity:'base',numeric:true})); }
+ordenar();
 CAT.forEach(c=>{ if(c.n==='Mole verde'){ c.n='Pipián verde'; } }); // renomeado em 08/12/2026
 const CFG_PADRAO = {razao:'FISGA RESTAURANTE LTDA', cnpj:'70.124.817/0001-57', end:'R. Padre Carvalho, 204 · Pinheiros · São Paulo/SP · 05427-020', proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
 let CFG = Object.assign({}, CFG_PADRAO, ler(LS.cfg, {}));
@@ -1114,7 +1116,7 @@ function salvarEd(){
   if($('edP').value){ x.p=parseFloat($('edP').value); x.u=$('edU').value; }
   for(const [k,id] of [['r','edR'],['c','edC'],['a','edA'],['d','edD']]){ const v=lerDias(id); if(v!==undefined) x[k]=v; }
   if(edId){ const i=CAT.findIndex(c=>c.id===edId); const {r,c,a,d,...resto}=CAT[i]; CAT[i]={...resto,...x,id:edId}; } else CAT.push({...x,id:'u'+Date.now()});
-  gravar(LS.cat,CAT); fecharEd(); listarCat(); listar(); att(); toast('Catálogo salvo');
+  ordenar(); gravar(LS.cat,CAT); fecharEd(); listarCat(); listar(); att(); toast('Catálogo salvo');
 }
 function apagarEd(){ if(!confirm('Apagar este produto do catálogo?')) return; CAT=CAT.filter(c=>c.id!==edId); if(S.itemId===edId) S.itemId=null; gravar(LS.cat,CAT); fecharEd(); listarCat(); listar(); att(); }
 function fecharEd(){ $('mEd').classList.remove('on'); }
@@ -1125,10 +1127,10 @@ function hojeArq(){ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMont
 function exportarCat(){ baixar('Fisga_etiquetas_catalogo_'+hojeArq()+'.json', JSON.stringify(CAT,null,1), 'application/json'); }
 function importarCat(inp){
   const fl=inp.files[0]; if(!fl) return; const r=new FileReader();
-  r.onload=()=>{ try{ const j=JSON.parse(r.result); if(!Array.isArray(j)||!j.every(x=>x.n)) throw 0; CAT=j.map((x,i)=>({...x,id:x.id||'i'+i})); gravar(LS.cat,CAT); listarCat(); listar(); att(); toast('Catálogo importado: '+CAT.length+' itens'); }catch(e){ toast('Arquivo inválido',1); } };
+  r.onload=()=>{ try{ const j=JSON.parse(r.result); if(!Array.isArray(j)||!j.every(x=>x.n)) throw 0; CAT=j.map((x,i)=>({...x,id:x.id||'i'+i})); ordenar(); gravar(LS.cat,CAT); listarCat(); listar(); att(); toast('Catálogo importado: '+CAT.length+' itens'); }catch(e){ toast('Arquivo inválido',1); } };
   r.readAsText(fl); inp.value='';
 }
-function resetCat(){ if(!confirm('Voltar ao catálogo original? Suas edições somem (exporte antes).')) return; localStorage.removeItem(LS.cat); CAT=CAT_PADRAO.map((x,i)=>({...x,id:'p'+(i+1)})); S.itemId=null; listarCat(); listar(); att(); }
+function resetCat(){ if(!confirm('Voltar ao catálogo original? Suas edições somem (exporte antes).')) return; localStorage.removeItem(LS.cat); CAT=CAT_PADRAO.map((x,i)=>({...x,id:'p'+(i+1)})); ordenar(); S.itemId=null; listarCat(); listar(); att(); }
 
 // ====================== REGISTRO ======================
 function listarReg(){
