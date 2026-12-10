@@ -501,6 +501,12 @@ const CAT_PADRAO = [
 {n:'Manjericão higienizado', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Câmara fria, até 5 °C, longe do fundo frio: escurece com frio forte.'},
 {n:'Talos de brócolis', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Aparas do brócolis grelhado: destino pipián verde. Higienizados, câmara fria, até 5 °C.'},
 {n:'Talos de ervas (coentro e salsa)', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Aparas das ervas: destino caldos, pipián e azeite verde. Higienizados, câmara fria, até 5 °C.'},
+{n:'Ciboulette higienizada', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Câmara fria, até 5 °C. Higienizar, secar bem e guardar em caixa com papel.'},
+{n:'Erva-doce · folhas (ramas) higienizadas', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Ramas da erva-doce: finalização e azeite verde. Câmara fria, até 5 °C. Higienizar, secar bem e guardar em caixa com papel.'},
+{n:'Erva-doce · talos higienizados', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Talos da erva-doce: caldos e fumet. Câmara fria, até 5 °C. Higienizar, secar bem e guardar em caixa com papel.'},
+{n:'Cogumelo eryngii limpo', k:'horti', t:'porcao', pr:'G', ...HX, al:[], nota:'Espeto de cogumelo; aparas para os cogumelos salteados. Limpar com pano ou escova, sem deixar de molho. Câmara fria, até 5 °C, em caixa com papel, sem filme.'},
+{n:'Shiitake limpo', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Limpar com pano ou escova, sem deixar de molho. Câmara fria, até 5 °C, em caixa com papel, sem filme.'},
+{n:'Cogumelo paris limpo', k:'horti', t:'porcao', pr:'GM', ...HX, al:[], nota:'Limpar com pano ou escova, sem deixar de molho. Câmara fria, até 5 °C, em caixa com papel, sem filme.'},
 {n:'Suco de limão', k:'horti', t:'producao', pr:'GM', r:3, c:30, d:3, ...HF, o:'cvs', al:[]},
 {n:'Limão cortado', k:'horti', t:'porcao', pr:'GM', r:1, ...HF, o:'casa', al:[]},
 // ===== LATICÍNIOS E OVOS =====
@@ -516,7 +522,7 @@ const CAT_PADRAO = [
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v6', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v7', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
