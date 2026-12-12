@@ -100,6 +100,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
   <button class="on" data-a="imp">Imprimir</button>
   <button data-a="fila">Fila</button>
   <button data-a="cat">Catálogo</button>
+  <button data-a="sal">Salão</button>
   <button data-a="est">Estoque</button>
   <button data-a="reg">Registro</button>
   <button data-a="aj">Ajustes</button>
@@ -214,6 +215,28 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fumo);outline-of
 </section>
 
 <!-- ================= REGISTRO ================= -->
+<section class="aba" id="a-sal">
+  <h2>Salão · produtos de mesa</h2>
+  <p class="mini">Cada etiqueta 50×80 sai com duas etiquetas menores, para cortar na linha do meio. Sem lote: produto, validade e armazenamento.</p>
+  <div class="chips" id="salLista" style="margin:10px 0"></div>
+  <div class="card">
+    <label class="f">Produto</label><input type="text" id="salNome" maxlength="30" oninput="salAtt()">
+    <label class="f">Armazenamento</label><input type="text" id="salArm" maxlength="60" oninput="salAtt()">
+    <div class="linha2">
+      <div><label class="f">Validade (dias)</label><input type="number" id="salDias" inputmode="numeric" min="0" max="365" oninput="salAtt()"></div>
+      <div><label class="f">Metade de baixo</label><select id="salBaixo" onchange="salAtt()"></select></div>
+    </div>
+    <div class="qtd" style="margin-top:10px"><button onclick="salQ(-1)">−</button><output id="salQO">1</output><button onclick="salQ(1)">+</button><span class="mini" style="margin-left:8px" id="salQT">etiqueta = 2 para a mesa</span></div>
+  </div>
+  <div class="prev"><canvas id="cvSalao" width="400" height="640"></canvas></div>
+  <div class="chips" style="margin-top:10px;justify-content:center">
+    <button class="chip on" onclick="salImprimir()">Imprimir</button>
+    <button class="chip" onclick="salSalvar()">Salvar</button>
+    <button class="chip" onclick="salNovo()">+ Novo</button>
+    <button class="chip" onclick="salApagar()" style="color:var(--guelra)">Apagar</button>
+  </div>
+</section>
+
 <section class="aba" id="a-est">
   <h2>Estoque · sinalização</h2>
   <p class="mini">Placas para caixas e prateleiras, no mesmo papel 50×80. Escolha, confira e imprima. Conteúdo e local são editáveis.</p>
@@ -1202,6 +1225,96 @@ function estNovo(){ EST.id=null; $('estTipo').value='CAIXA'; $('estNome').value=
 function estApagar(){ const i=LOC.findIndex(l=>l.id===EST.id); if(i<0) return; if(!confirm('Apagar esta placa?')) return; LOC.splice(i,1); EST.id=null; gravar(LS_LOC,LOC); estMontar(); }
 function estReset(){ if(!confirm('Voltar à lista original de caixas e prateleiras?')) return; localStorage.removeItem(LS_LOC); LOC=LOCAIS_PADRAO.map((x,i)=>({...x,o:'',id:'l'+(i+1)})); EST.id=null; estMontar(); }
 
+
+// ====================== SALÃO · PRODUTOS DE MESA (duas metades) ======================
+const SAL_PADRAO=[
+  {n:'Azeite', a:'Ambiente, longe da luz e do calor. Tampar após o uso.', d:30},
+  {n:'Pimenta-do-reino', a:'Ambiente, local seco. Bem fechada.', d:30},
+  {n:'Molho de pimenta', a:'Ambiente, bem fechado. Agitar antes de usar.', d:30},
+];
+const LS_SAL='fisga_etq_salao_v1';
+let SAL=ler(LS_SAL,null)||SAL_PADRAO.map((x,i)=>({...x,id:'s'+(i+1)}));
+let SALS={id:null,q:1};
+function salMontar(){
+  SAL.sort((a,b)=>a.n.localeCompare(b.n,'pt-BR',{sensitivity:'base'}));
+  if(!SALS.id && SAL.length) SALS.id=SAL[0].id;
+  $('salLista').innerHTML=SAL.map(x=>`<button class="chip${x.id===SALS.id?' on':''}" onclick="salEscolher('${x.id}')">${esc(x.n)}</button>`).join('');
+  $('salBaixo').innerHTML='<option value="">Mesmo produto</option>'+SAL.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
+  const x=SAL.find(l=>l.id===SALS.id);
+  if(x){ $('salNome').value=x.n; $('salArm').value=x.a; $('salDias').value=x.d; }
+  salAtt();
+}
+function salEscolher(id){ SALS.id=id; salMontar(); }
+function salQ(n){ SALS.q=Math.max(1,Math.min(20,SALS.q+n)); $('salQO').textContent=SALS.q; $('salQT').textContent=(SALS.q===1?'etiqueta':'etiquetas')+' = '+(SALS.q*2)+' para a mesa'; }
+function salMetade(n,a,dias,ag){ const v=new Date(ag); v.setDate(v.getDate()+(parseInt(dias)||0)); v.setHours(23,59,0,0); return {n, a, frac:ag, val:v}; }
+function salDados(){
+  const ag=new Date();
+  const cima=salMetade($('salNome').value.trim(), $('salArm').value.trim(), $('salDias').value, ag);
+  const b=$('salBaixo').value; const xb=b?SAL.find(x=>x.id===b):null;
+  const baixo= xb ? salMetade(xb.n, xb.a, xb.d, ag) : cima;
+  return [cima,baixo];
+}
+function salAtt(){ desenharSalao($('cvSalao'), salDados(), 1); }
+// metades: cima y 10..280 · corte em 300 · baixo y 320..590
+const SAL_Y=[14,324];
+function desenharSalao(cv, metades, escala){
+  const W=400,H=640,M=12; cv.width=Math.round(W*escala); cv.height=Math.round(H*escala);
+  const ctx=cv.getContext('2d'); ctx.setTransform(escala,0,0,escala,0,0);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#000'; ctx.textAlign='left';
+  metades.forEach((m,k)=>{
+    const Y=SAL_Y[k]; const nome=(m.n||'Produto').toUpperCase();
+    let tam=64, ls; for(; tam>=28; tam-=2){ f(ctx,800,tam); ls=quebrar(ctx,nome,W-2*M); if(ls.length<=2 && ls.length*tam<=100 && ls.every(l=>ctx.measureText(l).width<=W-2*M)) break; }
+    let y=Y+tam*0.82; for(const l of ls.slice(0,2)){ ctx.fillText(l,M,y); y+=tam; }
+    ctx.fillRect(M,Y+108,W-2*M,2);
+    f(ctx,800,36); ctx.fillText('VAL. '+dmy(m.val), M, Y+150);
+    f(ctx,600,17); ctx.fillText('Fracionado em '+dmy(m.frac), M, Y+174);
+    f(ctx,500,16); let yy=Y+198; for(const l of quebrar(ctx,m.a||'',W-2*M).slice(0,2)){ ctx.fillText(l,M,yy); yy+=19; }
+    f(ctx,700,14); ctx.fillText(ajustar(ctx,(CFG.casa||'FISGA')+' · CNPJ '+(CFG.cnpj||''),W-2*M), M, Y+256);
+  });
+  // linha de corte
+  ctx.setLineDash([10,8]); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,302); ctx.lineTo(W,302); ctx.stroke(); ctx.setLineDash([]);
+  f(ctx,600,12); ctx.fillStyle='#000'; ctx.fillText('✂', W-24, 298);
+}
+function tsplSalao(metades, copias){
+  const s=t=>semAcento(t).replace(/"/g,"'"); const R='\r\n'; const X0=12, XR=372;
+  let c=cabTSPL(); const T=(x,y,fn,mx,my,t)=>{ c+='TEXT '+x+','+y+',"'+fn+'",0,'+mx+','+my+',"'+t+'"'+R; };
+  metades.forEach((m,k)=>{
+    const Y=SAL_Y[k]-4; const nome=s(m.n||'').toUpperCase();
+    if(nome.length<=10) T(X0,Y,3,3,3,nome);
+    else if(nome.length<=15) T(X0,Y+6,3,2,3,nome);
+    else { const ls=quebrarTxt(nome.replace(/-/g,'- '),15).slice(0,2).map(l=>l.replace(/- /g,'-')); ls.forEach((l,i)=>T(X0,Y+i*46,3,2,2,l)); }
+    c+='BAR '+X0+','+(Y+96)+','+(XR-X0)+',2'+R;
+    T(X0,Y+104,3,2,2,'VAL '+dmy(m.val));
+    T(X0,Y+150,2,1,1,'FRACIONADO '+dmy(m.frac));
+    quebrarTxt(s(m.a||''),30).slice(0,2).forEach((l,i)=>T(X0,Y+176+i*22,2,1,1,l));
+    T(X0,Y+226,2,1,1,s((CFG.casa||'FISGA')+' CNPJ '+CFG.cnpj).slice(0,30));
+  });
+  // linha de corte tracejada
+  for(let x=0;x<400;x+=24) c+='BAR '+x+',298,12,2'+R;
+  c+='PRINT 1,'+(copias||1)+R;
+  return TXT(c);
+}
+async function salImprimir(){
+  const m=salDados(); if(!m[0].n){ toast('Falta o produto.',1); return; }
+  if(!(await garantirBT())) return;
+  try{
+    if(CFG.proto==='tspl' && CFG.modo==='txt') await enviar(tsplSalao(m,SALS.q));
+    else { const cv=document.createElement('canvas'); const larg=CFG.proto==='tspl'?400:384; desenharSalao(cv,m,larg/400);
+      const ctx=cv.getContext('2d'); const w=cv.width,h=cv.height,bw=Math.ceil(w/8),px=ctx.getImageData(0,0,w,h).data,bits=new Uint8Array(bw*h);
+      for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){ const i=(yy*w+xx)*4; if(px[i]<140) bits[yy*bw+(xx>>3)]|=(0x80>>(xx&7)); }
+      if(CFG.proto==='tspl'){ const d=CFG.inv?bits:bits.map(b=>(~b)&255); await enviar(juntar([TXT(cabTSPL()+'BITMAP 0,0,'+bw+','+h+',0,'), d, TXT('\r\nPRINT 1,'+SALS.q+'\r\n')])); }
+      else { const pt=[new Uint8Array([0x1B,0x40])]; for(let yy=0;yy<h;yy+=48){ const n=Math.min(48,h-yy); pt.push(new Uint8Array([0x1D,0x76,0x30,0,bw&255,bw>>8,n&255,n>>8])); pt.push(bits.slice(yy*bw,(yy+n)*bw)); } pt.push(avancoESC()); const um=juntar(pt); for(let k=0;k<SALS.q;k++) await enviar(um); }
+    }
+    toast(SALS.q*2+' etiquetas de mesa: '+m[0].n+(m[1]!==m[0]?' e '+m[1].n:''));
+  }catch(e){ toast('Falhou: '+e.message,1); }
+}
+function salSalvar(){ const n=$('salNome').value.trim(); if(!n){ toast('Falta o produto.',1); return; }
+  const x={n, a:$('salArm').value.trim(), d:parseInt($('salDias').value)||30};
+  const i=SAL.findIndex(l=>l.id===SALS.id); if(i>=0) SAL[i]={...SAL[i],...x}; else { SALS.id='u'+Date.now(); SAL.push({...x,id:SALS.id}); }
+  gravar(LS_SAL,SAL); salMontar(); toast('Salvo'); }
+function salNovo(){ SALS.id='novo'; $('salNome').value=''; $('salArm').value=''; $('salDias').value=30; $('salLista').querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); salAtt(); $('salNome').focus(); }
+function salApagar(){ const i=SAL.findIndex(l=>l.id===SALS.id); if(i<0) return; if(!confirm('Apagar este produto do salão?')) return; SAL.splice(i,1); SALS.id=null; gravar(LS_SAL,SAL); salMontar(); }
+
 // ====================== CATÁLOGO ======================
 let edId=null, edAl=[];
 function listarCat(){
@@ -1284,7 +1397,7 @@ $('nav').addEventListener('click', e=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on', x.id==='a-'+b.dataset.a));
   document.querySelector('.acoes').classList.toggle('hide', b.dataset.a!=='imp');
-  if(b.dataset.a==='cat') listarCat(); if(b.dataset.a==='reg') listarReg(); if(b.dataset.a==='fila'){ listarFila(); lpMontar(); } if(b.dataset.a==='aj') montarAj(); if(b.dataset.a==='imp') att(); if(b.dataset.a==='est') estMontar();
+  if(b.dataset.a==='cat') listarCat(); if(b.dataset.a==='reg') listarReg(); if(b.dataset.a==='fila'){ listarFila(); lpMontar(); } if(b.dataset.a==='aj') montarAj(); if(b.dataset.a==='imp') att(); if(b.dataset.a==='est') estMontar(); if(b.dataset.a==='sal') salMontar();
   scrollTo(0,0);
 });
 $('mEd').addEventListener('click', e=>{ if(e.target.id==='mEd') fecharEd(); });
