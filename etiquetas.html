@@ -384,8 +384,8 @@ const STORES = {
   c:{nome:'Congelado',   faixa:'-18 °C ou menos'},
   a:{nome:'Ambiente',    faixa:'local seco e arejado'},
 };
-const CATS = {peixe:'Peixe', camarao:'Camarão', lula:'Lula', polvo:'Polvo', mar:'Outros do mar', carnes:'Carnes', bases:'Caldos e bases', molhos:'Vinagretes e molhos', guarn:'Guarnições', porcoes:'Porções montadas', crocantes:'Crocantes e pães', doces:'Confeitaria', horti:'Hortifrúti', latic:'Laticínios e ovos', limpeza:'Limpeza'};
-const PRACAS = {G:'Grelha', GM:'Garde-manger', E:'Entremetier', C:'Confeitaria', Pia:'Pia'};
+const CATS = {peixe:'Peixe', camarao:'Camarão', lula:'Lula', polvo:'Polvo', mar:'Outros do mar', carnes:'Carnes', bases:'Caldos e bases', molhos:'Vinagretes e molhos', guarn:'Guarnições', porcoes:'Porções montadas', crocantes:'Crocantes e pães', doces:'Confeitaria', horti:'Hortifrúti', latic:'Laticínios e ovos', bar:'Bar', limpeza:'Limpeza'};
+const PRACAS = {G:'Grelha', GM:'Garde-manger', E:'Entremetier', C:'Confeitaria', B:'Bar', Pia:'Pia'};
 const ALERG = ['PEIXE','CRUSTÁCEO','MOLUSCO','LEITE','OVO','GLÚTEN','SOJA','AMENDOIM','CASTANHAS','GERGELIM','SULFITO'];
 const DIAS = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
 
@@ -570,13 +570,21 @@ const CAT_PADRAO = [
 {n:'Desincrustante alcalino (diluído)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[], nota:'Diluição do rótulo. Borrifador identificado. Luva e óculos. Nunca misturar com outro produto. Enxaguar a superfície antes de voltar alimento.'},
 {n:'Água sanitária (diluída)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[], nota:'Diluição do rótulo. Preparar no dia, em frasco opaco e identificado. Nunca misturar com outro produto.'},
 {n:'Detergente (diluído)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[], nota:'Diluição do rótulo. Frasco identificado. Nunca misturar com outro produto.'},
+{n:'Xarope simples', k:'bar', t:'producao', pr:'B', r:3, c:30, d:3, ...CR, o:'cvs', al:[], nota:'Açúcar e água 1:1, fervido e frio. Garrafa limpa e identificada. Pela tabela da CVS, 3 dias; prazo maior só com validação da nutricionista.'},
+{n:'Xarope de mel', k:'bar', t:'producao', pr:'B', r:3, c:30, d:3, ...CR, o:'cvs', al:[], nota:'Mel e água, aquecido e frio. Garrafa limpa e identificada. Pela CVS, 3 dias.'},
+{n:'Sumo de limão', k:'bar', t:'producao', pr:'B', r:1, c:30, d:1, ...HF, o:'casa', al:[], nota:'Coado, garrafa identificada. A norma permite 3 dias; a casa usa 1 pelo frescor no drinque.'},
+{n:'Sumo de laranja', k:'bar', t:'producao', pr:'B', r:1, c:30, d:1, ...HF, o:'casa', al:[], nota:'Coado, garrafa identificada. A norma permite 3 dias; a casa usa 1 pelo frescor no drinque.'},
+{n:'Limão cortado · bar', k:'bar', t:'producao', pr:'B', r:1, ...HF, o:'casa', al:[], nota:'Rodelas, gomos ou cascas. Pote tampado no frio do bar.'},
+{n:'Laranja cortada · bar', k:'bar', t:'producao', pr:'B', r:1, ...HF, o:'casa', al:[], nota:'Rodelas, gomos ou cascas. Pote tampado no frio do bar.'},
+{n:'Hortelã higienizada · bar', k:'bar', t:'producao', pr:'B', ...HX, al:[], nota:'Ramos higienizados e secos, em pote com papel úmido, no frio do bar.'},
+{n:'Manjericão higienizado · bar', k:'bar', t:'producao', pr:'B', ...HX, al:[], nota:'Ramos higienizados e secos, em pote com papel úmido. Escurece com frio forte.'},
 {n:'Solução sanitizante (diluída)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[]},
 {n:'Álcool 70% (diluído)', k:'limpeza', t:'producao', pr:'Pia', a:1, o:'casa', al:[]},
 {n:'Solução de higienização de vegetais', k:'limpeza', t:'producao', pr:'GM', a:0, o:'casa', al:[], nota:'Preparar a cada uso.'},
 ];
 
 // ====================== ESTADO ======================
-const LS = {cat:'fisga_etq_catalogo_v10', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
+const LS = {cat:'fisga_etq_catalogo_v11', cfg:'fisga_etq_cfg_v3', log:'fisga_etq_registro_v1', fila:'fisga_etq_fila_v1', resp:'fisga_etq_resp_v1'};
 function ler(k, padrao){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; }catch(e){ return padrao; } }
 function gravar(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
@@ -584,9 +592,10 @@ let CAT = ler(LS.cat, null) || CAT_PADRAO.map((x,i)=>({...x, id:'p'+(i+1)}));
 function ordenar(){ CAT.sort((x,y)=>x.n.localeCompare(y.n,'pt-BR',{sensitivity:'base',numeric:true})); }
 ordenar();
 CAT.forEach(c=>{ if(c.n==='Mole verde'){ c.n='Pipián verde'; } }); // renomeado em 08/12/2026
-const CFG_PADRAO = {razao:'FISGA RESTAURANTE LTDA', cnpj:'70.124.817/0001-57', end:'R. Padre Carvalho, 204 · Pinheiros · São Paulo/SP · 05427-020', proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Pia, Liderança', casa:'FISGA'};
+const CFG_PADRAO = {razao:'FISGA RESTAURANTE LTDA', cnpj:'70.124.817/0001-57', end:'R. Padre Carvalho, 204 · Pinheiros · São Paulo/SP · 05427-020', proto:'tspl', modo:'txt', chunk:20, delay:30, avanco:4, dens:8, inv:false, qr:'texto', link:'', pracas:'Grelha, Garde-manger, Entremetier, Confeitaria, Bar, Pia, Liderança', casa:'FISGA'};
 let CFG = Object.assign({}, CFG_PADRAO, ler(LS.cfg, {}));
 for(const k of ['razao','cnpj','end']) if(!CFG[k]) CFG[k]=CFG_PADRAO[k];
+if(CFG.pracas && !/\bBar\b/.test(CFG.pracas)) CFG.pracas=CFG.pracas.replace(/,\s*Pia/,', Bar, Pia')+(/Pia/.test(CFG.pracas)?'':', Bar');
 let LOG = ler(LS.log, []);
 let FILA = ler(LS.fila, []);
 const S = {tipo:'producao', itemId:null, store:'r', qtd:1, cat:'', lote:''};
